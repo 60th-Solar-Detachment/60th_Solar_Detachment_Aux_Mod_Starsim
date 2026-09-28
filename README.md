@@ -15,7 +15,7 @@ The unit's own kit, all in one place.
 
 ---
 
-This is the aux mod we run for the **60th Solar Detachment**. It gives us our own armour, helmets and gear, plus a set of weapons with attachments set up the way we want them. Everything is grouped in ACE Arsenal Extended, so you pick one item and switch between the variants, not scroll through fifty copies of the same helmet.
+This is the aux mod we run for the **60th Solar Detachment**. It gives us our own armour, helmets and gear, a set of weapons with attachments set up the way we want them, and a few toys like the ARC wrist rocket and ARF active camo. Everything is grouped in ACE Arsenal Extended, so you pick one item and switch between the variants, not scroll through fifty copies of the same helmet.
 
 ## What's in it
 
@@ -52,6 +52,24 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 | Launchers | RPS-6 (3AS disposable, HP and JLTS), PLX-1, HH-12 |
 
 Attachments are restricted on purpose. For example, the DC-15LE scope only fits the DC-15A and DC-15L, and the Z-6 takes nothing at all.
+
+**ARC wrist rocket**
+- Built into the **ARC Armour Plates** vest. Put it on and you've got one rocket loaded.
+- Fire it with a keybind and it goes wherever you're looking, with a quiet launcher thump
+- Grab **Wrist Rocket Ammo** from the arsenal to reload through ACE self-interaction. One rocket per load.
+
+**ARF active camo**
+- The whole ARF kit cloaks: armour, helmet, chest harnesses, Scout Pack, Radiopack and ARF Antenna
+- Uses Legion Studios' active camo, so it has LS's cooldown, hit limit and firing settings
+- While cloaked you're next to invisible to AI. Players will still spot a dark shimmer if they're looking for you.
+
+## Controls
+
+| What | How |
+|---|---|
+| Fire wrist rocket | **Ctrl+R** (change it in Configure Addons → 60th Solar Detachment) |
+| Load / unload wrist rocket | ACE self-interaction → Equipment |
+| Toggle active camo | ACE self-interaction → Equipment, or bind **Toggle Active Camo** in Configure Addons → Legion Studios |
 
 ## Required mods
 
