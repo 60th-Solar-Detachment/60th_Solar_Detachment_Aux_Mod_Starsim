@@ -1,0 +1,33 @@
+name = "60th Solar Detachment Aux Mod"
+author = "Caleb"
+prefix = "solar_60th"
+mainprefix = "z"
+
+[version]
+major = 1
+minor = 0
+patch = 0
+build = 0
+git_hash = 0
+
+[hemtt.launch.default]
+workshop = [
+    "450814997", # CBA_A3
+    "463939057", # ACE
+    "2058554822", # 3AS (Beta Test)
+    "2162749089", # Legion Studios Core - Stable
+    "2939850574", # Indecisive Armoury - Star Wars (IDA:SW)
+    "2522638637", # ACE3 Arsenal Extended - Core
+    "1940589429", # Just Like The Simulations - The Great War (JLTS)
+    "2853198944", # SOB Armoury
+    "2853193856", # SOB Core
+    "2447965207", # CZA
+    "1779063631", # ZE
+    "2387297579", # ZA
+]
+
+[files]
+include = [
+    "mod.cpp",
+    "LICENSE",
+]

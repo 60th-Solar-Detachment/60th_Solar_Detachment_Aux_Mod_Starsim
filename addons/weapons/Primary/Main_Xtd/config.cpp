@@ -1,0 +1,87 @@
+class CfgPatches {
+    class solar_60th_weapons_Primary_Xtd {
+        units[] = {};
+        weapons[] = {};
+        requiredVersion = 2.0;
+        requiredAddons[] = {};
+    };
+};
+
+// ACE Arsenal Extended: collapses every gun in Primary/ into one "Weapons" entry
+class XtdGearModels {
+    class CfgWeapons {
+        class solar_60th_Weapons_Primary {
+            label = "Weapons";
+            author = "Caleb";
+            options[] = { "Base", "Grenadier", "Shotgun", "Sniper", "Heavy" };
+
+            class Base {
+                label = "Base";
+                values[] = { "DC_15A", "DC_15S", "DC_15C", "Westar_M5" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class DC_15A { label = "DC-15A"; description = "Clone Rifle"; };
+                class DC_15S { label = "DC-15S"; description = "Clone Carbine"; };
+                class DC_15C { label = "DC-15C"; description = "Clone Carbine"; };
+                class Westar_M5 { label = "Westar-M5"; description = "Blaster Rifle"; };
+            };
+            class Grenadier {
+                label = "Grenadier";
+                values[] = { "DC_15A_GL", "DC_15S_GL", "DC_15C_GL", "Westar_M5_GL", "DP_23_GL" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class DC_15A_GL { label = "DC-15A GL"; description = "Clone Rifle + Grenade Launcher"; };
+                class DC_15S_GL { label = "DC-15S GL"; description = "Clone Carbine + Grenade Launcher"; };
+                class DC_15C_GL { label = "DC-15C GL"; description = "Clone Carbine + Grenade Launcher"; };
+                class Westar_M5_GL { label = "Westar-M5 GL"; description = "Blaster Rifle + Grenade Launcher"; };
+                class DP_23_GL { label = "DP-23 GL"; description = "Scatterblaster + Grenade Launcher"; };
+            };
+            class Shotgun {
+                label = "Shotgun";
+                values[] = { "Scattergun", "DP_23" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Scattergun { label = "Scattergun"; description = "Scatter Blaster"; };
+                class DP_23 { label = "DP-23"; description = "Scatterblaster"; };
+            };
+            class Sniper {
+                label = "Sniper";
+                values[] = { "Valken_38X", "Firepuncher", "DC_15X" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Valken_38X { label = "Valken 38X"; description = "Sniper Rifle"; };
+                class Firepuncher { label = "Firepuncher"; description = "Sniper Rifle"; };
+                class DC_15X { label = "DC-15X"; description = "Heavy Sniper Rifle"; };
+            };
+            class Heavy {
+                label = "Heavy";
+                values[] = { "Z_6", "DC_15L" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Z_6 { label = "Z-6"; description = "Rotary Cannon"; };
+                class DC_15L { label = "DC-15L"; description = "Clone LMG"; };
+            };
+        };
+    };
+};
+
+class XtdGearInfos {
+    class CfgWeapons {
+        class solar_60th_DC15A       { model = "solar_60th_Weapons_Primary"; Base = "DC_15A"; };
+        class solar_60th_DC15S       { model = "solar_60th_Weapons_Primary"; Base = "DC_15S"; };
+        class solar_60th_DC15C       { model = "solar_60th_Weapons_Primary"; Base = "DC_15C"; };
+        class solar_60th_WestarM5    { model = "solar_60th_Weapons_Primary"; Base = "Westar_M5"; };
+        class solar_60th_DC15A_GL    { model = "solar_60th_Weapons_Primary"; Grenadier = "DC_15A_GL"; };
+        class solar_60th_DC15S_GL    { model = "solar_60th_Weapons_Primary"; Grenadier = "DC_15S_GL"; };
+        class solar_60th_DC15C_GL    { model = "solar_60th_Weapons_Primary"; Grenadier = "DC_15C_GL"; };
+        class solar_60th_WestarM5_GL { model = "solar_60th_Weapons_Primary"; Grenadier = "Westar_M5_GL"; };
+        class solar_60th_DP23_GL     { model = "solar_60th_Weapons_Primary"; Grenadier = "DP_23_GL"; };
+        class solar_60th_Scattergun  { model = "solar_60th_Weapons_Primary"; Shotgun = "Scattergun"; };
+        class solar_60th_DP23        { model = "solar_60th_Weapons_Primary"; Shotgun = "DP_23"; };
+        class solar_60th_Valken38X   { model = "solar_60th_Weapons_Primary"; Sniper = "Valken_38X"; };
+        class solar_60th_Firepuncher { model = "solar_60th_Weapons_Primary"; Sniper = "Firepuncher"; };
+        class solar_60th_DC15X       { model = "solar_60th_Weapons_Primary"; Sniper = "DC_15X"; };
+        class solar_60th_Z6          { model = "solar_60th_Weapons_Primary"; Heavy = "Z_6"; };
+        class solar_60th_DC15L       { model = "solar_60th_Weapons_Primary"; Heavy = "DC_15L"; };
+    };
+};
