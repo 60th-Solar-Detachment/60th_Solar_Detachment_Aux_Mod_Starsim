@@ -1,11 +1,22 @@
 class CfgPatches {
     class solar_60th_uniform_Backpacks {
-        units[] = {"solar_60th_Backpack_ARC", "solar_60th_Jetpack_JT12", "solar_60th_Radiopack_ReconRig", "solar_60th_ScoutPack"};
+        units[] = {
+            "solar_60th_Backpack_ARC",
+            "solar_60th_Jetpack_JT12",
+            "solar_60th_Radiopack_ReconRig",
+            "solar_60th_Radiopack_ReconRig_AC",
+            "solar_60th_ScoutPack",
+            "solar_60th_ScoutPack_AC"
+        };
         weapons[] = {};
         requiredVersion = 2.0;
-        requiredAddons[] = {"3AS_Republic_Characters_Backpacks", "JLTS_characters_CloneArmor2", "JLTS_jumppacks", "Indecisive_Armoury_units"};
+        requiredAddons[] = {"3AS_Republic_Characters_Backpacks", "JLTS_characters_CloneArmor2", "JLTS_jumppacks", "Indecisive_Armoury_units", "ls_activecamo"};
     };
 };
+
+// LS active camo: blank texture + LS's active camo material
+#define AC_TEX "\ls\core\addons\data\textures\blank_ca.paa"
+#define AC_MAT "\ls\core\addons\data\materials\activeCamo.rvmat"
 
 // 50 lb capacity (maximumLoad is in 0.1 lb units)
 #define LOAD_50LB maximumLoad = 500
@@ -44,11 +55,41 @@ class CfgVehicles {
         scope = 2;
         displayName = "[60th] ARF Radiopack + Recon Rig";
         LOAD_50LB;
+        ls_activeCamo_camoItem = "solar_60th_Radiopack_ReconRig_AC"; // LS active camo version
     };
     class solar_60th_ScoutPack: IDA_Clone_ScoutPack {
         scope = 2;
         displayName = "[60th] ARF Scout Pack";
         LOAD_50LB;
+        ls_activeCamo_camoItem = "solar_60th_ScoutPack_AC"; // LS active camo version
+    };
+
+    // Active Camo versions. IDA shows each part by giving its slot a texture, so only the visible slots get camo
+    class solar_60th_Radiopack_ReconRig_AC: solar_60th_Radiopack_ReconRig {
+        scope = 1;
+        hiddenSelectionsTextures[] = {
+            AC_TEX, // BackBoxes
+            "", "", "",
+            AC_TEX, // RadioPack
+            ""
+        };
+        hiddenSelectionsMaterials[] = {
+            AC_MAT, // BackBoxes
+            "", "", "",
+            AC_MAT, // RadioPack
+            ""
+        };
+    };
+    class solar_60th_ScoutPack_AC: solar_60th_ScoutPack {
+        scope = 1;
+        hiddenSelectionsTextures[] = {
+            "", "", "", "", "",
+            AC_TEX  // ScoutPack
+        };
+        hiddenSelectionsMaterials[] = {
+            "", "", "", "", "",
+            AC_MAT  // ScoutPack
+        };
     };
 };
 
