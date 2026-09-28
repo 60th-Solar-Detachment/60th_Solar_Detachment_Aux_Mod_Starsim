@@ -23,6 +23,12 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - Branded 60th Solar Detachment background and logo
 - One-click connection button for the unit's Arma 3 server
 
+**Database arsenal**
+- Placeable `[60th SD] Arsenal` crate under *[60th] Solar Detachment > Crates*
+- ACE interaction menus for ARC Default and ABN Default kits
+- Engineer, medic, pilot and reset permission actions
+- Server-provided item whitelist and kits with an unrestricted offline fallback
+
 **Armour and helmets**
 - ARC, Airborne and ARF clone armour
 - Matching ARC, Airborne and ARF helmets
@@ -88,7 +94,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 The models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury** and **JLTS**. This mod only contains configs and our own retextures. Go give their mods some love.
 
-Made by Caleb for the 60th Solar Detachment.
+Made by Caleb and NiklasKy for the 60th Solar Detachment.
 
 ## License
 
