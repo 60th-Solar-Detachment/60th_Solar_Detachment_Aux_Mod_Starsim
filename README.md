@@ -19,6 +19,10 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 
 ## What's in it
 
+**Main menu**
+- Branded 60th Solar Detachment background and logo
+- One-click connection button for the unit's Arma 3 server
+
 **Armour and helmets**
 - ARC, Airborne and ARF clone armour
 - Matching ARC, Airborne and ARF helmets
