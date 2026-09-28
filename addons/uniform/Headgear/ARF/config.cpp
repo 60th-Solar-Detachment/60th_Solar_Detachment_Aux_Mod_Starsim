@@ -1,9 +1,9 @@
 class CfgPatches {
     class solar_60th_uniform_Headgear_ARF {
         units[] = {};
-        weapons[] = {"solar_60th_Helmet_ARF"};
+        weapons[] = {"solar_60th_Helmet_ARF", "solar_60th_Helmet_ARF_AC"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"ls_characters_clone"};
+        requiredAddons[] = {"ls_characters_clone", "ls_activecamo"};
     };
 };
 
@@ -15,8 +15,25 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone P1 ARF Helmet";
+        ls_activeCamo_camoItem = "solar_60th_Helmet_ARF_AC"; // LS active camo version
+    };
+
+    // Active Camo version: blank textures + LS's active camo material. Scop 1 keeps it out of the arsenal
+    class solar_60th_Helmet_ARF_AC: solar_60th_Helmet_ARF {
+        scope = 1;
+        scopeArsenal = 0;
+        ls_common_hideHead = 0;
+        hiddenSelectionsTextures[] = {
+            "\ls\core\addons\data\textures\blank_ca.paa", // Helmet
+            "\ls\core\addons\data\textures\blank_ca.paa"  // Visor
+        };
+        hiddenSelectionsMaterials[] = {
+            "\ls\core\addons\data\materials\activeCamo.rvmat", // Helmet
+            "\ls\core\addons\data\materials\activeCamo.rvmat"  // Visor
+        };
     };
 };
+
 
 
 // ACE Arsenal Extended: collapses every ARF helmet texture into one "P1 ARF Helmet" entry

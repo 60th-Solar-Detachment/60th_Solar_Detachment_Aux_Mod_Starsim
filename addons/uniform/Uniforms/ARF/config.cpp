@@ -1,9 +1,9 @@
 class CfgPatches {
     class solar_60th_uniform_Uniforms_ARF {
-        units[] = {"solar_60th_Unit_Clone_ARF"};
-        weapons[] = {"solar_60th_Uniform_Clone_ARF"};
+        units[] = {"solar_60th_Unit_Clone_ARF", "solar_60th_Unit_Clone_ARF_AC"};
+        weapons[] = {"solar_60th_Uniform_Clone_ARF", "solar_60th_Uniform_Clone_ARF_AC"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"Indecisive_Armoury_units"};
+        requiredAddons[] = {"Indecisive_Armoury_units", "ls_activecamo"};
     };
 };
 
@@ -16,6 +16,20 @@ class CfgVehicles {
         scope = 1;
         displayName = "[60th] Clone (ARF)";
         uniformClass = "solar_60th_Uniform_Clone_ARF";
+    };
+
+    // Active Camo version: blank textures + LS's active camo material
+    class solar_60th_Unit_Clone_ARF_AC: solar_60th_Unit_Clone_ARF {
+        scope = 1;
+        uniformClass = "solar_60th_Uniform_Clone_ARF_AC";
+        hiddenSelectionsTextures[] = {
+            "\ls\core\addons\data\textures\blank_ca.paa", // Upper Body
+            "\ls\core\addons\data\textures\blank_ca.paa"  // Lower Body
+        };
+        hiddenSelectionsMaterials[] = {
+            "\ls\core\addons\data\materials\activeCamo.rvmat", // Upper Body
+            "\ls\core\addons\data\materials\activeCamo.rvmat"  // Lower Body
+        };
     };
 };
 
@@ -34,12 +48,23 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARF Armour (Base)";
+        ls_activeCamo_camoItem = "solar_60th_Uniform_Clone_ARF_AC"; // LS active camo version
         class ItemInfo: UniformItem {
             uniformModel = "-";
             uniformClass = "solar_60th_Unit_Clone_ARF";
             uniformType = "Neopren";
             containerClass = "Supply200";
             mass = 15;
+        };
+    };
+
+    // Swapped in by LS when active camo is enabled, Scop 1 keeps it out of the arsenal
+    class solar_60th_Uniform_Clone_ARF_AC: solar_60th_Uniform_Clone_ARF {
+        scope = 1;
+        scopeArsenal = 0;
+        ls_activeCamo_camouflageCoef = 0; // LS Active Camo Intensity
+        class ItemInfo: ItemInfo {
+            uniformClass = "solar_60th_Unit_Clone_ARF_AC";
         };
     };
 };

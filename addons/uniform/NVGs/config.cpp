@@ -4,6 +4,7 @@ class CfgPatches {
         weapons[] = {
             "solar_60th_NVG_Rangefinder",
             "solar_60th_NVG_Specialist",
+            "solar_60th_NVG_Specialist_AC",
             "solar_60th_NVG_Macro",
             "solar_60th_NVG_Macro_Flipped",
             "solar_60th_lamp_left",
@@ -13,7 +14,7 @@ class CfgPatches {
             "solar_60th_ARC_visor"
         };
         requiredVersion = 2.0;
-        requiredAddons[] = {"ls_characters_clone", "ls_characters_clone_legacy", "Indecisive_Armoury_units"};
+        requiredAddons[] = {"ls_characters_clone", "ls_characters_clone_legacy", "Indecisive_Armoury_units", "ls_activecamo"};
     };
 };
 
@@ -39,6 +40,15 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] ARF Antenna";
+        ls_activeCamo_camoItem = "solar_60th_NVG_Specialist_AC"; // LS active camo version
+    };
+
+    // Active Camo version: blank texture + LS's active camo material. Scope 1 keeps it out of the arsenal
+    class solar_60th_NVG_Specialist_AC: solar_60th_NVG_Specialist {
+        scope = 1;
+        scopeArsenal = 0;
+        hiddenSelectionsTextures[] = {"\ls\core\addons\data\textures\blank_ca.paa"}; // camo1
+        hiddenSelectionsMaterials[] = {"\ls\core\addons\data\materials\activeCamo.rvmat"}; // camo1
     };
 
     class solar_60th_NVG_Macro: IDA_Clone_NVG {
