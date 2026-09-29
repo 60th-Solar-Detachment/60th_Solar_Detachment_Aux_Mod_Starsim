@@ -36,7 +36,12 @@ class CfgFunctions
             class configureArsenalBox {};
             class getAbnDefaultLoadout {};
             class getArcDefaultLoadout {};
+            class getArfDefaultLoadout {};
+            class getCombatEngineerDefaultLoadout {};
+            class getCqcDefaultLoadout {};
             class getEmbeddedSnapshot {};
+            class getMarksmanDefaultLoadout {};
+            class getMedicDefaultLoadout {};
             class initClient {postInit = 1;};
             class receiveSnapshot {};
             class resetPerms {};
@@ -83,7 +88,7 @@ class CfgVehicles
     class solar_60th_arsenal_box: 3AS_Supply_Large_Ammo_Prop
     {
         author = "NiklasKy";
-        displayName = "[60th SD] Arsenal";
+        displayName = "[60th] Arsenal";
         editorCategory = "solar_60th_editorCategory";
         editorSubcategory = "solar_60th_editorSubcategory_Crates";
         scope = 2;

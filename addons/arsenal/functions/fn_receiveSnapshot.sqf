@@ -14,7 +14,7 @@ if (isRemoteExecuted && {remoteExecutedOwner isNotEqualTo 2}) exitWith
     false
 };
 
-if (_snapshotJson isEqualTo "" || {count _snapshotJson > 9500}) exitWith
+if (_snapshotJson isEqualTo "" || {count _snapshotJson > 64 * 1024}) exitWith
 {
     diag_log "[60th Arsenal] Rejected empty or oversized snapshot payload.";
     false

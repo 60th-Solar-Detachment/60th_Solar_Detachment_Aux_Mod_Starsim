@@ -2,48 +2,98 @@
 
 private _allowedItems =
 [
-    "3AS_B_CloneARC_Radio_F",
+    "3AS_10Rnd_EC100_Mag",
+    "3AS_10Rnd_EC30_Pellets",
+    "3AS_10Rnd_ESlug_Mag",
+    "3AS_16Rnd_EC20_Mag",
+    "3AS_32Rnd_EC20_Dual_Mag",
+    "3AS_45Rnd_EC50_Mag",
+    "3AS_60Rnd_EC50_Mag",
+    "3AS_bipod_DC15X_F",
+    "3AS_bipod_VK38X_F",
+    "3AS_Imp_Optic_3",
+    "3AS_optic_DC15X_F",
     "ACE_Altimeter",
     "ACE_CableTie",
+    "ACE_DBAL_A3_Red",
+    "ACE_DefusalKit",
     "ACE_EntrenchingTool",
+    "ACE_epinephrine",
     "ACE_Flashlight_XL50",
+    "ACE_Fortify",
     "ACE_elasticBandage",
+    "ace_marker_flags_green",
+    "ace_marker_flags_red",
+    "ACE_morphine",
     "ACE_packingBandage",
     "ACE_splint",
+    "ACE_surgicalKit",
     "ACE_tourniquet",
-    "IDA_ARC_Plates",
-    "IDA_Clone_Uniform",
-    "IDA_KamaCW_PauldronARC",
+    "ACE_Tripod",
+    "HX_AT_Mine_Mag",
     "IDA_grenade_Detonator_mag",
     "IDA_grenade_Imploder_mag",
+    "IDA_grenade_Penetrator_mag",
     "IDA_grenade_Smoke_mag",
+    "IDA_grenade_Sonic_mag",
     "ItemAndroid",
     "ItemCompass",
+    "ItemGPS",
     "ItemMap",
-    "JLTS_DC17SA_flashlight",
-    "Laserbatteries",
-    "SEA_CloneNVG_TI",
-    "SEA_Helmet_ARC",
-    "WBK_HeadLampItem_Double",
+    "kat_accuvac",
+    "kat_bloodIV_O_N",
+    "kat_bloodIV_O_N_500",
+    "kat_Carbonate",
+    "kat_chestSeal",
+    "kat_EACA",
+    "kat_IO_FAST",
+    "kat_IV_16",
+    "kat_larynx",
+    "kat_naloxone",
     "kat_Painkiller",
-    "ls_cloneBackpack_jt12",
-    "ls_cloneHelmet_airborne",
-    "ls_clone_electrobinocularsCommander",
+    "kat_X_AED",
+    "Laserbatteries",
+    "ls_clone_electrobinoculars",
+    "ls_magazine_firepuncher",
     "ls_radios_cwp8",
-    "ls_radios_cwp8_3",
-    "ls_vest_invisible_armorLevel2",
-    "mti_armoury_equipment_trooper_facewear_Heavy_Vest",
-    "mti_armoury_mag_DC15A",
-    "mti_armoury_mag_DC17S",
-    "mti_armoury_mag_DC17s_ARC",
-    "mti_armoury_mag_westarm5",
-    "mti_armoury_weapon_DC15A",
-    "mti_armoury_weapon_DC17S",
-    "mti_armoury_weapon_DC17S_ARC",
-    "mti_armoury_weapon_westarm5",
-    "mti_armoury_weapons_core_ERCO",
-    "mti_armoury_weapons_core_Flashlight_nomodel",
-    "mti_armoury_weapons_core_HMRD_Blue"
+    "MTI_AllKitTool",
+    "mti_armoury_mag_autoturret_packed",
+    "mti_armoury_mag_breaching_charge",
+    "mti_armoury_mag_detpack",
+    "mti_armoury_mag_ec01",
+    "mti_armoury_mag_med",
+    "mti_armoury_mag_satchelCharge",
+    "mti_armoury_props_misc_clacker_item",
+    "MTI_Detector",
+    "ShieldGrenade_Mag",
+    "solar_60th_Backpack_ARC",
+    "solar_60th_DC15A",
+    "solar_60th_DC15X",
+    "solar_60th_DC17S",
+    "solar_60th_DC17S_Dual",
+    "solar_60th_DP23",
+    "solar_60th_Firepuncher",
+    "solar_60th_Harness_Airborne",
+    "solar_60th_Harness_Scout",
+    "solar_60th_Helmet_Airborne_Base",
+    "solar_60th_Helmet_ARC_Base",
+    "solar_60th_Helmet_ARF",
+    "solar_60th_Jetpack_JT12",
+    "solar_60th_Kama_Pauldron_ARC",
+    "solar_60th_NVG_Macro",
+    "solar_60th_NVG_Rangefinder",
+    "solar_60th_NVG_Specialist",
+    "solar_60th_ScoutPack",
+    "solar_60th_Uniform_Clone_Airborne",
+    "solar_60th_Uniform_Clone_ARC",
+    "solar_60th_Uniform_Clone_ARF",
+    "solar_60th_Vest_Airborne",
+    "solar_60th_Vest_ARC_Plates",
+    "solar_60th_Vest_ARF",
+    "solar_60th_WestarM5",
+    "solar_60th_WristRocket_Ammo",
+    "ToolKit",
+    "WBK_HeadLampItem_Double"
 ];
 
 createHashMapFromArray
@@ -70,14 +120,44 @@ createHashMapFromArray
                     createHashMapFromArray
                     [
                         ["id", "arc_default"],
-                        ["displayName", "ARC Default"],
+                        ["displayName", "ARC"],
                         ["loadout", call solar_60th_fnc_getArcDefaultLoadout]
                     ],
                     createHashMapFromArray
                     [
                         ["id", "abn_default"],
-                        ["displayName", "ABN Default"],
+                        ["displayName", "Airborne"],
                         ["loadout", call solar_60th_fnc_getAbnDefaultLoadout]
+                    ],
+                    createHashMapFromArray
+                    [
+                        ["id", "arf_default"],
+                        ["displayName", "ARF"],
+                        ["loadout", call solar_60th_fnc_getArfDefaultLoadout]
+                    ],
+                    createHashMapFromArray
+                    [
+                        ["id", "combat_engineer_default"],
+                        ["displayName", "Combat Engineer"],
+                        ["loadout", call solar_60th_fnc_getCombatEngineerDefaultLoadout]
+                    ],
+                    createHashMapFromArray
+                    [
+                        ["id", "medic_default"],
+                        ["displayName", "Medic"],
+                        ["loadout", call solar_60th_fnc_getMedicDefaultLoadout]
+                    ],
+                    createHashMapFromArray
+                    [
+                        ["id", "marksman_default"],
+                        ["displayName", "Marksman"],
+                        ["loadout", call solar_60th_fnc_getMarksmanDefaultLoadout]
+                    ],
+                    createHashMapFromArray
+                    [
+                        ["id", "cqc_default"],
+                        ["displayName", "CQC"],
+                        ["loadout", call solar_60th_fnc_getCqcDefaultLoadout]
                     ]
                 ]
             ]
