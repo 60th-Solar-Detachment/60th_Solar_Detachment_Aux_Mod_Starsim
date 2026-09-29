@@ -4,7 +4,7 @@ class CfgPatches {
         author = "Caleb";
         units[] = {};
         weapons[] = {};
-        requiredVersion = 2.0;
+        requiredVersion = 2.02;
         requiredAddons[] = {};
     };
 };

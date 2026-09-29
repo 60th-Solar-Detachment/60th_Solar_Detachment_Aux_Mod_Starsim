@@ -37,6 +37,7 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 **Gear**
 - **Vests:** Airborne, ARF and ARC Plates, each a step up in protection
 - **Backpacks:** ARC Backpack, Airborne Jetpack, ARF Scout Pack and ARF Radiopack. All carry 50 lb, and the ARC pack and Jetpack are long-range radios if you run TFAR.
+- **No fall damage with a jetpack:** wearing the Airborne Jetpack (or any JLTS jumppack) means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARC Kama + Pauldron, and Airborne and ARF chest harnesses with or without a kama
 - **NVGs:** Rangefinder, ARF Antenna, Macrobinoculars, P2 and ARC visors, and left, right or double headlamps
 
@@ -63,6 +64,11 @@ Attachments are restricted on purpose. For example, the DC-15LE scope only fits 
 - Uses Legion Studios' active camo, so it has LS's cooldown, hit limit and firing settings
 - While cloaked you're next to invisible to AI. Players will still spot a dark shimmer if they're looking for you.
 
+**Two primary weapons**
+- Carry a second primary on your back and swap between them with a keybind
+- Pick where each stowed weapon sits (back, side, front and more) in Configure Addons → 60th Solar Detachment → Two Primary Weapons
+- Admins can whitelist or blacklist which weapons can be carried as a second primary in the same settings
+
 ## Controls
 
 | What | How |
@@ -70,6 +76,7 @@ Attachments are restricted on purpose. For example, the DC-15LE scope only fits 
 | Fire wrist rocket | **Ctrl+R** (change it in Configure Addons → 60th Solar Detachment) |
 | Load / unload wrist rocket | ACE self-interaction → Equipment |
 | Toggle active camo | ACE self-interaction → Equipment, or bind **Toggle Active Camo** in Configure Addons → Legion Studios |
+| Swap primary weapons | **4** (change it in Configure Addons → 60th Solar Detachment), or the Switch button in ACE Arsenal |
 
 ## Required mods
 

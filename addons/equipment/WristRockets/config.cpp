@@ -2,7 +2,7 @@ class CfgPatches {
     class solar_60th_equipment_WristRockets {
         units[] = {};
         weapons[] = {"solar_60th_WristRocket_Ammo"};
-        requiredVersion = 2.0;
+        requiredVersion = 2.02;
         requiredAddons[] = {"ace_common", "ace_interaction", "solar_60th_uniform_Vests"};
     };
 };
