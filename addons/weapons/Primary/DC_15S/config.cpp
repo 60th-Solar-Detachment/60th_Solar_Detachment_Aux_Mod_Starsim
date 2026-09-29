@@ -10,7 +10,10 @@ class CfgPatches {
 class CfgWeapons {
     // 3AS
     class 3AS_DC15S_F;
-    class 3AS_DC15S_GL;
+    class 3AS_DC15S_Base_F;
+    class 3AS_DC15S_GL: 3AS_DC15S_Base_F {
+        class GL_1GL_F;
+    };
 
     class solar_60th_DC15S: 3AS_DC15S_F {
         scope = 2;
@@ -23,5 +26,9 @@ class CfgWeapons {
         scopeArsenal = 2;
         baseWeapon = "solar_60th_DC15S_GL";
         displayName = "[60th] DC-15S GL";
+        // 60th GL ammo (weapons/GL_Ammo) on top of what 3AS already allows
+        class GL_1GL_F: GL_1GL_F {
+            magazineWell[] = {"UGL_40x36", "3AS_1UGL_Magwell", "solar_60th_GL_Magwell"};
+        };
     };
 };
