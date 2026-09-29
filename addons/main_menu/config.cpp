@@ -9,7 +9,8 @@ class CfgPatches
         {
             "solar_60th_main",
             "A3_UI_F",
-            "A3_Data_F_Enoch_Loadorder"
+            "A3_Data_F_Enoch_Loadorder",
+            "ace_arsenal"
         };
         units[] = {};
         weapons[] = {};
@@ -24,6 +25,28 @@ class RscPictureKeepAspect;
 class RscActivePictureKeepAspect;
 class RscControlsGroupNoHScrollbars;
 class RscMainMenuSpotlight;
+
+class solar_60th_RscMainMenuShortcutButton: RscButton
+{
+    type = 1;
+    style = 48;
+    w = "3.5 * (pixelW * pixelGrid * 2)";
+    h = "3.5 * (pixelH * pixelGrid * 2)";
+    colorText[] = {1, 1, 1, 1};
+    colorDisabled[] = {1, 1, 1, 0.30};
+    colorBackground[] = {0, 0, 0, 0};
+    colorBackgroundActive[] = {0, 0, 0, 0};
+    colorBackgroundDisabled[] = {0, 0, 0, 0};
+    colorFocused[] = {0, 0, 0, 0};
+    colorShadow[] = {0, 0, 0, 0};
+    colorBorder[] = {0, 0, 0, 0};
+    shadow = 0;
+    borderSize = 0;
+    offsetX = 0;
+    offsetY = 0;
+    offsetPressedX = 0;
+    offsetPressedY = 0;
+};
 
 class RscDisplayMain: RscStandardDisplay
 {
@@ -247,6 +270,34 @@ class RscDisplayMain: RscStandardDisplay
             offsetY = 0;
             offsetPressedX = 0;
             offsetPressedY = 0;
+        };
+
+        class solar_60th_main_menu_edenShortcut: solar_60th_RscMainMenuShortcutButton
+        {
+            idc = 960013;
+            text = "\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_eden_icon_ca.paa";
+            x = "safeZoneX + (1.25 * (pixelW * pixelGrid * 2))";
+            y = "safeZoneY + safeZoneH - (8.75 * (pixelH * pixelGrid * 2))";
+            tooltip = "Open Eden Editor";
+            onButtonClick = "ctrlActivate ((ctrlParent (_this select 0)) displayCtrl 142);";
+            onMouseEnter = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_eden_icon_hover_ca.paa'";
+            onMouseExit = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_eden_icon_ca.paa'";
+            onMouseButtonDown = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_eden_icon_ca.paa'";
+            onMouseButtonUp = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_eden_icon_hover_ca.paa'";
+        };
+
+        class solar_60th_main_menu_arsenalShortcut: solar_60th_RscMainMenuShortcutButton
+        {
+            idc = 960014;
+            text = "\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_arsenal_icon_ca.paa";
+            x = "safeZoneX + (1.25 * (pixelW * pixelGrid * 2))";
+            y = "safeZoneY + safeZoneH - (4.75 * (pixelH * pixelGrid * 2))";
+            tooltip = "Open ACE Arsenal";
+            action = "playMission ['', '\z\ace\addons\arsenal\missions\Arsenal.VR'];";
+            onMouseEnter = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_arsenal_icon_hover_ca.paa'";
+            onMouseExit = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_arsenal_icon_ca.paa'";
+            onMouseButtonDown = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_arsenal_icon_ca.paa'";
+            onMouseButtonUp = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_main_menu_arsenal_icon_hover_ca.paa'";
         };
     };
 };
