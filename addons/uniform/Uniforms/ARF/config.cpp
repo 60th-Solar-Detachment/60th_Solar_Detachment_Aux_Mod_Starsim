@@ -62,7 +62,7 @@ class CfgWeapons {
     class solar_60th_Uniform_Clone_ARF_AC: solar_60th_Uniform_Clone_ARF {
         scope = 1;
         scopeArsenal = 0;
-        ls_activeCamo_camouflageCoef = 0; // LS Active Camo Intensity
+        ls_activeCamo_camouflageCoef = 0.1; // LS Active Camo Intensity
         class ItemInfo: ItemInfo {
             uniformClass = "solar_60th_Unit_Clone_ARF_AC";
         };

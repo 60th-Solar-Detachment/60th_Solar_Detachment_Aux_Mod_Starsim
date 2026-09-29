@@ -14,7 +14,7 @@
  *  Public: No
  */
 
-if (vehicle player != player) exitWith {}; //Player is in vehicle.
+if (!isNull objectParent player) exitWith {}; //Player is in vehicle.
 
 private _currentWeaponObjects = player getVariable [QGVAR(currentWeaponObjects),[]];
 private _secondPrimaryEquipped = player getVariable [QGVAR(secondPrimaryEquipped),false];
@@ -23,11 +23,7 @@ private _weaponInfo = if (_secondPrimaryEquipped) then {
 } else {
 	player getVariable [QGVAR(secondPrimaryInfo),[]];
 };
-private _currentPositionSelection = if (_secondPrimaryEquipped) then {
-	GVAR(selectedPositionPrimary);
-} else {
-	GVAR(selectedPositionSecondary);
-};
+private _currentPositionSelection = [GVAR(selectedPositionSecondary), GVAR(selectedPositionPrimary)] select _secondPrimaryEquipped;
 
 private _objects = [];
 

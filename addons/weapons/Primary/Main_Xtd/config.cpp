@@ -46,12 +46,13 @@ class XtdGearModels {
             };
             class Sniper {
                 label = "Sniper";
-                values[] = { "Valken_38X", "Firepuncher", "DC_15X" };
+                values[] = { "Valken_38X", "Firepuncher", "DC_15X", "NT_242" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Valken_38X { label = "Valken 38X"; description = "Sniper Rifle"; };
                 class Firepuncher { label = "Firepuncher"; description = "Sniper Rifle"; };
                 class DC_15X { label = "DC-15X"; description = "Heavy Sniper Rifle"; };
+                class NT_242 { label = "NT-242"; description = "Anti-Material Sniper Rifle"; };
             };
             class Heavy {
                 label = "Heavy";
@@ -81,6 +82,7 @@ class XtdGearInfos {
         class solar_60th_Valken38X   { model = "solar_60th_Weapons_Primary"; Sniper = "Valken_38X"; };
         class solar_60th_Firepuncher { model = "solar_60th_Weapons_Primary"; Sniper = "Firepuncher"; };
         class solar_60th_DC15X       { model = "solar_60th_Weapons_Primary"; Sniper = "DC_15X"; };
+        class solar_60th_NT          { model = "solar_60th_Weapons_Primary"; Sniper = "NT_242"; };
         class solar_60th_Z6          { model = "solar_60th_Weapons_Primary"; Heavy = "Z_6"; };
         class solar_60th_DC15L       { model = "solar_60th_Weapons_Primary"; Heavy = "DC_15L"; };
     };

@@ -24,7 +24,7 @@ if (_systemEnabled && (_weapon isNotEqualTo "")) then {
 	private _weaponLowered = toLowerANSI _weapon;
 	private _whitelist = (parseSimpleArray GVAR(whitelistedClasses) apply {toLowerANSI _x});
 	private _blacklist = (parseSimpleArray GVAR(blacklistedClasses) apply {toLowerANSI _x});
-	private _whitelistHasValues = (count _whitelist) > 0;
+	private _whitelistHasValues = _whitelist isNotEqualTo [];
 
 	private _matchesWhitelist = (!_whitelistHasValues) || (_weaponLowered in _whitelist);
 	private _matchesBlacklist = _weaponLowered in _blacklist;

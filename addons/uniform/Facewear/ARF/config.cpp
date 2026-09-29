@@ -31,6 +31,7 @@ class CfgGlasses {
     // Active Camo versions. IDA shows each part by giving its slot a texture, so only the visible slots get camo
     class solar_60th_Harness_Scout_AC: solar_60th_Harness_Scout {
         scope = 1;
+        scopeArsenal = 0; // hide from the arsenal (scope 1 alone is not enough, IDA sets scopeArsenal = 2)
         hiddenSelectionsTextures[] = {
             AC_TEX, // Recon_Harness
             "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""
@@ -43,6 +44,7 @@ class CfgGlasses {
 
     class solar_60th_Harness_Recon_Kama_AC: solar_60th_Harness_Recon_Kama {
         scope = 1;
+        scopeArsenal = 0; // hide from the arsenal (scope 1 alone is not enough, IDA sets scopeArsenal = 2)
         hiddenSelectionsTextures[] = {
             AC_TEX, // Recon_Harness
             "", "",
