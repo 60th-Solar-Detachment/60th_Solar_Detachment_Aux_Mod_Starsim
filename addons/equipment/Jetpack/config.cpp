@@ -3,13 +3,13 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"cba_main", "ace_medical_engine", "JLTS_jumppacks"};
+        requiredAddons[] = {"cba_main", "ace_medical_engine", "jen_jetpacks_core"};
     };
 };
 
-// No fall damage while wearing a jumppack (any backpack with JLTS_isJumppack = 1, so the Airborne Jetpack too).
-// JLTS has its own landing protection, but it only checks height every 0.1 s and kicks in under 3 m,
-// so fast descents hit the ground before it turns on. This checks every frame and scales with fall speed.
+// No fall damage while wearing a jetpack (any backpack with jen_jetpacks_core_isJetpack = 1, so all three Airborne packs).
+// Jenna's Jetpacks only protects landings it controls, not someone dropping from height with the pack on.
+// This checks every frame and scales with fall speed.
 class CfgFunctions {
     class solar_60th {
         class jetpack {
