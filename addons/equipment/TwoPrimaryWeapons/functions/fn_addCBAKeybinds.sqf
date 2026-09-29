@@ -26,11 +26,7 @@
 	{
 		if (commandingMenu isNotEqualTo "") exitWith {};
 		if (!(GVAR(launchers)) && ((secondaryWeapon player) isNotEqualTo "")) exitWith {};
-    	private _delay = if (currentWeapon player isEqualTo "") then {
-			0.1
-		} else {
-			1.4
-		};
+		private _delay = [1.4, 0.1] select (currentWeapon player isEqualTo "");
 		[_delay] call FUNC(switchPrimaryHandler)
 	},
 	{
