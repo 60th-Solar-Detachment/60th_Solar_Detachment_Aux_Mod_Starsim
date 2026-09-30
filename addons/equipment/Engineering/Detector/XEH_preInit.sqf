@@ -46,7 +46,7 @@ private _category = ["60th Solar Detachment", "Mine Detector"];
 [
     "solar_60th_mineDetector_posY", "SLIDER",
     ["Position Y", "Distance from the top edge of the screen (0 = top, 1 = bottom)."],
-    _category, [0, 1, 0.5, 2], 0
+    _category, [0, 1, 0.2, 2], 0
 ] call CBA_fnc_addSetting;
 
 [
