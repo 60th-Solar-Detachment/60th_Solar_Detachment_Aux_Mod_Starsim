@@ -41,6 +41,11 @@ if (!ace_common_isReloading && {!isSwitchingWeapon _unit} && {stance _unit != "P
     // Credit kills and damage to the shooter (setShotParents only works on the server)
     [_rocket, [_unit, _unit]] remoteExecCall ["setShotParents", 2];
 
+    // Firing drops LS active camo (does nothing if it isn't on)
+    if (!isNil "ls_activecamo_fnc_deactivate") then {
+        _unit call ls_activecamo_fnc_deactivate;
+    };
+
     // Launch sound, heard by everone in 150m radius
     private _sound = selectRandom [
         "3AS_Weapons\B2_Rocket_Launcher\sound\B2_Rocket_Launcher_Thump_01.ogg",
