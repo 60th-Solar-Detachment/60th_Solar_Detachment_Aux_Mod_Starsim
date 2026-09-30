@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// 60th HUD, only while wearing a helmet with solar_60th_hud = 1 (for now just the [60th] Clone Airborne Helmet (Dev)):
+// 60th HUD, only while wearing a helmet with solar_60th_hud = 1 (every 60th helmet and its customs):
 // a compass bar across the top, a heading-up squad radar with a squad list, a weapon panel, and a squad
 // helmet cam feed in the bottom right. The Squad Cameras key opens a menu to pick whose helmet cam to watch, with a
 // live preview; close it and their feed stays on the HUD. Helmet cams are cTab's: any helmet on cTab's helmet cam list

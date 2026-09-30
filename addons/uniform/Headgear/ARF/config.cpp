@@ -16,6 +16,7 @@ class CfgWeapons {
         scopeArsenal = 2;
         displayName = "[60th] Clone P1 ARF Helmet";
         ls_activeCamo_camoItem = "solar_60th_Helmet_ARF_AC"; // LS active camo version
+        solar_60th_hud = 1; // 60th HUD (equipment\HUD), the active camo version inherits it
     };
 
     // Active Camo version: blank textures + LS's active camo material. Scop 1 keeps it out of the arsenal

@@ -1,6 +1,6 @@
 /*
  * Whether a unit gets the 60th HUD and the Squad Cameras menu: they need to be wearing a helmet with
- * solar_60th_hud = 1. For now only the [60th] Clone Airborne Helmet (Dev) has it, while the HUD is being tested.
+ * solar_60th_hud = 1. Every 60th helmet has it (uniform\Headgear), and every custom built on one inherits it.
  *
  * Arguments:
  * 0: Unit <OBJECT>

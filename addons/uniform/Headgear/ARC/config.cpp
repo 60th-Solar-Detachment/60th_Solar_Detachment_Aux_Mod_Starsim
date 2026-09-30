@@ -15,6 +15,7 @@ class CfgWeapons {
         scope = 1;
         scopeArsenal = 0;
         displayName = "[60th] Clone ARC Helmet";
+        solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARC helmet inherits it
     };
 
     class solar_60th_Helmet_ARC_Base: solar_60th_Helmet_ARC {

@@ -15,6 +15,7 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone P2 Reserve Helmet";
+        solar_60th_hud = 1; // 60th HUD (equipment\HUD)
     };
 };
 
