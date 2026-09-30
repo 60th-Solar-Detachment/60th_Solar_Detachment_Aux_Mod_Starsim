@@ -82,7 +82,7 @@ class RscTitles {
             class Accent: RscText {
                 idc = 2;
                 x = 0; y = 0; w = 0; h = 0;
-                colorBackground[] = {0.35, 0.75, 0.95, 1};
+                colorBackground[] = {0.85, 0.52, 0.17, 1};
             };
         };
     };

@@ -57,7 +57,7 @@ class solar_60th_medScanner_dlgLabel: RscText {
     idc = -1;
     font = "RobotoCondensedBold";
     sizeEx = QUOTE(PH(0.8));
-    colorText[] = {0.6, 0.78, 0.9, 1};
+    colorText[] = {0.95, 0.72, 0.45, 1};
     colorBackground[] = {0, 0, 0, 0};
     shadow = 0;
 };
@@ -82,8 +82,8 @@ class solar_60th_medScanner_dlgList: RscListBox {
     colorText[] = {1, 1, 1, 1};
     colorSelect[] = {1, 1, 1, 1};
     colorSelect2[] = {1, 1, 1, 1};
-    colorSelectBackground[] = {0.35, 0.75, 0.95, 0.25};
-    colorSelectBackground2[] = {0.35, 0.75, 0.95, 0.25};
+    colorSelectBackground[] = {0.85, 0.52, 0.17, 0.3};
+    colorSelectBackground2[] = {0.85, 0.52, 0.17, 0.3};
     colorSelectRight[] = {1, 1, 1, 1};
     colorSelect2Right[] = {1, 1, 1, 1};
     shadow = 0;
@@ -110,17 +110,17 @@ class solar_60th_RscMedScannerDialog {
         class Background: solar_60th_medScanner_dlgBox {
             idc = 90;
             x = QUOTE(PX(0)); y = QUOTE(PY(0)); w = QUOTE(PW(40)); h = QUOTE(PH(25));
-            colorBackground[] = {0.03, 0.05, 0.07, 0.92};
+            colorBackground[] = {0.08, 0.08, 0.08, 0.92};
         };
         class TitleBand: solar_60th_medScanner_dlgBox {
             idc = 91;
             x = QUOTE(PX(0)); y = QUOTE(PY(0)); w = QUOTE(PW(40)); h = QUOTE(PH(1.6));
-            colorBackground[] = {0.35, 0.75, 0.95, 0.15};
+            colorBackground[] = {0.85, 0.52, 0.17, 0.15};
         };
         class TitleAccent: solar_60th_medScanner_dlgBox {
             idc = 92;
             x = QUOTE(PX(0)); y = QUOTE(PY(1.6)); w = QUOTE(PW(40)); h = QUOTE(PH(0.08));
-            colorBackground[] = {0.35, 0.75, 0.95, 1};
+            colorBackground[] = {0.85, 0.52, 0.17, 1};
         };
         class PatientBand: solar_60th_medScanner_dlgBox {
             idc = 93;

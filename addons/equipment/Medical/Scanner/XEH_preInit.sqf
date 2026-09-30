@@ -67,25 +67,25 @@ private _category = ["60th Solar Detachment", "Med Scanner"];
 [
     "solar_60th_medScanner_colorBackground", "COLOR",
     ["Background Colour", "Panel background colour and transparency."],
-    _category, [0.05, 0.07, 0.09, 0.6], 0
+    _category, [0.08, 0.08, 0.08, 0.7], 0
 ] call CBA_fnc_addSetting;
 
 [
     "solar_60th_medScanner_colorAccent", "COLOR",
     ["Accent Colour", "Colour of the strip down the left side of the panel, the header band and your own row."],
-    _category, [0.35, 0.75, 0.95, 1], 0
+    _category, [0.85, 0.52, 0.17, 1], 0
 ] call CBA_fnc_addSetting;
 
 [
     "solar_60th_medScanner_colorHeader", "COLOR",
     ["Header Colour", "Colour of MED SCAN, the callsign, row numbers, distances and the footer."],
-    _category, [0.6, 0.78, 0.9], 0
+    _category, [0.95, 0.72, 0.45], 0
 ] call CBA_fnc_addSetting;
 
 [
     "solar_60th_medScanner_colorName", "COLOR",
     ["Name Colour", "Colour of squad member names."],
-    _category, [1, 1, 1], 0
+    _category, [0.87, 0.87, 0.87], 0
 ] call CBA_fnc_addSetting;
 
 [
