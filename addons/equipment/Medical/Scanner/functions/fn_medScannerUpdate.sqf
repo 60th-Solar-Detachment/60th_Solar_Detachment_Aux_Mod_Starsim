@@ -1,11 +1,15 @@
 /*
  * Shows, hides and refreshes the Med Scanner HUD. Called by the loop in fn_medScannerInit.
  *
- * Header: SQUAD // <group callsign> ........ <OK count>/<squad size>
- * Rows:   <number or > for you> <name> [LEAD] ..... OK / INJURED / CRITICAL / KIA (10 rows max)
+ * Header: <live dot> MED SCAN // <callsign> ............ <n> CRIT  <n> INJ  <OK count>/<squad size>
+ *         Squad health bar underneath, split by status
+ * Rows:   <squad number or > for you> <name> [SL] [MED] ....... <distance> <bearing>  OK / INJURED / CRITICAL / KIA
+ *         Injured and critical rows also get a blood bar and a vitals line:
+ *         DOWN 1:24  BLOOD 72%  HR 128  SpO2 91%  VF  CPR  AIRWAY  TENSION PTX  BLEEDING  TQ 3:42 ...
+ * Footer: PRIORITY <worst, then nearest casualty>, +N MORE past 12 members, and the scanner interface key
  *
- * Dead members drop out of their group in Arma, so the squad list is remembered: a dead member stays
- * on as KIA until they respawn (same name, replaces the old row) or their body is deleted.
+ * Critical rows pulse, and injured squad members in range get a marker in the world
+ * (drawn by the Draw3D handler in fn_medScannerInit). All of it can be turned off in the options.
  */
 private _unit = call CBA_fnc_currentUnit;
 private _layer = "solar_60th_medScanner";
@@ -19,6 +23,8 @@ private _show = solar_60th_medScanner_enabled
     && {getNumber (configFile >> "CfgWeapons" >> hmd _unit >> "solar_60th_medScanner") == 1};
 
 if (!_show) exitWith {
+    solar_60th_medScanner_markerList = [];
+    solar_60th_medScanner_priority = objNull;
     if (!isNull _display) then {
         _layer cutText ["", "PLAIN"];
         uiNamespace setVariable ["solar_60th_medScanner_display", displayNull];
@@ -31,106 +37,329 @@ if (isNull _display) then {
 };
 if (isNull _display) exitWith {};
 
-// Squad list: [[name, unit], ...], reset when the player changes group
+private _controls = _display getVariable ["solar_60th_medScanner_controls", []];
+if (_controls isEqualTo []) then {
+    _controls = [_display] call solar_60th_fnc_medScannerCreate;
+};
+_controls params ["_headerCtrls", "_rowCtrls", "_footerCtrls"];
+
 private _group = group _unit;
-if (_group isNotEqualTo (missionNamespace getVariable ["solar_60th_medScanner_group", grpNull])) then {
-    solar_60th_medScanner_group = _group;
-    solar_60th_medScanner_members = [];
-};
-
-private _current = units _group;
-private _members = solar_60th_medScanner_members;
-{
-    private _name = name _x;
-    private _index = _members findIf {(_x select 0) == _name};
-    if (_index == -1) then {
-        _members pushBack [_name, _x];
-    } else {
-        _members set [_index, [_name, _x]];
-    };
-} forEach _current;
-
-// Keep current members, and dead ones whose body still exists. Anyone who left alive is dropped
-_members = _members select {
-    private _member = _x select 1;
-    (_member in _current) || {!isNull _member && {!alive _member}}
-};
-
-// Squad leader at the top
 private _leader = leader _group;
-private _leaderIndex = _members findIf {(_x select 1) == _leader};
-if (_leaderIndex > 0) then {
-    private _leaderEntry = _members deleteAt _leaderIndex;
-    _members = [_leaderEntry] + _members;
+private _members = [_unit] call solar_60th_fnc_medScannerSquad;
+
+// Entries: [squad number, name, unit, vitals, distance, bearing]
+private _entries = [];
+{
+    _x params ["_name", "_member"];
+    _entries pushBack [
+        _forEachIndex + 1, _name, _member,
+        [_member] call solar_60th_fnc_medScannerVitals,
+        _unit distance _member, _unit getDir _member
+    ];
+} forEach _members;
+private _squadOrder = +_entries;
+
+// Most urgent first: critical, injured, OK, then KIA. Squad order breaks ties
+if (solar_60th_medScanner_sort == 1) then {
+    private _keyed = _entries apply {[[2, 1, 0, 3] select ((_x select 3) get "status"), _x select 0]};
+    _keyed sort true;
+    _entries = _keyed apply {_squadOrder select ((_x select 1) - 1)};
 };
-solar_60th_medScanner_members = _members;
 
 // Colours from the addon options
 private _fnc_hex = {(_this select [0, 3]) call BIS_fnc_colorRGBtoHTML};
-private _colorHeader = solar_60th_medScanner_colorHeader call _fnc_hex;
-private _colorName = solar_60th_medScanner_colorName call _fnc_hex;
-private _statusColors = [
+private _fnc_rgba = {params ["_color", "_alpha"]; (_color select [0, 3]) + [_alpha]};
+private _statusRGB = [
     solar_60th_medScanner_colorOK,
     solar_60th_medScanner_colorInjured,
     solar_60th_medScanner_colorCritical,
     solar_60th_medScanner_colorKIA
-] apply {_x call _fnc_hex};
+];
+private _statusHex = _statusRGB apply {_x call _fnc_hex};
 private _statusLabels = ["OK", "INJURED", "CRITICAL", "KIA"];
+private _colorHeader = solar_60th_medScanner_colorHeader call _fnc_hex;
+private _colorName = solar_60th_medScanner_colorName call _fnc_hex;
+private _accent = solar_60th_medScanner_colorAccent;
 
 // Names and callsigns are player text, so escape anything structured text would read as markup
 private _fnc_escape = {
     ((_this regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]
 };
+private _fnc_where = {
+    params ["_distance", "_bearing"];
+    private _range = if (_distance < 1000) then {format ["%1m", round _distance]} else {format ["%1km", (round (_distance / 100)) / 10]};
+    format ["%1 %2", _range, ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] select ((round (_bearing / 45)) mod 8)]
+};
+private _fnc_downTime = {
+    private _since = _this getVariable ["solar_60th_medScanner_downSince", -1];
+    [CBA_missionTime - _since] call solar_60th_fnc_medScannerTime
+};
 
-private _size = solar_60th_medScanner_textSize;
-private _smallSize = _size * 0.75;
-private _statuses = _members apply {[_x select 1] call solar_60th_fnc_medScannerStatus};
-private _okCount = 0;
+// Counts per status, for the header
+private _counts = [0, 0, 0, 0];
 {
-    if (_x isEqualTo 0) then {_okCount = _okCount + 1};
-} forEach _statuses;
+    private _status = (_x select 3) get "status";
+    _counts set [_status, (_counts select _status) + 1];
+} forEach _entries;
 
-private _lines = [format [
-    "<t size='%1' font='RobotoCondensedBold' color='%2'>SQUAD</t><t size='%1' color='%2'> // %3</t><t size='%1' align='right' font='RobotoCondensedBold' color='%4'>%5/%6</t>",
-    _size, _colorHeader, (groupId _group) call _fnc_escape, _statusColors select 0, _okCount, count _members
-]];
+// Casualties: injured or critical squad members other than you
+private _casualties = _entries select {
+    ((_x select 3) get "status") in [1, 2] && {(_x select 2) != _unit}
+};
 
-{
-    _x params ["_name", "_member"];
-    private _status = _statuses select _forEachIndex;
-    private _marker = ["&gt;", str (_forEachIndex + 1)] select (_member != _unit);
-    private _lead = ["", format [" <t size='%1' color='%2'>LEAD</t>", _smallSize, _colorHeader]] select (_member == _leader);
-    private _nameColor = [_colorName, _statusColors select 3] select (_status == 3);
+// World markers: [unit, colour, label] for the Draw3D handler
+solar_60th_medScanner_markerList = if (solar_60th_medScanner_markers) then {
+    (_casualties select {(_x select 4) <= solar_60th_medScanner_markerRange}) apply {
+        private _status = (_x select 3) get "status";
+        private _label = [_x select 1, format ["%1  DOWN %2", _x select 1, (_x select 2) call _fnc_downTime]] select (_status == 2);
+        [_x select 2, [_statusRGB select _status, 1] call _fnc_rgba, _label]
+    }
+} else {[]};
 
-    _lines pushBack format [
-        "<t size='%1' color='%2'>%3  </t><t size='%4' color='%5'>%6</t>%7<t size='%4' align='right' font='RobotoCondensedBold' color='%8'>%9</t>",
-        _smallSize, _colorHeader, _marker,
-        _size, _nameColor, _name call _fnc_escape, _lead,
-        _statusColors select _status, _statusLabels select _status
-    ];
-} forEach (_members select [0, 10]);
+// Priority: worst status first, then nearest. The scanner interface opens on them
+private _priority = [];
+if (_casualties isNotEqualTo []) then {
+    private _keyed = _casualties apply {[-((_x select 3) get "status"), _x select 4, _x select 0]};
+    _keyed sort true;
+    _priority = _squadOrder select (((_keyed select 0) select 2) - 1);
+};
+solar_60th_medScanner_priority = [objNull, _priority select 2] select (_priority isNotEqualTo []);
 
 // Layout
-private _padding = 0.008 * _size;
-private _accentWidth = 0.004;
+private _s = solar_60th_medScanner_textSize;
+private _small = 0.8;
+private _interval = solar_60th_medScanner_interval;
+private _pulse = !(missionNamespace getVariable ["solar_60th_medScanner_pulse", false]);
+solar_60th_medScanner_pulse = _pulse;
+
 private _posX = safeZoneX + solar_60th_medScanner_posX * safeZoneW;
 private _posY = safeZoneY + solar_60th_medScanner_posY * safeZoneH;
 private _w = solar_60th_medScanner_width * safeZoneW;
+private _accentW = 0.0035;
+private _padX = 0.006 * _s;
+private _padY = 0.006 * _s;
+private _gap = 0.003 * _s;
+private _stripW = 3 * pixelW;
+private _barH = 0.0035 * _s;
+private _innerX = _posX + _accentW + _padX;
+private _innerW = _w - _accentW - 2 * _padX;
 
-private _content = _display displayCtrl 3;
-_content ctrlSetStructuredText parseText (_lines joinString "<br/>");
-_content ctrlSetPosition [_posX + _accentWidth + _padding, _posY + _padding, _w - _accentWidth - 2 * _padding, 1];
-_content ctrlCommit 0;
-private _h = ctrlTextHeight _content;
-_content ctrlSetPosition [_posX + _accentWidth + _padding, _posY + _padding, _w - _accentWidth - 2 * _padding, _h];
-_content ctrlCommit 0;
+// Sets structured text and fits the control's height to it. Returns the height
+private _fnc_setText = {
+    params ["_ctrl", "_text", "_left", "_top", "_width"];
+    _ctrl ctrlSetStructuredText parseText _text;
+    _ctrl ctrlSetPosition [_left, _top, _width, 1];
+    _ctrl ctrlCommit 0;
+    private _height = ctrlTextHeight _ctrl;
+    _ctrl ctrlSetPosition [_left, _top, _width, _height];
+    _ctrl ctrlCommit 0;
+    _ctrl ctrlShow true;
+    _height
+};
+private _fnc_setBox = {
+    params ["_ctrl", "_color", "_position"];
+    _ctrl ctrlSetBackgroundColor _color;
+    _ctrl ctrlSetPosition _position;
+    _ctrl ctrlCommit 0;
+    _ctrl ctrlShow true;
+};
+// Fades between full and _fade over one update, alternating each update. Call after the control is positioned
+private _fnc_pulse = {
+    params ["_ctrl", "_fade"];
+    _ctrl ctrlSetFade ([_fade, 0] select _pulse);
+    _ctrl ctrlCommit _interval;
+};
+private _fnc_noPulse = {
+    _this ctrlSetFade 0;
+    _this ctrlCommit 0;
+};
 
+// Header
+_headerCtrls params ["_band", "_dot", "_title", "_healthBars"];
+private _y = _posY;
+private _dotH = 0.009 * _s;
+private _dotW = _dotH * pixelW / pixelH;
+private _titleLeft = _innerX + _dotW + _padX;
+
+private _headerText = format [
+    "<t size='%1' font='RobotoCondensedBold' color='%2'>MED SCAN</t><t size='%1' color='%2'>  //  %3</t>",
+    _s * 1.1, _colorHeader, (groupId _group) call _fnc_escape
+];
+private _fnc_summary = {
+    params ["_text", "_color"];
+    format ["<t size='%1' align='right' font='RobotoCondensedBold' color='%2'>%3</t>", _s * 0.9, _color, _text]
+};
+if ((_counts select 2) > 0) then {
+    _headerText = _headerText + ([format ["%1 CRIT   ", _counts select 2], _statusHex select 2] call _fnc_summary);
+};
+if ((_counts select 1) > 0) then {
+    _headerText = _headerText + ([format ["%1 INJ   ", _counts select 1], _statusHex select 1] call _fnc_summary);
+};
+_headerText = _headerText
+    + ([str (_counts select 0), _statusHex select 0] call _fnc_summary)
+    + ([format ["/%1", count _entries], _colorHeader] call _fnc_summary);
+
+private _headerH = [_title, _headerText, _titleLeft, _y + _padY, _innerX + _innerW - _titleLeft] call _fnc_setText;
+private _healthH = 2 * pixelH * _s max (2 * pixelH);
+private _bandH = _headerH + 2 * _padY + _healthH;
+[_band, [_accent, 0.15] call _fnc_rgba, [_posX + _accentW, _y, _w - _accentW, _bandH]] call _fnc_setBox;
+
+// Live dot: blinks green while scanning, red while anyone is critical
+private _dotColor = [_statusRGB select 0, _statusRGB select 2] select ((_counts select 2) > 0);
+[_dot, [_dotColor, 1] call _fnc_rgba, [_innerX, _y + (_bandH - _healthH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
+[_dot, 0.8] call _fnc_pulse;
+
+// Squad health bar along the bottom of the band: one segment per status, sized by head count
+private _barLeft = _posX + _accentW;
+private _barTotal = _w - _accentW;
+private _barTop = _y + _bandH - _healthH;
+{
+    private _share = if (_entries isEqualTo []) then {0} else {(_counts select _forEachIndex) / count _entries};
+    if (_share > 0) then {
+        [_x, [_statusRGB select _forEachIndex, 0.9] call _fnc_rgba, [_barLeft, _barTop, _barTotal * _share, _healthH]] call _fnc_setBox;
+        _barLeft = _barLeft + _barTotal * _share;
+    } else {
+        _x ctrlShow false;
+    };
+} forEach _healthBars;
+_y = _y + _bandH + _gap;
+
+// Rows
+private _textLeft = _innerX + _stripW + _padX;
+private _textW = _innerW - _stripW - 2 * _padX;
+{
+    _x params ["_bg", "_strip", "_barBg", "_barFill", "_main", "_detail"];
+
+    if (_forEachIndex >= count _entries) then {
+        {_x ctrlShow false} forEach _x;
+    } else {
+        (_entries select _forEachIndex) params ["_number", "_name", "_member", "_vitals", "_distance", "_bearing"];
+        private _status = _vitals get "status";
+        private _isYou = _member == _unit;
+        private _rowTop = _y;
+
+        // Main line
+        private _shortName = [_name, (_name select [0, 15]) + ".."] select (count _name > 17);
+        private _marker = [str _number, "&gt;"] select _isYou;
+        private _nameColor = [_colorName, _statusHex select 3] select (_status == 3);
+        private _tags = "";
+        if (_member == _leader) then {
+            _tags = _tags + format ["  <t size='%1' color='%2'>SL</t>", _s * _small, _colorHeader];
+        };
+        private _medic = _vitals get "medic";
+        if (_medic > 0) then {
+            _tags = _tags + format ["  <t size='%1' color='%2'>%3</t>", _s * _small, _accent call _fnc_hex, ["MED", "DOC"] select (_medic > 1)];
+        };
+        private _where = ["YOU", [_distance, _bearing] call _fnc_where] select !_isYou;
+
+        private _mainText = format ["<t size='%1' color='%2'>%3  </t>", _s * _small, _colorHeader, _marker]
+            + format ["<t size='%1' color='%2'>%3</t>%4", _s, _nameColor, _shortName call _fnc_escape, _tags]
+            + format ["<t size='%1' align='right' color='%2'>%3   </t>", _s * _small, _colorHeader, _where]
+            + format ["<t size='%1' align='right' font='RobotoCondensedBold' color='%2'>%3</t>", _s, _statusHex select _status, _statusLabels select _status];
+
+        private _rowH = ([_main, _mainText, _textLeft, _rowTop + _gap, _textW] call _fnc_setText) + 2 * _gap;
+
+        // Vitals: blood bar and a detail line, for injured and critical
+        if (solar_60th_medScanner_details && {_status in [1, 2]}) then {
+            private _blood = _vitals get "blood";
+            // Green above 85% (ACE's class II hemorrhage line), yellow above 70%, red below
+            private _bloodRGB = _statusRGB select (switch (true) do {
+                case (_blood >= 0.85): {0};
+                case (_blood >= 0.7): {1};
+                default {2};
+            });
+            private _barTop = _rowTop + _rowH;
+            [_barBg, [1, 1, 1, 0.12], [_textLeft, _barTop, _textW, _barH]] call _fnc_setBox;
+            [_barFill, [_bloodRGB, 1] call _fnc_rgba, [_textLeft, _barTop, _textW * _blood, _barH]] call _fnc_setBox;
+
+            private _heartRate = _vitals get "hr";
+            private _spo2 = _vitals get "spo2";
+            private _fnc_value = {
+                params ["_label", "_value", "_bad"];
+                format ["<t size='%1' color='%2'>%3 </t><t size='%1' font='RobotoCondensedBold' color='%4'>%5   </t>", _s * _small, _colorHeader, _label, [_colorName, _statusHex select 2] select _bad, _value]
+            };
+            private _detailText = "";
+            if (_status == 2) then {
+                _detailText = format ["<t size='%1' font='RobotoCondensedBold' color='%2'>DOWN %3   </t>", _s * _small, _statusHex select 2, _member call _fnc_downTime];
+            };
+            _detailText = _detailText
+                + format ["<t size='%1' color='%2'>BLOOD </t><t size='%1' font='RobotoCondensedBold' color='%3'>%4   </t>", _s * _small, _colorHeader, _bloodRGB call _fnc_hex, (str round (_blood * 100)) + "%"]
+                + (["HR", round _heartRate, _heartRate < 40 || {_heartRate > 140}] call _fnc_value)
+                + (["SpO2", (str round _spo2) + "%", _spo2 < 90] call _fnc_value)
+                + format ["<t size='%1' font='RobotoCondensedBold' color='%2'>%3</t>", _s * _small, _statusHex select _status, (_vitals get "flags") joinString "  "];
+
+            private _detailH = [_detail, _detailText, _textLeft, _barTop + _barH + _gap, _textW] call _fnc_setText;
+            _rowH = _rowH + _barH + _detailH + 2 * _gap;
+        } else {
+            {_x ctrlShow false} forEach [_barBg, _barFill, _detail];
+        };
+
+        // Row background: tinted for casualties and your own row, faint stripes for the rest
+        private _bgColor = switch (true) do {
+            case (_status == 2): {[_statusRGB select 2, 0.2] call _fnc_rgba};
+            case (_status == 1): {[_statusRGB select 1, 0.1] call _fnc_rgba};
+            case (_isYou): {[_accent, 0.12] call _fnc_rgba};
+            default {[1, 1, 1, [0.04, 0] select (_forEachIndex mod 2 == 1)]};
+        };
+        [_bg, _bgColor, [_innerX, _rowTop, _innerW, _rowH]] call _fnc_setBox;
+        [_strip, [_statusRGB select _status, 1] call _fnc_rgba, [_innerX, _rowTop, _stripW, _rowH]] call _fnc_setBox;
+        if (_status == 2) then {
+            [_bg, 0.7] call _fnc_pulse;
+            [_strip, 0.7] call _fnc_pulse;
+        } else {
+            _bg call _fnc_noPulse;
+            _strip call _fnc_noPulse;
+        };
+
+        _y = _rowTop + _rowH + _gap;
+    };
+} forEach _rowCtrls;
+
+// Footer: priority casualty, overflow and the scanner interface key
+_footerCtrls params ["_divider", "_footerText"];
+private _footerLines = [];
+if (_priority isNotEqualTo []) then {
+    _priority params ["", "_name", "_member", "_vitals", "_distance", "_bearing"];
+    private _status = _vitals get "status";
+    private _line = format [
+        "<t size='%1' font='RobotoCondensedBold' color='%2'>PRIORITY   </t><t size='%1' color='%3'>%4   </t><t size='%1' font='RobotoCondensedBold' color='%5'>%6   </t><t size='%1' color='%2'>%7</t>",
+        _s * _small, _colorHeader, _colorName, _name call _fnc_escape,
+        _statusHex select _status, _statusLabels select _status, [_distance, _bearing] call _fnc_where
+    ];
+    private _extra = count _entries - count _rowCtrls;
+    if (_extra > 0) then {
+        _line = _line + format ["<t size='%1' align='right' color='%2'>+%3 MORE</t>", _s * _small, _colorHeader, _extra];
+    };
+    _footerLines pushBack _line;
+};
+
+private _keybind = ["60th Solar Detachment", "solar_60th_medScanner_open"] call CBA_fnc_getKeybind;
+if (!isNil "_keybind") then {
+    (_keybind select 5) params [["_key", -1], ["_modifiers", [false, false, false]]];
+    if (_key > 0) then {
+        _footerLines pushBack format [
+            "<t size='%1' color='%2'>[%3]  OPEN SCANNER</t>",
+            _s * 0.7, _colorHeader, ([_key, _modifiers] call CBA_fnc_localizeKey) call _fnc_escape
+        ];
+    };
+};
+
+if (_footerLines isEqualTo []) then {
+    {_x ctrlShow false} forEach _footerCtrls;
+} else {
+    [_divider, [solar_60th_medScanner_colorHeader, 0.3] call _fnc_rgba, [_innerX, _y, _innerW, pixelH]] call _fnc_setBox;
+    _y = _y + pixelH + _gap;
+    _y = _y + ([_footerText, _footerLines joinString "<br/>", _innerX, _y, _innerW] call _fnc_setText);
+};
+
+// Panel
+private _h = _y - _posY + _padY;
 private _background = _display displayCtrl 1;
 _background ctrlSetBackgroundColor solar_60th_medScanner_colorBackground;
-_background ctrlSetPosition [_posX, _posY, _w, _h + 2 * _padding];
+_background ctrlSetPosition [_posX, _posY, _w, _h];
 _background ctrlCommit 0;
 
-private _accent = _display displayCtrl 2;
-_accent ctrlSetBackgroundColor solar_60th_medScanner_colorAccent;
-_accent ctrlSetPosition [_posX, _posY, _accentWidth, _h + 2 * _padding];
-_accent ctrlCommit 0;
+private _accentCtrl = _display displayCtrl 2;
+_accentCtrl ctrlSetBackgroundColor _accent;
+_accentCtrl ctrlSetPosition [_posX, _posY, _accentW, _h];
+_accentCtrl ctrlCommit 0;

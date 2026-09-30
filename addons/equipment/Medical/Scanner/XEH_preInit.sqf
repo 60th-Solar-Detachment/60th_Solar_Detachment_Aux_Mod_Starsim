@@ -25,7 +25,7 @@ private _category = ["60th Solar Detachment", "Med Scanner"];
 [
     "solar_60th_medScanner_width", "SLIDER",
     ["Width", "Panel width as a share of the screen width."],
-    _category, [0.1, 0.5, 0.2, 2], 0
+    _category, [0.1, 0.5, 0.24, 2], 0
 ] call CBA_fnc_addSetting;
 
 [
@@ -41,6 +41,30 @@ private _category = ["60th Solar Detachment", "Med Scanner"];
 ] call CBA_fnc_addSetting;
 
 [
+    "solar_60th_medScanner_sort", "LIST",
+    ["Sort", "Squad order keeps everyone in place. Most urgent first puts critical, then injured, at the top."],
+    _category, [[0, 1], ["Squad order", "Most urgent first"], 1], 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_medScanner_details", "CHECKBOX",
+    ["Show Vitals", "Time down, blood, heart rate, SpO2 and what's wrong (rhythm, CPR, airway, pneumothorax, bleeding, tourniquet time, fractures) under injured and critical members."],
+    _category, true, 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_medScanner_markers", "CHECKBOX",
+    ["Casualty Markers", "Show a marker over injured and critical squad members, with an arrow at the screen edge when they're off screen."],
+    _category, true, 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_medScanner_markerRange", "SLIDER",
+    ["Casualty Marker Range", "Casualties further away than this (metres) get no marker."],
+    _category, [25, 1000, 300, 0], 0
+] call CBA_fnc_addSetting;
+
+[
     "solar_60th_medScanner_colorBackground", "COLOR",
     ["Background Colour", "Panel background colour and transparency."],
     _category, [0.05, 0.07, 0.09, 0.6], 0
@@ -48,13 +72,13 @@ private _category = ["60th Solar Detachment", "Med Scanner"];
 
 [
     "solar_60th_medScanner_colorAccent", "COLOR",
-    ["Accent Colour", "Colour of the strip down the left side of the panel."],
+    ["Accent Colour", "Colour of the strip down the left side of the panel, the header band and your own row."],
     _category, [0.35, 0.75, 0.95, 1], 0
 ] call CBA_fnc_addSetting;
 
 [
     "solar_60th_medScanner_colorHeader", "COLOR",
-    ["Header Colour", "Colour of SQUAD, the callsign and the row numbers."],
+    ["Header Colour", "Colour of MED SCAN, the callsign, row numbers, distances and the footer."],
     _category, [0.6, 0.78, 0.9], 0
 ] call CBA_fnc_addSetting;
 
