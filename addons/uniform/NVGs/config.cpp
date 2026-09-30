@@ -36,12 +36,16 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Rangefinder";
+        visionMode[] = {"Normal", "NVG", "TI"};
+        thermalMode[] = {0}; // white hot only
     };
 
     class solar_60th_NVG_Specialist: lsd_gar_arfAntenna_nvg {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] ARF Antenna";
+        visionMode[] = {"Normal", "NVG", "TI"};
+        thermalMode[] = {0}; // white hot only
         ls_activeCamo_camoItem = "solar_60th_NVG_Specialist_AC"; // LS active camo version
     };
 
@@ -57,12 +61,16 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Macrobinocular";
+        visionMode[] = {"Normal", "NVG", "TI"};
+        thermalMode[] = {0}; // white hot only
     };
 
     class solar_60th_NVG_Macro_Flipped: IDA_Clone_NVG_flipped {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Macrobinocular (Flipped)";
+        visionMode[] = {"Normal", "NVG", "TI"};
+        thermalMode[] = {0}; // white hot only
     };
 
     class solar_60th_lamp_left: ls_cloneNVG_phase2Headlamp {
@@ -87,12 +95,16 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] P2 Visor";
+        visionMode[] = {"Normal", "NVG", "TI"};
+        thermalMode[] = {0}; // white hot only
     };
 
     class solar_60th_ARC_visor: lsd_gar_p2Commander_nvg {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] ARC Visor";
+        visionMode[] = {"Normal", "NVG", "TI"};
+        thermalMode[] = {0}; // white hot only
     };
 
     // Shows the squad medical HUD while worn (equipment\Medical\Scanner). Customs inheriting from it get the HUD too
