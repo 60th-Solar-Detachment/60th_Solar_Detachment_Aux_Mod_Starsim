@@ -200,7 +200,8 @@ class cTab_settings
 		// 60th helmets: every class inheriting from these (customs, variants) gets a helmet cam automatically
 		"solar_60th_Helmet_Airborne",
 		"solar_60th_Helmet_ARC",
-		"solar_60th_Helmet_ARF"
+		"solar_60th_Helmet_ARF",
+		"solar_60th_Helmet_Reserve"
 	};
 };
 class cTab_keys
