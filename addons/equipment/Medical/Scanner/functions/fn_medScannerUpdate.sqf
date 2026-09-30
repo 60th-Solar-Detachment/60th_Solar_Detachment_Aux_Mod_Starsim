@@ -123,7 +123,8 @@ if (_casualties isNotEqualTo []) then {
     _keyed sort true;
     _priority = _squadOrder select (((_keyed select 0) select 2) - 1);
 };
-solar_60th_medScanner_priority = [objNull, _priority select 2] select (_priority isNotEqualTo []);
+// Both sides of an [a, b] select are evaluated, so this has to be an if: _priority is empty with no casualties
+solar_60th_medScanner_priority = if (_priority isEqualTo []) then {objNull} else {_priority select 2};
 
 // Layout
 private _s = solar_60th_medScanner_textSize;
