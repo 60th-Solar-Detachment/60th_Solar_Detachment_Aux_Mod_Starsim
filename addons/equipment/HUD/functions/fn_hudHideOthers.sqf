@@ -7,14 +7,15 @@
  *
  * Arguments:
  * 0: 60th HUD is showing <BOOL>
+ * 1: Looking through binoculars <BOOL> (default: false)
  *
  * Return Value:
  * None
  */
-params ["_showing"];
+params ["_showing", ["_binoculars", false]];
 
-// Vanilla weapon info (showHud "info")
-private _hideVanilla = _showing && {solar_60th_hud_weapon} && {solar_60th_hud_hideVanilla};
+// Vanilla weapon info (showHud "info"). Left on through binoculars: their bearing and distance readout is part of it
+private _hideVanilla = _showing && {!_binoculars} && {solar_60th_hud_weapon} && {solar_60th_hud_hideVanilla};
 if (_hideVanilla isNotEqualTo (missionNamespace getVariable ["solar_60th_hud_vanillaHidden", false])) then {
     solar_60th_hud_vanillaHidden = _hideVanilla;
     if (!isNil "ace_common_fnc_showHud") then {

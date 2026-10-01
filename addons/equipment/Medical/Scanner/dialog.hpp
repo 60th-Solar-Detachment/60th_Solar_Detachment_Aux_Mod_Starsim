@@ -1,6 +1,9 @@
-// Med Scanner interface: squad list, patient header, ACE's body image, vitals tiles, full condition scan,
-// ACE's per-body-part injury list (with KAT's additions) and the treatment log. Opened with solar_60th_fnc_medScannerOpen,
-// refreshed by solar_60th_fnc_medScannerDialog.
+// Med Scanner interface (doctors only): squad list, patient header, ACE's body image, vitals tiles, full condition
+// scan, ACE's per-body-part injury list (with KAT's additions) and the treatment log. Opened with
+// solar_60th_fnc_medScannerOpen, refreshed by solar_60th_fnc_medScannerDialog.
+//
+// Clone helmet style: every section has an accent header tab with a rule running off it, and
+// solar_60th_fnc_medScannerOpen puts accent corner brackets on the window, lists, body and tiles.
 //
 // Laid out on the standard 40 x 25 GUI grid, the same one ACE's medical menu uses, so ACE's body image fits as is.
 
@@ -55,18 +58,35 @@ class solar_60th_medScanner_dlgBox: RscText {
 };
 class solar_60th_medScanner_dlgLabel: RscText {
     idc = -1;
-    font = "RobotoCondensedBold";
-    sizeEx = QUOTE(PH(0.8));
+    font = "PuristaMedium";
+    sizeEx = QUOTE(PH(0.75));
     colorText[] = {0.95, 0.72, 0.45, 1};
     colorBackground[] = {0, 0, 0, 0};
     shadow = 0;
+};
+// Section header tab: solid accent block, dark letters
+class solar_60th_medScanner_dlgTab: RscText {
+    idc = -1;
+    style = 2;
+    font = "PuristaBold";
+    sizeEx = QUOTE(PH(0.75));
+    colorText[] = {0.08, 0.08, 0.08, 1};
+    colorBackground[] = {0.85, 0.52, 0.17, 0.9};
+    shadow = 0;
+};
+// Rule running off a section tab
+class solar_60th_medScanner_dlgRule: RscText {
+    idc = -1;
+    text = "";
+    h = "pixelH";
+    colorBackground[] = {0.85, 0.52, 0.17, 0.45};
 };
 class solar_60th_medScanner_dlgText: RscStructuredText {
     idc = -1;
     size = QUOTE(PH(0.9));
     colorBackground[] = {0, 0, 0, 0};
     class Attributes {
-        font = "RobotoCondensed";
+        font = "PuristaMedium";
         color = "#ffffff";
         align = "left";
         valign = "middle";
@@ -115,7 +135,24 @@ class solar_60th_RscMedScannerDialog {
         class TitleBand: solar_60th_medScanner_dlgBox {
             idc = 91;
             x = QUOTE(PX(0)); y = QUOTE(PY(0)); w = QUOTE(PW(40)); h = QUOTE(PH(1.6));
-            colorBackground[] = {0.85, 0.52, 0.17, 0.15};
+            colorBackground[] = {0.85, 0.52, 0.17, 0.08};
+        };
+        // Rules off the section tabs
+        class SquadRule: solar_60th_medScanner_dlgRule {
+            idc = 95;
+            x = QUOTE(PX(4.8)); y = QUOTE(PY(2.35)); w = QUOTE(PW(6.2));
+        };
+        class ConditionsRule: solar_60th_medScanner_dlgRule {
+            idc = 96;
+            x = QUOTE(PX(29.13)); y = QUOTE(PY(2.35)); w = QUOTE(PW(10.37));
+        };
+        class PartRule: solar_60th_medScanner_dlgRule {
+            idc = 97;
+            x = QUOTE(PX(34.63)); y = QUOTE(PY(14.75)); w = QUOTE(PW(4.87));
+        };
+        class LogRule: solar_60th_medScanner_dlgRule {
+            idc = 98;
+            x = QUOTE(PX(30.63)); y = QUOTE(PY(20.85)); w = QUOTE(PW(8.87));
         };
         class TitleAccent: solar_60th_medScanner_dlgBox {
             idc = 92;
@@ -141,9 +178,15 @@ class solar_60th_RscMedScannerDialog {
             x = QUOTE(PX(0.5)); y = QUOTE(PY(0.55)); w = QUOTE(PW(0.4)); h = QUOTE(PH(0.5));
             colorBackground[] = {0.35, 0.85, 0.35, 1};
         };
+        class TitleTab: solar_60th_medScanner_dlgTab {
+            idc = 103;
+            text = "MED-ADV";
+            x = QUOTE(PX(1.2)); y = QUOTE(PY(0.3)); w = QUOTE(PW(4)); h = QUOTE(PH(1));
+            sizeEx = QUOTE(PH(0.85));
+        };
         class Title: solar_60th_medScanner_dlgText {
             idc = 101;
-            x = QUOTE(PX(1.1)); y = QUOTE(PY(0.1)); w = QUOTE(PW(22)); h = QUOTE(PH(1.4));
+            x = QUOTE(PX(5.6)); y = QUOTE(PY(0.1)); w = QUOTE(PW(17)); h = QUOTE(PH(1.4));
         };
         class TitleRight: solar_60th_medScanner_dlgText {
             idc = 102;
@@ -151,10 +194,10 @@ class solar_60th_RscMedScannerDialog {
         };
 
         // Squad
-        class SquadLabel: solar_60th_medScanner_dlgLabel {
+        class SquadLabel: solar_60th_medScanner_dlgTab {
             idc = 200;
-            text = "SQUAD";
-            x = QUOTE(PX(0.5)); y = QUOTE(PY(1.9)); w = QUOTE(PW(10.5)); h = QUOTE(PH(0.9));
+            text = "SQD-NET";
+            x = QUOTE(PX(0.5)); y = QUOTE(PY(1.9)); w = QUOTE(PW(4)); h = QUOTE(PH(0.9));
         };
         class SquadList: solar_60th_medScanner_dlgList {
             idc = 201;
@@ -197,27 +240,27 @@ class solar_60th_RscMedScannerDialog {
         TILE(TileBlood,405,415,425,19.83,20.9);
 
         // Conditions, body part and log
-        class ConditionsLabel: solar_60th_medScanner_dlgLabel {
+        class ConditionsLabel: solar_60th_medScanner_dlgTab {
             idc = 500;
             text = "FULL SCAN";
-            x = QUOTE(PX(24.33)); y = QUOTE(PY(1.9)); w = QUOTE(PW(15.17)); h = QUOTE(PH(0.9));
+            x = QUOTE(PX(24.33)); y = QUOTE(PY(1.9)); w = QUOTE(PW(4.5)); h = QUOTE(PH(0.9));
         };
         class ConditionsList: solar_60th_medScanner_dlgList {
             idc = 501;
             x = QUOTE(PX(24.33)); y = QUOTE(PY(2.8)); w = QUOTE(PW(15.17)); h = QUOTE(PH(11.3));
         };
-        class PartLabel: solar_60th_medScanner_dlgLabel {
+        class PartLabel: solar_60th_medScanner_dlgTab {
             idc = 510;
-            x = QUOTE(PX(24.33)); y = QUOTE(PY(14.3)); w = QUOTE(PW(15.17)); h = QUOTE(PH(0.9));
+            x = QUOTE(PX(24.33)); y = QUOTE(PY(14.3)); w = QUOTE(PW(10)); h = QUOTE(PH(0.9));
         };
         class PartList: solar_60th_medScanner_dlgList {
             idc = 511;
             x = QUOTE(PX(24.33)); y = QUOTE(PY(15.2)); w = QUOTE(PW(15.17)); h = QUOTE(PH(5));
         };
-        class LogLabel: solar_60th_medScanner_dlgLabel {
+        class LogLabel: solar_60th_medScanner_dlgTab {
             idc = 520;
             text = "TREATMENT LOG";
-            x = QUOTE(PX(24.33)); y = QUOTE(PY(20.4)); w = QUOTE(PW(15.17)); h = QUOTE(PH(0.9));
+            x = QUOTE(PX(24.33)); y = QUOTE(PY(20.4)); w = QUOTE(PW(6)); h = QUOTE(PH(0.9));
         };
         class LogList: solar_60th_medScanner_dlgList {
             idc = 521;

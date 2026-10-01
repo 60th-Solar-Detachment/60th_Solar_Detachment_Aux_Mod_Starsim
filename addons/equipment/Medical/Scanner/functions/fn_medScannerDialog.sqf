@@ -1,6 +1,7 @@
 /*
  * Refreshes the Med Scanner interface. Called twice a second while it's open (fn_medScannerOpen), and straight away
- * when a squad member or body part is picked. Closes it if the scanner comes off or the player dies.
+ * when a squad member or body part is picked. Closes it if the player loses doctor access (helmet off, medic class
+ * changed) or dies.
  *
  * Squad list:  every squad member with status, pick one to scan them
  * Patient:     name, status, time down, triage card, distance and bearing
@@ -14,7 +15,7 @@ private _display = uiNamespace getVariable ["solar_60th_medScanner_dialog", disp
 if (isNull _display) exitWith {};
 
 private _unit = call CBA_fnc_currentUnit;
-if (!alive _unit || {getNumber (configFile >> "CfgWeapons" >> hmd _unit >> "solar_60th_medScanner") != 1}) exitWith {
+if (!alive _unit || {([_unit] call solar_60th_fnc_medScannerTier) < 2}) exitWith {
     _display closeDisplay 2;
 };
 
@@ -42,7 +43,7 @@ private _fnc_escape = {
 };
 private _fnc_where = {
     params ["_distance", "_bearing"];
-    private _range = if (_distance < 1000) then {format ["%1m", round _distance]} else {format ["%1km", (round (_distance / 100)) / 10]};
+    private _range = if (_distance < 1000) then {format ["%1M", round _distance]} else {format ["%1KM", (round (_distance / 100)) / 10]};
     format ["%1 %2", _range, ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] select ((round (_bearing / 45)) mod 8)]
 };
 // Severity for a value: [value, critical below, warning below, warning above, critical above] -> 0 good, 1 warning, 2 critical
@@ -109,7 +110,7 @@ if (lbCurSel _squadList != _targetIndex) then {
 // Title
 private _time = date;
 (_display displayCtrl 101) ctrlSetStructuredText parseText format [
-    "<t size='1.3' font='RobotoCondensedBold' color='%1'>MED SCAN</t><t size='1.3' color='%1'>  //  SQUAD TRIAGE</t>",
+    "<t size='1.3' font='PuristaBold' color='%1'>SQUAD TRIAGE</t><t size='1.3' font='PuristaLight' color='%1'>  //  DOCTOR ACCESS</t>",
     _colorHeader
 ];
 private _summary = [];
@@ -118,8 +119,8 @@ if ((_counts select 1) > 0) then {_summary pushBack format ["<t color='%1'>%2 IN
 _summary pushBack format ["<t color='%1'>%2 OK</t>", _statusHex select 0, _counts select 0];
 if ((_counts select 3) > 0) then {_summary pushBack format ["<t color='%1'>%2 KIA</t>", _statusHex select 3, _counts select 3]};
 (_display displayCtrl 102) ctrlSetStructuredText parseText format [
-    "<t align='right' size='1.05' font='RobotoCondensedBold'>%1</t><t align='right' size='1.05' color='%2'>     %3  //  %4:%5</t>",
-    _summary joinString "   ", _colorHeader, (groupId _group) call _fnc_escape,
+    "<t align='right' size='1.05' font='PuristaBold'>%1</t><t align='right' size='1.05' color='%2'>     %3  //  %4:%5</t>",
+    _summary joinString "   ", _colorHeader, toUpper ((groupId _group) call _fnc_escape),
     [_time select 3, 2] call CBA_fnc_formatNumber, [_time select 4, 2] call CBA_fnc_formatNumber
 ];
 
@@ -137,15 +138,15 @@ if (_target == _leader) then {_tags = _tags + format ["  <t size='0.8' color='%1
 private _medic = _targetVitals get "medic";
 if (_medic > 0) then {_tags = _tags + format ["  <t size='0.8' color='%1'>%2</t>", _accentHex, ["MEDIC", "DOCTOR"] select (_medic > 1)]};
 (_display displayCtrl 300) ctrlSetStructuredText parseText format [
-    "<t size='1.25' font='RobotoCondensedBold' color='%1'>%2</t>%3<t size='1.25' align='right' font='RobotoCondensedBold' color='%4'>%5</t>",
-    _colorName, _targetName call _fnc_escape, _tags, _statusHex select _status, _statusLabels select _status
+    "<t size='1.25' font='PuristaBold' color='%1'>%2</t>%3<t size='1.25' align='right' font='PuristaBold' color='%4'>%5</t>",
+    _colorName, toUpper (_targetName call _fnc_escape), _tags, _statusHex select _status, _statusLabels select _status
 ];
 
 private _info = [];
 if (_status == 2) then {
     private _since = _target getVariable ["solar_60th_medScanner_downSince", -1];
     if (_since >= 0) then {
-        _info pushBack format ["<t color='%1' font='RobotoCondensedBold'>DOWN %2</t>", _statusHex select 2, [CBA_missionTime - _since] call solar_60th_fnc_medScannerTime];
+        _info pushBack format ["<t color='%1' font='PuristaBold'>DOWN %2</t>", _statusHex select 2, [CBA_missionTime - _since] call solar_60th_fnc_medScannerTime];
     };
 };
 private _triage = _target getVariable ["ace_medical_triageLevel", 0];
@@ -157,7 +158,7 @@ private _where = if (_target == _unit) then {"SELF SCAN"} else {[_unit distance 
 _info pushBack format ["<t color='%1'>%2</t>", _colorHeader, _where];
 private _flags = _targetVitals get "flags";
 if (_flags isNotEqualTo []) then {
-    _info pushBack format ["<t color='%1' font='RobotoCondensedBold'>%2</t>", _statusHex select _status, (_flags select [0, 3]) joinString "  "];
+    _info pushBack format ["<t color='%1' font='PuristaBold'>%2</t>", _statusHex select _status, (_flags select [0, 3]) joinString "  "];
 };
 (_display displayCtrl 301) ctrlSetStructuredText parseText format ["<t size='0.8'>%1</t>", _info joinString "<t color='#555555'>   |   </t>"];
 (_display displayCtrl 94) ctrlSetBackgroundColor ([_statusRGB select _status, 1] call _fnc_rgba);
@@ -167,7 +168,7 @@ private _part = solar_60th_medScanner_bodyPart;
 private _partNames = ["HEAD", "TORSO", "LEFT ARM", "RIGHT ARM", "LEFT LEG", "RIGHT LEG"];
 [_display displayCtrl 6000, _target, _part] call ace_medical_gui_fnc_updateBodyImage;
 (_display displayCtrl 310) ctrlSetStructuredText parseText format [
-    "<t size='0.75' align='center' color='%1'>INSPECTING  </t><t size='0.75' align='center' font='RobotoCondensedBold' color='%2'>%3</t><t size='0.75' align='center' color='%1'>   //   click the body to pick a part</t>",
+    "<t size='0.75' align='center' color='%1'>INSPECTING  </t><t size='0.75' align='center' font='PuristaBold' color='%2'>%3</t><t size='0.75' align='center' font='PuristaLight' color='%1'>   //   CLICK THE BODY TO PICK A PART</t>",
     _colorHeader, _colorName, _partNames select _part
 ];
 
@@ -209,7 +210,7 @@ private _tiles = [
     private _bg = _display displayCtrl (400 + _forEachIndex);
     _bg ctrlSetBackgroundColor _tileColor;
     (_display displayCtrl (420 + _forEachIndex)) ctrlSetStructuredText parseText format [
-        "<t size='2' font='RobotoCondensedBold' color='%1'>%2</t><t size='0.8' color='%3'> %4</t>",
+        "<t size='2' font='PuristaBold' color='%1'>%2</t><t size='0.8' color='%3'> %4</t>",
         _valueColor, _value, _colorHeader, _units
     ];
 } forEach _tiles;
@@ -218,7 +219,7 @@ private _tiles = [
 [_display displayCtrl 501, [_target] call solar_60th_fnc_medScannerScan] call solar_60th_fnc_medScannerFillList;
 
 // Body part injuries, through ACE's own list so KAT's additions show too
-(_display displayCtrl 510) ctrlSetText format ["BODY PART  //  %1", _partNames select _part];
+(_display displayCtrl 510) ctrlSetText format ["BODY PART // %1", _partNames select _part];
 [_display displayCtrl 511, _target, _part] call ace_medical_gui_fnc_updateInjuryList;
 
 // Treatment log, only rebuilt when it changes so it keeps its scroll position
@@ -237,6 +238,6 @@ if (_logKey isNotEqualTo (_display getVariable ["solar_60th_medScanner_log", []]
 
 // Hint
 (_display displayCtrl 600) ctrlSetStructuredText parseText format [
-    "<t size='0.6' color='%1'>Pick a squad member to scan them   //   Click the body to inspect a part   //   Esc to close%2</t>",
-    _colorHeader, ["", "   //   Readings from other players update every 10-20 seconds"] select (_target != _unit)
+    "<t size='0.6' font='PuristaLight' color='%1'>PICK A SQUAD MEMBER TO SCAN THEM   //   CLICK THE BODY TO INSPECT A PART   //   ESC TO CLOSE%2</t><t size='0.7' align='right' font='ls_aurebesh' color='%3'>REPUBLIC MEDICAL CORPS</t>",
+    _colorHeader, ["", "   //   READINGS FROM OTHER PLAYERS UPDATE EVERY 10-20 SECONDS"] select (_target != _unit), _accentHex
 ];

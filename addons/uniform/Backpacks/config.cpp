@@ -23,11 +23,11 @@ class CfgPatches {
     NSM_jumppack_is_jumppack = 0; \
     jen_jetpacks_core_isJetpack = 1; \
     jen_jetpacks_core_fuelCapacity = FUEL; \
-    jen_jetpacks_core_fuelCoef = 3; \
+    jen_jetpacks_core_fuelCoef = 1; \
     jen_jetpacks_core_heatCoef = HEAT; \
     jen_jetpacks_core_coolCoef = 2.8; \
     jen_jetpacks_core_acceleration = 4; \
-    jen_jetpacks_core_drag = 6; \
+    jen_jetpacks_core_drag = 3; \
     jen_jetpacks_core_ascensionCoef = 0.9; \
     jen_jetpacks_core_jumpCoef = 1; \
     jen_jetpacks_core_strafeCoef = 1
@@ -65,19 +65,19 @@ class CfgVehicles {
         LOAD_50LB;
         TFAR_LR;
     };
-    // Billeted: JT-12, 200 fuel, heat 1.5 (~34 s on one key, ~15 s on two)
+    // Billeted: JT-12, 300 fuel, heat 1.5 (overheats after ~34 s on one key, ~15 s on two)
     class solar_60th_Jetpack_JT12: ls_cloneBackpack_jt12 {
         scope = 2;
         displayName = "[60th] Airborne Jetpack (Billeted)";
         LOAD_50LB;
         TFAR_LR;
-        JEN_JETPACK(200,1.5);
+        JEN_JETPACK(300,1.5);
         jen_jetpacks_core_particlePoints[] = {"effect_left", "effect_right"};
     };
-    // Cadet: JT-12, 150 fuel, heat 1.9 (~25.5 s on one key, ~11.5 s on two)
+    // Cadet: JT-12, 200 fuel, heat 1.9 (overheats after ~25.5 s on one key, ~11.5 s on two)
     class solar_60th_Jetpack_JT12_Cadet: solar_60th_Jetpack_JT12 {
         displayName = "[60th] Airborne Jetpack (Cadet)";
-        jen_jetpacks_core_fuelCapacity = 150;
+        jen_jetpacks_core_fuelCapacity = 200;
         jen_jetpacks_core_heatCoef = 1.9;
     };
     // Dawn: CDV, same flight as Billeted
@@ -86,7 +86,7 @@ class CfgVehicles {
         displayName = "[60th] Airborne Jetpack (Dawn)";
         LOAD_50LB;
         TFAR_LR;
-        JEN_JETPACK(200,1.5);
+        JEN_JETPACK(300,1.5);
         jen_jetpacks_core_particlePoints[] = {"effect_center"};
     };
 

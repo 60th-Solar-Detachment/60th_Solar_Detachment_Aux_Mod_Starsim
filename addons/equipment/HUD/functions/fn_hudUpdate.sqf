@@ -1,17 +1,21 @@
 /*
  * Shows, hides and refreshes the 60th HUD. Called 5 times a second by the loop in fn_hudInit.
- * Only shows while wearing a helmet with solar_60th_hud = 1 (solar_60th_fnc_hudCanUse).
+ * Only shows while wearing a helmet with solar_60th_hud = 1 (solar_60th_fnc_hudCanUse), and hides while looking
+ * through binoculars. Downed squad members only show as DOWN to medics (solar_60th_fnc_hudIsMedic).
  * Lays out the panels, fills in the squad list, weapon panel and camera feed, runs the helmet cam, and hands the
  * compass and radar what they need to draw every frame (solar_60th_hud_frame, drawn by solar_60th_fnc_hudFrame).
  *
- * Radar:   SQUAD // <callsign> ... <n> DOWN
- *          Heading-up scope, squad members as arrows in their fireteam colour pointing where they face,
- *          and a squad list beside it: name, SL / MED tags, distance, DOWN
- * Weapon:  <slot> ........ [ <fire mode> ]
+ * Clone helmet style: every panel sits in accent corner brackets with an accent header tab.
+ *
+ * Radar:   [SQD-NET] <callsign> ... <n> DOWN
+ *          Heading-up scope with a glowing disc, a heading dial and your view cone, squad members as arrows in their
+ *          fireteam colour pointing where they face, and a squad list beside it: name, SL / MED tags, distance, DOWN
+ * Weapon:  [WPN-SYS] <slot> ........ [ <fire mode> ]
  *          <weapon>
  *          <ammo> / <capacity> .... <n> MAGS, with an ammo bar
  *          ZERO <m>  //  <grenade> x<n>
- * Camera:  CAM // <name> ..... <distance>, then their helmet cam feed, or why there isn't one. Bottom right corner
+ * Camera:  [HLM-CAM] <live dot> <name> ..... <distance>, then their helmet cam feed, or why there isn't one.
+ *          Bottom right corner
  */
 private _unit = call CBA_fnc_currentUnit;
 private _layer = "solar_60th_hud";
@@ -27,7 +31,12 @@ private _show = solar_60th_hud_enabled
     && {!visibleMap}
     && {!_dialogOpen};
 
-[_show] call solar_60th_fnc_hudHideOthers;
+// Looking through binoculars: the 60th HUD steps aside and vanilla info comes back for their bearing and distance
+// readout. DUI stays hidden
+private _binocular = binocular _unit;
+private _inBinoculars = _binocular != "" && {cameraView == "GUNNER"} && {currentWeapon _unit == _binocular};
+[_show, _inBinoculars] call solar_60th_fnc_hudHideOthers;
+if (_inBinoculars) then {_show = false};
 
 // Helmet cam: runs while the feed is on the HUD or the Squad Cameras menu is open
 private _camTarget = missionNamespace getVariable ["solar_60th_hud_camTarget", objNull];
@@ -89,6 +98,78 @@ private _fnc_setBox = {
     _ctrl ctrlCommit 0;
     _ctrl ctrlShow true;
 };
+private _fnc_setPicture = {
+    params ["_ctrl", "_color", "_position"];
+    _ctrl ctrlSetTextColor _color;
+    _ctrl ctrlSetPosition _position;
+    _ctrl ctrlCommit 0;
+    _ctrl ctrlShow true;
+};
+// Holo scan line: a faint accent line that sweeps down a panel every 3 seconds. Restarted whenever the last sweep has
+// finished, so it animates smoothly between updates
+private _fnc_scan = {
+    params ["_ctrl", "_left", "_top", "_width", "_height", "_color"];
+    if (ctrlCommitted _ctrl) then {
+        _ctrl ctrlSetBackgroundColor _color;
+        _ctrl ctrlSetPosition [_left, _top, _width, 2 * pixelH];
+        _ctrl ctrlSetFade 0;
+        _ctrl ctrlCommit 0;
+        _ctrl ctrlSetPosition [_left, _top + _height - 2 * pixelH, _width, 2 * pixelH];
+        _ctrl ctrlSetFade 1;
+        _ctrl ctrlCommit 3;
+    };
+    _ctrl ctrlShow true;
+};
+// Footer strip along the bottom of a panel, inside its brackets: unit code on the left, the panel's name in Aurebesh
+// on the right. Call it at the bottom of the content; returns its height to add to the panel
+private _fnc_footer = {
+    params ["_prefix", "_left", "_top", "_width", "_caption"];
+    private _faint = "#80" + ((solar_60th_hud_colorHeader call _fnc_hex) select [1]); // header colour at 50%
+    private _aure = "#BF" + ((_accent call _fnc_hex) select [1]); // accent at 75%
+    [
+        _controls get (_prefix + "Aure"),
+        format [
+            "<t size='%1' font='PuristaLight' color='%2'>60TH // SD</t><t size='%3' align='right' font='ls_aurebesh' color='%4'>%5</t>",
+            _s * 0.5, _faint, _s * 0.6, _aure, _caption
+        ],
+        _left, _top, _width
+    ] call _fnc_setText
+};
+// Panel frame, clone helmet style: background, holo scan line, a faint accent rule along the top and an accent L in
+// each corner
+private _fnc_frame = {
+    params ["_prefix", "_left", "_top", "_width", "_height"];
+    [_controls get (_prefix + "Bg"), solar_60th_hud_colorBackground, [_left, _top, _width, _height]] call _fnc_setBox;
+    [_controls get (_prefix + "Scan"), _left, _top, _width, _height, [_accent, 0.22] call _fnc_rgba] call _fnc_scan;
+    [_controls get (_prefix + "Rule"), [_accent, 0.45] call _fnc_rgba, [_left, _top, _width, pixelH]] call _fnc_setBox;
+    private _thickW = 2 * pixelW;
+    private _thickH = 2 * pixelH;
+    private _armW = 0.012 * _s;
+    private _armH = _armW * _aspect;
+    private _right = _left + _width;
+    private _bottom = _top + _height;
+    private _color = [_accent, 1] call _fnc_rgba;
+    private _brackets = _controls get (_prefix + "Brackets");
+    {
+        [_brackets select _forEachIndex, _color, _x] call _fnc_setBox;
+    } forEach [
+        [_left, _top, _armW, _thickH], [_left, _top, _thickW, _armH],
+        [_right - _armW, _top, _armW, _thickH], [_right - _thickW, _top, _thickW, _armH],
+        [_left, _bottom - _thickH, _armW, _thickH], [_left, _bottom - _armH, _thickW, _armH],
+        [_right - _armW, _bottom - _thickH, _armW, _thickH], [_right - _thickW, _bottom - _armH, _thickW, _armH]
+    ];
+};
+// Header tab: a solid accent block with the panel's code in dark letters (SQD-NET, WPN-SYS, HLM-CAM)
+private _fnc_tab = {
+    params ["_prefix", "_left", "_top", "_label"];
+    [_controls get (_prefix + "Tab"), [_accent, 0.9] call _fnc_rgba, [_left, _top, _tabW, _tabH]] call _fnc_setBox;
+    private _ctrl = _controls get (_prefix + "TabText");
+    private _textH = [
+        _ctrl, format ["<t size='%1' align='center' font='PuristaBold' color='#141414'>%2</t>", _s * 0.7, _label], _left, _top, _tabW
+    ] call _fnc_setText;
+    _ctrl ctrlSetPosition [_left, _top + (_tabH - _textH) / 2, _tabW, _textH];
+    _ctrl ctrlCommit 0;
+};
 // Hides every control of a part, by key prefix ("radar", "weapon", "cam")
 private _fnc_hide = {
     params ["_prefix"];
@@ -102,30 +183,31 @@ private _s = solar_60th_hud_scale;
 private _aspect = pixelH / pixelW; // x units to y units for the same number of pixels
 private _pad = 0.006 * _s;
 private _gap = 0.004 * _s;
-private _stripW = 0.0035;
+private _stripW = 0.0035; // inset from a panel's left edge, clear of the corner brackets
+private _tabW = 0.08 * _s;
+private _tabH = 0.028 * _s;
 private _pulse = (floor (diag_tickTime * 2)) mod 2 == 0;
 private _screenMargin = 0.005 * safeZoneW;
-// Where the camera feed hangs from: [right edge, bottom], the bottom right corner
-private _camAnchor = [safeZoneX + safeZoneW - _screenMargin, safeZoneY + safeZoneH * 0.98];
+// Positions come from the layout editor (Options > Game > Layout), see solar_60th_fnc_hudLayout
 
 private _frame = createHashMap;
 _frame set ["unit", _unit];
 _frame set ["compass", solar_60th_hud_compass];
 
-// Squad: [unit, colour, down]
+// Squad: [unit, colour, down]. Only medics see who is down (solar_60th_fnc_hudIsMedic)
 private _group = group _unit;
 private _leader = leader _group;
+private _medic = [_unit] call solar_60th_fnc_hudIsMedic;
 private _squad = (units _group) select {alive _x} apply {
     private _color = _teamColors getOrDefault [assignedTeam _x, _teamColors get "MAIN"];
-    [_x, _color, _x getVariable ["ACE_isUnconscious", false]]
+    [_x, _color, _medic && {_x getVariable ["ACE_isUnconscious", false]}]
 };
 _frame set ["squad", _squad];
 
 // Radar
 if (solar_60th_hud_radar) then {
     private _range = solar_60th_hud_radarRange;
-    private _posX = safeZoneX + solar_60th_hud_radarX * safeZoneW;
-    private _posY = safeZoneY + solar_60th_hud_radarY * safeZoneH;
+    ("solar_60th_hud_radar_grid" call solar_60th_fnc_hudLayout) params ["_posX", "_posY"];
     private _sideH = 0.13 * safeZoneH * _s;
     private _sideW = _sideH / _aspect;
     private _listW = 0.1 * safeZoneW * _s;
@@ -134,42 +216,42 @@ if (solar_60th_hud_radar) then {
     _posX = _posX min (safeZoneX + safeZoneW - _w - _screenMargin);
     private _innerX = _posX + _stripW + _pad;
 
-    // Title
+    // Header: SQD-NET tab, then the callsign and how many are down
     private _down = {_x select 2} count _squad;
+    ["radar", _innerX, _posY + _pad, "SQD-NET"] call _fnc_tab;
     private _title = format [
-        "<t size='%1' font='RobotoCondensedBold' color='%2'>SQUAD</t><t size='%1' color='%2'>  //  %3</t>",
-        _s * 0.95, _headerHex, (groupId _group) call _fnc_escape
+        "<t size='%1' font='PuristaMedium' color='%2'>%3</t>",
+        _s * 0.85, _headerHex, toUpper ((groupId _group) call _fnc_escape)
     ];
     if (_down > 0) then {
-        _title = _title + format ["<t size='%1' align='right' font='RobotoCondensedBold' color='%2'>%3 DOWN</t>", _s * 0.85, _warningHex, _down];
+        _title = _title + format ["<t size='%1' align='right' font='PuristaBold' color='%2'>%3 DOWN</t>", _s * 0.8, _warningHex, _down];
     };
-    private _titleH = [_controls get "radarTitle", _title, _innerX, _posY + _pad, _w - _stripW - 2 * _pad] call _fnc_setText;
-    private _scopeTop = _posY + _pad + _titleH + _gap;
+    private _titleX = _innerX + _tabW + _gap;
+    private _titleW = _w - _stripW - 2 * _pad - _tabW - _gap;
+    private _titleH = [_controls get "radarTitle", _title, _titleX, _posY + _pad, _titleW] call _fnc_setText;
+    private _rowH = _titleH max _tabH;
+    (_controls get "radarTitle") ctrlSetPosition [_titleX, _posY + _pad + (_rowH - _titleH) / 2, _titleW, _titleH];
+    (_controls get "radarTitle") ctrlCommit 0;
+    private _scopeTop = _posY + _pad + _rowH + _gap;
 
-    // Scope
+    // Scope: glowing disc, the heading dial (turned to north by the frame) and your view cone
     private _scopeX = _innerX;
-    [_controls get "radarScope", [0, 0, 0, 0.35], [_scopeX, _scopeTop, _sideW, _sideH]] call _fnc_setBox;
     private _ox = _scopeX + _sideW / 2;
     private _oy = _scopeTop + _sideH / 2;
-    [_controls get "radarAxisV", [_accent, 0.15] call _fnc_rgba, [_ox, _scopeTop, pixelW, _sideH]] call _fnc_setBox;
-    [_controls get "radarAxisH", [_accent, 0.15] call _fnc_rgba, [_scopeX, _oy, _sideW, pixelH]] call _fnc_setBox;
-    // Half range square
-    private _halfW = _sideW / 4;
-    private _halfH = _sideH / 4;
-    (_controls get "radarRing") params ["_ringTop", "_ringBottom", "_ringLeft", "_ringRight"];
-    private _ringColor = [_accent, 0.25] call _fnc_rgba;
-    [_ringTop, _ringColor, [_ox - _halfW, _oy - _halfH, 2 * _halfW, pixelH]] call _fnc_setBox;
-    [_ringBottom, _ringColor, [_ox - _halfW, _oy + _halfH, 2 * _halfW, pixelH]] call _fnc_setBox;
-    [_ringLeft, _ringColor, [_ox - _halfW, _oy - _halfH, pixelW, 2 * _halfH]] call _fnc_setBox;
-    [_ringRight, _ringColor, [_ox + _halfW, _oy - _halfH, pixelW, 2 * _halfH]] call _fnc_setBox;
+    [_controls get "radarDisc", [_accent, 0.12] call _fnc_rgba, [_scopeX, _scopeTop, _sideW, _sideH]] call _fnc_setPicture;
+    [_controls get "radarSweep", [_accent, 0.14] call _fnc_rgba, [_scopeX, _scopeTop, _sideW, _sideH]] call _fnc_setPicture;
+    [_controls get "radarDial", [_accent, 0.6] call _fnc_rgba, [_scopeX, _scopeTop, _sideW, _sideH]] call _fnc_setPicture;
+    [_controls get "radarCone", [_accent, 0.3] call _fnc_rgba, [_ox - _sideW / 4, _oy - _sideH / 4, _sideW / 2, _sideH / 2]] call _fnc_setPicture;
     [
         _controls get "radarRangeLabel",
-        format ["<t size='%1' color='%2'>%3m</t>", _s * 0.6, _headerHex, round _range],
+        format ["<t size='%1' font='PuristaMedium' color='%2'>%3M</t>", _s * 0.6, _headerHex, round _range],
         _scopeX + pixelW * 3, _scopeTop + pixelH * 2, _sideW / 2
     ] call _fnc_setText;
 
-    // Where the frame draws blips: centre, metres to screen, half size
-    _frame set ["radar", [_ox, _oy, (_sideW / 2) / _range, (_sideH / 2) / _range, _sideW / 2, _sideH / 2, _range, _s]];
+    // Where the frame draws blips: centre, metres to screen (range sits on the dial's outer ring, 90% out), half size
+    private _ringW = 0.9 * _sideW / 2;
+    private _ringH = 0.9 * _sideH / 2;
+    _frame set ["radar", [_ox, _oy, _ringW / _range, _ringH / _range, _ringW, _ringH, _range, _s]];
 
     // Squad list: you and your leader first, then squad order
     private _listX = _scopeX + _sideW + _pad;
@@ -178,15 +260,15 @@ if (solar_60th_hud_radar) then {
     _ordered = (_ordered select 0) + (_ordered select 1);
     {
         _x params ["_member", "_color", "_isDown"];
-        private _name = name _member;
+        private _name = toUpper name _member;
         if (count _name > 16) then {_name = (_name select [0, 14]) + ".."};
         private _tags = "";
         if (_member == _leader) then {_tags = _tags + " SL"};
         if ((_member getVariable ["ace_medical_medicClass", parseNumber (_member getUnitTrait "medic")]) > 0) then {_tags = _tags + " MED"};
         private _right = switch (true) do {
-            case (_isDown): {format ["<t color='%1' font='RobotoCondensedBold'>DOWN</t>", _warningHex]};
+            case (_isDown): {format ["<t color='%1' font='PuristaBold'>DOWN</t>", _warningHex]};
             case (_member == _unit): {format ["<t color='%1'>YOU</t>", _headerHex]};
-            default {format ["<t color='%1'>%2m</t>", _headerHex, round (_unit distance _member)]};
+            default {format ["<t color='%1'>%2M</t>", _headerHex, round (_unit distance _member)]};
         };
         _lines pushBack format [
             "<t size='%1' font='%2' color='%3'>%4</t><t size='%5' color='%6'>%7</t><t size='%5' align='right'>%8</t>",
@@ -200,9 +282,10 @@ if (solar_60th_hud_radar) then {
     };
     private _listH = [_controls get "radarList", _lines joinString "<br/>", _listX, _scopeTop, _listW] call _fnc_setText;
 
-    private _h = (_scopeTop - _posY) + (_sideH max _listH) + _pad;
-    [_controls get "radarBg", solar_60th_hud_colorBackground, [_posX, _posY, _w, _h]] call _fnc_setBox;
-    [_controls get "radarStrip", [_accent, 1] call _fnc_rgba, [_posX, _posY, _stripW, _h]] call _fnc_setBox;
+    private _footerTop = _scopeTop + (_sideH max _listH) + _gap;
+    private _footerH = ["radar", _innerX, _footerTop, _w - _stripW - 2 * _pad, "SQUAD NET"] call _fnc_footer;
+    private _h = (_footerTop - _posY) + _footerH + _pad;
+    ["radar", _posX, _posY, _w, _h] call _fnc_frame;
     (_controls get "radarYou") ctrlShow true;
 } else {
     "radar" call _fnc_hide;
@@ -216,8 +299,8 @@ if (solar_60th_hud_radar) then {
 //   ---------------------------------------
 //   ZERO 100m  //  RGO GRENADE x2
 private _panelW = 0.21 * safeZoneW * _s;
-private _weaponX = (safeZoneX + solar_60th_hud_weaponX * safeZoneW) min (safeZoneX + safeZoneW - _panelW - _screenMargin);
-private _weaponY = safeZoneY + solar_60th_hud_weaponY * safeZoneH;
+("solar_60th_hud_weapon_grid" call solar_60th_fnc_hudLayout) params ["_weaponX", "_weaponY"];
+_weaponX = _weaponX min (safeZoneX + safeZoneW - _panelW - _screenMargin);
 private _useWeapon = isNull objectParent _unit || {_unit call CBA_fnc_canUseWeapon};
 if (solar_60th_hud_weapon && {_useWeapon}) then {
     private _padX = 0.01 * _s;
@@ -228,12 +311,13 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
     private _weapon = currentWeapon _unit;
     private _y = _weaponY + _padY;
 
+    private _headerLine = "";
     private _nameLine = "";
     private _ammoLine = "";
     private _ammo = 0;
     private _capacity = 0;
     if (_weapon == "") then {
-        _nameLine = format ["<t size='%1' font='RobotoCondensedBold' color='%2'>UNARMED</t>", _s * 0.95, _headerHex];
+        _nameLine = format ["<t size='%1' font='PuristaBold' color='%2'>UNARMED</t>", _s * 0.95, _headerHex];
     } else {
         private _config = configFile >> "CfgWeapons" >> _weapon;
         private _mode = currentWeaponMode _unit;
@@ -252,10 +336,13 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
             case (secondaryWeapon _unit): {"LAUNCHER"};
             default {"WEAPON"};
         };
+        _headerLine = format [
+            "<t size='%1' font='PuristaMedium' color='%2'>%3</t><t size='%4' align='right' font='PuristaBold' color='%5'>[ %6 ]</t>",
+            _s * 0.65, _headerHex, _slot, _s * 0.7, _accent call _fnc_hex, _modeName
+        ];
         _nameLine = format [
-            "<t size='%1' color='%2'>%3</t><t size='%4' align='right' font='RobotoCondensedBold' color='%5'>[ %6 ]</t><br/><t size='%7' font='RobotoCondensedBold' color='%8'>%9</t>",
-            _s * 0.6, _headerHex, _slot, _s * 0.7, _accent call _fnc_hex, _modeName,
-            _s * 0.95, _textHex, (getText (_config >> "displayName")) call _fnc_escape
+            "<t size='%1' font='PuristaSemibold' color='%2'>%3</t>",
+            _s * 0.9, _textHex, toUpper ((getText (_config >> "displayName")) call _fnc_escape)
         ];
 
         private _magazine = currentMagazine _unit;
@@ -274,11 +361,22 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
 
         private _low = _capacity > 0 && {_ammo <= _capacity * 0.25};
         _ammoLine = format [
-            "<t size='%1' font='RobotoCondensedBold' color='%2'>%3</t><t size='%4' color='%5'>  / %6</t><t size='%7' align='right' font='RobotoCondensedBold' color='%8'>%9</t>",
+            "<t size='%1' font='PuristaBold' color='%2'>%3</t><t size='%4' font='PuristaMedium' color='%5'>  / %6</t><t size='%7' align='right' font='PuristaBold' color='%8'>%9</t>",
             _s * 2.1, [_textHex, _warningHex] select _low, _ammo, _s * 0.8, _headerHex, _capacity,
             _s * 1.3, [_textHex, _warningHex] select (_spare == 0), _spare
-        ] + format ["<t size='%1' align='right' color='%2'> MAGS</t>", _s * 0.65, _headerHex];
+        ] + format ["<t size='%1' align='right' font='PuristaMedium' color='%2'> MAGS</t>", _s * 0.65, _headerHex];
     };
+
+    // Header: WPN-SYS tab, then the slot and fire mode
+    ["weapon", _innerX, _y, "WPN-SYS"] call _fnc_tab;
+    private _headerCtrl = _controls get "weaponHeader";
+    private _headerX = _innerX + _tabW + _gap;
+    private _headerW = _innerW - _tabW - _gap;
+    private _headerH = [_headerCtrl, _headerLine, _headerX, _y, _headerW] call _fnc_setText;
+    private _rowH = _headerH max _tabH;
+    _headerCtrl ctrlSetPosition [_headerX, _y + (_rowH - _headerH) / 2, _headerW, _headerH];
+    _headerCtrl ctrlCommit 0;
+    _y = _y + _rowH + _lineGap;
 
     _y = _y + ([_controls get "weaponName", _nameLine, _innerX, _y, _innerW] call _fnc_setText) + _lineGap;
 
@@ -333,42 +431,48 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
     };
     _y = _y + ([
         _controls get "weaponInfo",
-        format ["<t size='%1' color='%2'>%3</t>", _s * 0.65, _headerHex, (_info apply {_x call _fnc_escape}) joinString "     //     "],
+        format ["<t size='%1' font='PuristaMedium' color='%2'>%3</t>", _s * 0.65, _headerHex, (_info apply {_x call _fnc_escape}) joinString "     //     "],
         _innerX, _y, _innerW
     ] call _fnc_setText);
 
+    _y = _y + _lineGap;
+    _y = _y + (["weapon", _innerX, _y, _innerW, "WEAPON SYSTEMS"] call _fnc_footer);
     private _h = _y - _weaponY + _padY;
-    [_controls get "weaponBg", solar_60th_hud_colorBackground, [_weaponX, _weaponY, _panelW, _h]] call _fnc_setBox;
-    [_controls get "weaponStrip", [_accent, 1] call _fnc_rgba, [_weaponX, _weaponY, _stripW, _h]] call _fnc_setBox;
+    ["weapon", _weaponX, _weaponY, _panelW, _h] call _fnc_frame;
 } else {
     "weapon" call _fnc_hide;
 };
 
-// Camera feed, in the bottom right corner
+// Camera feed, bottom right by default. Position and width from the layout editor
 if (!isNull _camTarget) then {
-    private _camW = solar_60th_hud_camWidth * safeZoneW;
-    private _camX = (_camAnchor select 0) - _camW;
+    ("solar_60th_hud_cam_grid" call solar_60th_fnc_hudLayout) params ["_camX", "_camY", "_camW"];
     private _innerX = _camX + _stripW + _pad;
     private _innerW = _camW - _stripW - 2 * _pad;
     private _feedH = (_innerW / 2) * _aspect; // the feed renders at 2:1
     private _status = solar_60th_hud_camStatus;
 
     private _titleText = format [
-        "<t size='%1' font='RobotoCondensedBold' color='%2'>CAM</t><t size='%1' color='%2'>  //  </t><t size='%1' font='RobotoCondensedBold' color='%3'>%4</t><t size='%5' align='right' color='%2'>%6</t>",
-        _s * 0.8, _headerHex, _textHex, (name _camTarget) call _fnc_escape, _s * 0.7,
-        [format ["%1m", round (_unit distance _camTarget)], "OFFLINE"] select (_status != "")
+        "<t size='%1' font='PuristaSemibold' color='%2'>%3</t><t size='%4' align='right' font='PuristaMedium' color='%5'>%6</t>",
+        _s * 0.8, _textHex, toUpper ((name _camTarget) call _fnc_escape), _s * 0.7, _headerHex,
+        [format ["%1M", round (_unit distance _camTarget)], "OFFLINE"] select (_status != "")
     ];
-    // Measure the title first, then stack title and feed upwards from the anchor
-    private _titleCtrl = _controls get "camTitle";
-    private _titleH = [_titleCtrl, _titleText, _innerX, 0, _innerW] call _fnc_setText;
-    private _h = _pad + _titleH + _gap + _feedH + _pad;
-    private _top = (_camAnchor select 1) - _gap - _h;
-
-    [_titleCtrl, _titleText, _innerX + 0.012 * _s, _top + _pad, _innerW - 0.012 * _s] call _fnc_setText;
+    // Header: HLM-CAM tab, the live dot, then their name and distance, with the feed underneath
     private _dotH = 0.008 * _s;
-    [_controls get "camDot", [[1, 0.2, 0.2], [0.25, 1] select (_pulse && {_status == ""})] call _fnc_rgba, [_innerX, _top + _pad + (_titleH - _dotH) / 2, _dotH / _aspect, _dotH]] call _fnc_setBox;
+    private _dotW = _dotH / _aspect;
+    private _titleX = _innerX + _tabW + _gap + _dotW + _gap;
+    private _titleW = _innerW - (_titleX - _innerX);
+    private _titleCtrl = _controls get "camTitle";
+    private _titleH = [_titleCtrl, _titleText, _titleX, 0, _titleW] call _fnc_setText;
+    private _rowH = _titleH max _tabH;
+    private _h = _pad + _rowH + _gap + _feedH + _pad;
+    private _top = _camY;
 
-    private _feedY = _top + _pad + _titleH + _gap;
+    ["cam", _innerX, _top + _pad, "HLM-CAM"] call _fnc_tab;
+    _titleCtrl ctrlSetPosition [_titleX, _top + _pad + (_rowH - _titleH) / 2, _titleW, _titleH];
+    _titleCtrl ctrlCommit 0;
+    [_controls get "camDot", [[1, 0.2, 0.2], [0.25, 1] select (_pulse && {_status == ""})] call _fnc_rgba, [_innerX + _tabW + _gap, _top + _pad + (_rowH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
+
+    private _feedY = _top + _pad + _rowH + _gap;
     private _feed = _controls get "camFeed";
     _feed ctrlSetPosition [_innerX, _feedY, _innerW, _feedH];
     _feed ctrlCommit 0;
@@ -379,15 +483,16 @@ if (!isNull _camTarget) then {
         _statusCtrl ctrlShow false;
     } else {
         _statusCtrl ctrlSetStructuredText parseText format [
-            "<t size='%1' align='center' font='RobotoCondensedBold' color='%2'>%3</t>", _s * 0.9, _warningHex, _status
+            "<t size='%1' align='center' font='PuristaBold' color='%2'>%3</t>", _s * 0.9, _warningHex, _status
         ];
         _statusCtrl ctrlSetPosition [_innerX, _feedY + _feedH / 2 - 0.025 * _s, _innerW, 0.05 * _s];
         _statusCtrl ctrlCommit 0;
         _statusCtrl ctrlShow true;
     };
 
-    [_controls get "camBg", solar_60th_hud_colorBackground, [_camX, _top, _camW, _h]] call _fnc_setBox;
-    [_controls get "camStrip", [_accent, 1] call _fnc_rgba, [_camX, _top, _stripW, _h]] call _fnc_setBox;
+    private _footerH = ["cam", _innerX, _feedY + _feedH + _gap, _innerW, "HELMET CAM"] call _fnc_footer;
+    _h = _h + _footerH + _gap;
+    ["cam", _camX, _top, _camW, _h] call _fnc_frame;
 } else {
     "cam" call _fnc_hide;
 };

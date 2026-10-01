@@ -1,8 +1,10 @@
 /*
  * Shows, hides and refreshes the Mine Detector HUD. Called 20 times a second by the loop in fn_mineDetectorInit.
  *
- * Header:  <live dot> MINE DETECTOR // SWEEPING ............... <n> IN CONE
- *          Turns red with DANGER CLOSE when a contact is inside the danger close distance
+ * Clone helmet style, like the 60th HUD: accent corner brackets, a rule along the top and a header tab.
+ *
+ * Header:  [MIN-DET] <live dot> SWEEPING ............... <n> IN CONE
+ *          Turns red with DANGER CLOSE when a contact is inside the danger close distance, frame and all
  * Scope:   top-down view, forward up, you near the bottom. Range marks, the cone edges and a sweep line.
  *          Contacts in the cone are bright, remembered ones fade out over the contact memory time
  * Meter:   signal strength of the nearest contact in the cone, 16 segments
@@ -114,10 +116,9 @@ private _headerHex = _header call _fnc_hex;
 // Layout
 private _s = solar_60th_mineDetector_textSize;
 private _pulse = (floor (_now * 4)) mod 2 == 0; // flips four times a second
-private _posX = safeZoneX + solar_60th_mineDetector_posX * safeZoneW;
-private _posY = safeZoneY + solar_60th_mineDetector_posY * safeZoneH;
-private _w = solar_60th_mineDetector_width * safeZoneW;
-private _accentW = 0.0035;
+// Position and width from the layout editor (Options > Game > Layout)
+("solar_60th_mineDetector_grid" call solar_60th_fnc_hudLayout) params ["_posX", "_posY", "_w"];
+private _accentW = 0.0035; // inset from the panel's left edge, clear of the corner brackets
 private _padX = 0.006 * _s;
 private _padY = 0.006 * _s;
 private _gap = 0.004 * _s;
@@ -144,29 +145,41 @@ private _fnc_setBox = {
     _ctrl ctrlShow true;
 };
 
-// Header
+// Frame colour: accent, red while danger close
+private _frameColor = [_accent, _dangerColor] select _danger;
+
+// Header: MIN-DET tab, live dot, state ........ <n> IN CONE
 private _band = _controls get "band";
 private _dot = _controls get "dot";
 private _title = _controls get "title";
 private _y = _posY;
+private _tabW = 0.075 * _s;
+private _tabH = 0.026 * _s;
 private _dotH = 0.009 * _s;
 private _dotW = _dotH / _aspect;
-private _titleLeft = _innerX + _dotW + _padX;
+private _titleLeft = _innerX + _tabW + _padX + _dotW + _padX;
 private _stateText = [["SWEEPING", "CONTACT"] select (_live isNotEqualTo []), "DANGER CLOSE"] select _danger;
 private _stateHex = [[_headerHex, _contactColor call _fnc_hex] select (_live isNotEqualTo []), _dangerColor call _fnc_hex] select _danger;
-private _headerText = format [
-    "<t size='%1' font='RobotoCondensedBold' color='%2'>MINE DETECTOR</t><t size='%1' color='%2'>  //  </t><t size='%1' font='RobotoCondensedBold' color='%3'>%4</t>",
-    _s * 1.05, _headerHex, _stateHex, _stateText
-];
+private _headerText = format ["<t size='%1' font='PuristaBold' color='%2'>%3</t>", _s * 1.05, _stateHex, _stateText];
 _headerText = _headerText + format [
-    "<t size='%1' align='right' font='RobotoCondensedBold' color='%2'>%3 IN CONE</t>",
+    "<t size='%1' align='right' font='PuristaBold' color='%2'>%3 IN CONE</t>",
     _s * 0.9, [_headerHex, _contactColor call _fnc_hex] select (_live isNotEqualTo []), count _live
 ];
-private _headerH = [_title, _headerText, _titleLeft, _y + _padY, _innerX + _innerW - _titleLeft] call _fnc_setText;
-private _bandH = _headerH + 2 * _padY;
-private _bandColor = [[_accent, 0.15] call _fnc_rgba, [_dangerColor, [0.2, 0.45] select _pulse] call _fnc_rgba] select _danger;
-[_band, _bandColor, [_posX + _accentW, _y, _w - _accentW, _bandH]] call _fnc_setBox;
-[_dot, [[_accent, _dangerColor] select _danger, [0.25, 1] select _pulse] call _fnc_rgba, [_innerX, _y + (_bandH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
+private _titleW = _innerX + _innerW - _titleLeft;
+private _headerH = [_title, _headerText, _titleLeft, _y + _padY, _titleW] call _fnc_setText;
+private _rowH = _headerH max _tabH;
+_title ctrlSetPosition [_titleLeft, _y + _padY + (_rowH - _headerH) / 2, _titleW, _headerH];
+_title ctrlCommit 0;
+private _bandH = _rowH + 2 * _padY;
+// Band: faint, flashes red while danger close
+private _bandColor = [[_accent, 0.08] call _fnc_rgba, [_dangerColor, [0.2, 0.45] select _pulse] call _fnc_rgba] select _danger;
+[_band, _bandColor, [_posX, _y, _w, _bandH]] call _fnc_setBox;
+[_controls get "tab", [_frameColor, 0.9] call _fnc_rgba, [_innerX, _y + _padY, _tabW, _tabH]] call _fnc_setBox;
+private _tabText = _controls get "tabText";
+private _tabTextH = [_tabText, format ["<t size='%1' align='center' font='PuristaBold' color='#141414'>MIN-DET</t>", _s * 0.85], _innerX, _y + _padY, _tabW] call _fnc_setText;
+_tabText ctrlSetPosition [_innerX, _y + _padY + (_tabH - _tabTextH) / 2, _tabW, _tabTextH];
+_tabText ctrlCommit 0;
+[_dot, [_frameColor, [0.25, 1] select _pulse] call _fnc_rgba, [_innerX + _tabW + _padX, _y + (_bandH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
 _y = _y + _bandH + _gap;
 
 // Scope: you sit 70% of the way down, forward range above, 40% of range behind.
@@ -185,7 +198,7 @@ private _oy = _scopeTop + _range * _sy;
     [_x, [_accent, [0.12, 0.3] select (_forEachIndex == 3)] call _fnc_rgba, [_innerX, _lineY, _innerW, pixelH]] call _fnc_setBox;
     [
         (_controls get "rangeLabels") select _forEachIndex,
-        format ["<t size='%1' color='%2'>%3m</t>", _s * 0.6, _headerHex, round (_fraction * _range)],
+        format ["<t size='%1' font='PuristaMedium' color='%2'>%3M</t>", _s * 0.6, _headerHex, round (_fraction * _range)],
         _innerX + pixelW * 2, _lineY, _innerW / 3
     ] call _fnc_setText;
 } forEach (_controls get "rangeLines");
@@ -275,7 +288,7 @@ _y = _y + _segmentH + _gap;
 private _lines = [];
 if (_nearest isEqualTo []) then {
     _lines pushBack format [
-        "<t size='%1' font='RobotoCondensedBold' color='%2'>NO CONTACT</t><t size='%3' align='right' color='%2'>SWEEP THE GROUND AHEAD</t>",
+        "<t size='%1' font='PuristaBold' color='%2'>NO CONTACT</t><t size='%3' align='right' font='PuristaMedium' color='%2'>SWEEP THE GROUND AHEAD</t>",
         _s, _headerHex, _s * 0.7
     ];
 } else {
@@ -299,7 +312,7 @@ if (_nearest isEqualTo []) then {
     };
     private _color = [_contactColor, _dangerColor] select _danger;
     _lines pushBack format [
-        "<t size='%1' font='RobotoCondensedBold' color='%2'>CONTACT  </t><t size='%1' font='RobotoCondensedBold' color='#dddddd'>%3m</t><t size='%4' color='%5'>   %6 O'CLOCK</t><t size='%4' align='right' font='RobotoCondensedBold' color='%2'>%7</t>",
+        "<t size='%1' font='PuristaBold' color='%2'>CONTACT  </t><t size='%1' font='PuristaBold' color='#dddddd'>%3M</t><t size='%4' font='PuristaMedium' color='%5'>   %6 O'CLOCK</t><t size='%4' align='right' font='PuristaBold' color='%2'>%7</t>",
         _s, _color call _fnc_hex, (round (_distance * 10)) / 10, _s * 0.75, _headerHex, _clock,
         (_type regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]
     ];
@@ -307,7 +320,7 @@ if (_nearest isEqualTo []) then {
 
 private _status = [
     format ["%1 MARKED", count _contacts],
-    format ["RANGE %1m", round _range],
+    format ["RANGE %1M", round _range],
     ["CONE " + str round _cone, "CONE 360"] select (_cone >= 360)
 ];
 private _keybind = ["60th Solar Detachment", "solar_60th_mineDetector_toggle"] call CBA_fnc_getKeybind;
@@ -315,17 +328,60 @@ if (!isNil "_keybind") then {
     (_keybind select 5) params [["_key", -1], ["_modifiers", [false, false, false]]];
     if (_key > 0) then {_status pushBack format ["[%1] OFF", [_key, _modifiers] call CBA_fnc_localizeKey]};
 };
-_lines pushBack format ["<t size='%1' color='%2'>%3</t>", _s * 0.65, _headerHex, _status joinString "   //   "];
+_lines pushBack format ["<t size='%1' font='PuristaMedium' color='%2'>%3</t>", _s * 0.65, _headerHex, _status joinString "   //   "];
 _y = _y + ([_controls get "readout", _lines joinString "<br/>", _innerX, _y, _innerW] call _fnc_setText);
 
-// Panel
+// Footer strip inside the brackets: unit code on the left, the detector's name in Aurebesh on the right (red while
+// danger close)
+_y = _y + _gap;
+_y = _y + ([
+    _controls get "holoAure",
+    format [
+        "<t size='%1' font='PuristaLight' color='#80%2'>60TH // SD</t><t size='%3' align='right' font='ls_aurebesh' color='#BF%4'>MINE DETECTOR</t>",
+        _s * 0.6, _headerHex select [1], _s * 0.75, (_frameColor call _fnc_hex) select [1]
+    ],
+    _innerX, _y, _innerW
+] call _fnc_setText);
+
+// Panel, clone helmet style: background, a faint rule along the top and an L in each corner, red while danger close
 private _h = _y - _posY + _padY;
 private _background = _display displayCtrl 1;
 _background ctrlSetBackgroundColor solar_60th_mineDetector_colorBackground;
 _background ctrlSetPosition [_posX, _posY, _w, _h];
 _background ctrlCommit 0;
 
-private _accentCtrl = _display displayCtrl 2;
-_accentCtrl ctrlSetBackgroundColor ([[_accent, 1] call _fnc_rgba, [_dangerColor, 1] call _fnc_rgba] select _danger);
-_accentCtrl ctrlSetPosition [_posX, _posY, _accentW, _h];
-_accentCtrl ctrlCommit 0;
+private _rule = _display displayCtrl 2;
+_rule ctrlSetBackgroundColor ([_frameColor, 0.45] call _fnc_rgba);
+_rule ctrlSetPosition [_posX, _posY, _w, pixelH];
+_rule ctrlCommit 0;
+
+private _thickW = 2 * pixelW;
+private _thickH = 2 * pixelH;
+private _armW = 0.012 * _s;
+private _armH = _armW * _aspect;
+private _right = _posX + _w;
+private _bottom = _posY + _h;
+private _bracketColor = [_frameColor, 1] call _fnc_rgba;
+private _brackets = _controls get "brackets";
+{
+    [_brackets select _forEachIndex, _bracketColor, _x] call _fnc_setBox;
+} forEach [
+    [_posX, _posY, _armW, _thickH], [_posX, _posY, _thickW, _armH],
+    [_right - _armW, _posY, _armW, _thickH], [_right - _thickW, _posY, _thickW, _armH],
+    [_posX, _bottom - _thickH, _armW, _thickH], [_posX, _bottom - _armH, _thickW, _armH],
+    [_right - _armW, _bottom - _thickH, _armW, _thickH], [_right - _thickW, _bottom - _armH, _thickW, _armH]
+];
+
+// Holo: a faint scan line sweeping down the panel every 3 seconds (restarted when the last sweep finishes), red while
+// danger close
+private _scan = _controls get "holoScan";
+if (ctrlCommitted _scan) then {
+    _scan ctrlSetBackgroundColor ([_frameColor, 0.22] call _fnc_rgba);
+    _scan ctrlSetPosition [_posX, _posY, _w, 2 * pixelH];
+    _scan ctrlSetFade 0;
+    _scan ctrlCommit 0;
+    _scan ctrlSetPosition [_posX, _bottom - 2 * pixelH, _w, 2 * pixelH];
+    _scan ctrlSetFade 1;
+    _scan ctrlCommit 3;
+};
+_scan ctrlShow true;

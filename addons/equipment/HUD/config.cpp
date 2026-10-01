@@ -3,17 +3,18 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "solar_60th_equipment_cTab"};
+        requiredAddons[] = {"cba_main", "cba_settings", "ls_common", "solar_60th_equipment_cTab"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
-// 60th HUD, only while wearing a helmet with solar_60th_hud = 1 (for now just the [60th] Clone Airborne Helmet (Dev)):
+// 60th HUD, only while wearing a helmet with solar_60th_hud = 1 (every 60th helmet and its customs):
 // a compass bar across the top, a heading-up squad radar with a squad list, a weapon panel, and a squad
 // helmet cam feed in the bottom right. The Squad Cameras key opens a menu to pick whose helmet cam to watch, with a
 // live preview; close it and their feed stays on the HUD. Helmet cams are cTab's: any helmet on cTab's helmet cam list
 // (every 60th helmet and its customs) or a unit carrying a cTab helmet camera.
 // Can hide vanilla weapon info and DUI while it's on. Everything is per player in
 // Addon Options > 60th Solar Detachment > HUD, the keys are under Controls > Addon Options.
+// Positions (and the compass and camera feed widths) are set in Options > Game > Layout, see CfgUIGrids below.
 class Extended_PreInit_EventHandlers {
     class solar_60th_hud {
         init = "call compileScript ['\z\solar_60th\addons\equipment\HUD\XEH_preInit.sqf']";
@@ -30,10 +31,61 @@ class CfgFunctions {
             class hudFrame {};
             class hudHasCam {};
             class hudCanUse {};
+            class hudIsMedic {};
             class hudCamera {};
             class hudCamOpen {};
             class hudCamDialog {};
             class hudHideOthers {};
+            class hudBrackets {};
+            class hudLayout {};
+        };
+    };
+};
+
+// Layout editor (Options > Game > Layout): drag the parts of the HUD around, and stretch the compass and camera feed.
+// Saved in the player's profile as IGUI_<name>_X/_Y/_W, read by solar_60th_fnc_hudLayout.
+// Heights here only size the box in the editor, the panels fit their content
+class CfgUIGrids {
+    class IGUI {
+        class Presets {
+            class Arma3 {
+                class Variables {
+                    solar_60th_hud_compass_grid[] = {{"safeZoneX + 0.3 * safeZoneW", "safeZoneY + 0.01 * safeZoneH", "0.4 * safeZoneW", "0.044 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                    solar_60th_hud_radar_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.74 * safeZoneH", "0.13 * safeZoneH * (pixelW / pixelH) + 0.1 * safeZoneW + 0.025", "0.17 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                    solar_60th_hud_weapon_grid[] = {{"safeZoneX + 0.785 * safeZoneW", "safeZoneY + 0.01 * safeZoneH", "0.21 * safeZoneW", "0.1 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                    solar_60th_hud_cam_grid[] = {{"safeZoneX + 0.805 * safeZoneW", "safeZoneY + 0.82 * safeZoneH", "0.19 * safeZoneW", "0.15 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                };
+            };
+        };
+        class Variables {
+            class solar_60th_hud_compass_grid {
+                displayName = "60th HUD: Compass";
+                description = "Heading tape. Drag to move, stretch sideways to change its width.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1, 2};
+                canResize = 1;
+            };
+            class solar_60th_hud_radar_grid {
+                displayName = "60th HUD: Squad Radar";
+                description = "Squad radar and squad list. Size comes from the HUD Scale option.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1};
+                canResize = 0;
+            };
+            class solar_60th_hud_weapon_grid {
+                displayName = "60th HUD: Weapon Panel";
+                description = "Weapon, fire mode, ammo and grenades. Size comes from the HUD Scale option.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1};
+                canResize = 0;
+            };
+            class solar_60th_hud_cam_grid {
+                displayName = "60th HUD: Helmet Cam Feed";
+                description = "Squad helmet cam feed. Drag to move, stretch sideways to change its width.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1, 2};
+                canResize = 1;
+            };
         };
     };
 };

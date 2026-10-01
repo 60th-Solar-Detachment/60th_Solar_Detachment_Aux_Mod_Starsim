@@ -1,31 +1,13 @@
 /*
  * Med Scanner addon options. Every setting is per player (client side), found under
- * Addon Options > 60th Solar Detachment > Med Scanner.
+ * Addon Options > 60th Solar Detachment > Med Scanner. Position and width are set in Options > Game > Layout.
  */
 private _category = ["60th Solar Detachment", "Med Scanner"];
 
 [
     "solar_60th_medScanner_enabled", "CHECKBOX",
-    ["Show HUD", "Show the squad medical panel while wearing a Med Scanner."],
+    ["Show HUD", "Show the squad medical panel while wearing a medic helmet as a medic (basic) or doctor (advanced)."],
     _category, true, 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_medScanner_posX", "SLIDER",
-    ["Position X", "Distance from the left edge of the screen (0 = left, 1 = right)."],
-    _category, [0, 1, 0.01, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_medScanner_posY", "SLIDER",
-    ["Position Y", "Distance from the top edge of the screen (0 = top, 1 = bottom)."],
-    _category, [0, 1, 0.12, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_medScanner_width", "SLIDER",
-    ["Width", "Panel width as a share of the screen width."],
-    _category, [0.1, 0.5, 0.24, 2], 0
 ] call CBA_fnc_addSetting;
 
 [
@@ -72,7 +54,7 @@ private _category = ["60th Solar Detachment", "Med Scanner"];
 
 [
     "solar_60th_medScanner_colorAccent", "COLOR",
-    ["Accent Colour", "Colour of the strip down the left side of the panel, the header band and your own row."],
+    ["Accent Colour", "Corner brackets, header tab, header band and your own row."],
     _category, [0.85, 0.52, 0.17, 1], 0
 ] call CBA_fnc_addSetting;
 

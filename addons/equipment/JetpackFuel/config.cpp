@@ -23,9 +23,9 @@ class CfgWeapons {
         hiddenSelections[] = {"camo"};
         hiddenSelectionsTextures[] = {"a3\structures_f\items\vessels\data\canisterfuel_co.paa"};
         picture = "\z\jen_jetpacks\addons\example\tex\fuelcan\preview_co.paa";
-        jen_jetpacks_core_fuelCanSize = 200; // one can fills a Billeted or Dawn pack (Cadet holds 150)
+        jen_jetpacks_core_fuelCanAmount = 300; // one can fills any pack (Billeted and Dawn hold 300, Cadet 200). Jenna reads fuelCanAmount, not fuelCanSize
         class ItemInfo: CBA_MiscItem_ItemInfo {
-            mass = 100; // 10 lb (mass is in 0.1 lb units)
+            mass = 10; // 1 lb (mass is in 0.1 lb units)
         };
     };
 };

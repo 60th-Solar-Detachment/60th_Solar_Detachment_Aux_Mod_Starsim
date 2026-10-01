@@ -1,6 +1,7 @@
 /*
  * 60th HUD addon options. Every setting is per player (client side), found under
- * Addon Options > 60th Solar Detachment > HUD.
+ * Addon Options > 60th Solar Detachment > HUD. Positions, and the compass and camera feed widths, are set in
+ * Options > Game > Layout (CfgUIGrids in config.cpp).
  */
 private _category = ["60th Solar Detachment", "HUD"];
 
@@ -35,18 +36,6 @@ private _category = ["60th Solar Detachment", "HUD"];
     _category, true, 0
 ] call CBA_fnc_addSetting;
 
-[
-    "solar_60th_hud_compassY", "SLIDER",
-    ["Compass Position Y", "Distance from the top edge of the screen (0 = top, 1 = bottom)."],
-    _category, [0, 1, 0.01, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_hud_compassWidth", "SLIDER",
-    ["Compass Width", "Width as a share of the screen width."],
-    _category, [0.2, 0.8, 0.4, 2], 0
-] call CBA_fnc_addSetting;
-
 // Radar
 [
     "solar_60th_hud_radar", "CHECKBOX",
@@ -60,42 +49,11 @@ private _category = ["60th Solar Detachment", "HUD"];
     _category, [10, 300, 50, 0], 0
 ] call CBA_fnc_addSetting;
 
-[
-    "solar_60th_hud_radarX", "SLIDER",
-    ["Radar Position X", "Distance from the left edge of the screen (0 = left, 1 = right). Kept on screen if it would run off the right edge."],
-    _category, [0, 1, 0.01, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_hud_radarY", "SLIDER",
-    ["Radar Position Y", "Distance from the top edge of the screen (0 = top, 1 = bottom)."],
-    _category, [0, 1, 0.74, 2], 0
-] call CBA_fnc_addSetting;
-
 // Weapon
 [
     "solar_60th_hud_weapon", "CHECKBOX",
     ["Weapon Panel", "Weapon, fire mode, ammo, magazines, zeroing and grenades."],
     _category, true, 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_hud_weaponX", "SLIDER",
-    ["Weapon Panel Position X", "Distance from the left edge of the screen (0 = left, 1 = right). Kept on screen if it would run off the right edge."],
-    _category, [0, 1, 0.8, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_hud_weaponY", "SLIDER",
-    ["Weapon Panel Position Y", "Distance from the top edge of the screen (0 = top, 1 = bottom)."],
-    _category, [0, 1, 0.01, 2], 0
-] call CBA_fnc_addSetting;
-
-// Camera feed
-[
-    "solar_60th_hud_camWidth", "SLIDER",
-    ["Camera Feed Width", "Width of the helmet cam feed in the bottom right corner, as a share of the screen width."],
-    _category, [0.1, 0.4, 0.19, 2], 0
 ] call CBA_fnc_addSetting;
 
 // Colours
@@ -107,7 +65,7 @@ private _category = ["60th Solar Detachment", "HUD"];
 
 [
     "solar_60th_hud_colorAccent", "COLOR",
-    ["Accent Colour", "Strips, lines, ticks and highlights."],
+    ["Accent Colour", "Corner brackets, header tabs, lines, ticks and highlights."],
     _category, [0.85, 0.52, 0.17, 1], 0
 ] call CBA_fnc_addSetting;
 

@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {"solar_60th_MineDetector"};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "A3_Weapons_F"};
+        requiredAddons[] = {"cba_main", "cba_settings", "A3_Weapons_F", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
@@ -53,6 +53,29 @@ class CfgFunctions {
     };
 };
 
+// Layout editor (Options > Game > Layout): drag the panel and stretch it sideways for its width.
+// Read by solar_60th_fnc_hudLayout. The height only sizes the box in the editor, the panel fits its content
+class CfgUIGrids {
+    class IGUI {
+        class Presets {
+            class Arma3 {
+                class Variables {
+                    solar_60th_mineDetector_grid[] = {{"safeZoneX + 0.78 * safeZoneW", "safeZoneY + 0.2 * safeZoneH", "0.19 * safeZoneW", "0.3 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                };
+            };
+        };
+        class Variables {
+            class solar_60th_mineDetector_grid {
+                displayName = "60th: Mine Detector";
+                description = "Mine detector scope and readout. Drag to move, stretch sideways to change its width.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1, 2};
+                canResize = 1;
+            };
+        };
+    };
+};
+
 class RscText;
 class RscStructuredText;
 class RscPicture;
@@ -98,6 +121,7 @@ class RscTitles {
                 x = 0; y = 0; w = 0; h = 0;
                 colorBackground[] = {0.08, 0.08, 0.08, 0.7};
             };
+            // Accent rule along the top of the panel
             class Accent: RscText {
                 idc = 2;
                 x = 0; y = 0; w = 0; h = 0;

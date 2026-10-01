@@ -2,10 +2,11 @@
  * Draws the parts of the 60th HUD that move with the view, every frame: the compass tape and the radar blips.
  * Works from what solar_60th_fnc_hudUpdate last handed over in solar_60th_hud_frame (nothing when the HUD is hidden).
  *
- * Compass: 120 degrees of heading tape, ticks every 5 degrees, labels every 15 (N, NE, E... on the 45s),
- *          squad members as fireteam-coloured marks under the tape, your map waypoint with its distance,
- *          and the exact heading under the centre mark
- * Radar:   squad members as arrows, heading up, pointing where they face. Anyone past range sits on the edge, dimmed
+ * Compass: 120 degrees of heading tape in corner brackets, ticks every 5 degrees, labels every 15 (N, NE, E... on
+ *          the 45s), squad members as fireteam-coloured marks under the tape, your map waypoint with its distance (NAV),
+ *          a pointer and the exact heading under the centre mark
+ * Radar:   heading dial turned to north, squad members as arrows, heading up, pointing where they face.
+ *          Anyone past range sits on the outer ring, dimmed
  */
 private _frame = missionNamespace getVariable ["solar_60th_hud_frame", createHashMap];
 if (count _frame == 0) exitWith {};
@@ -34,10 +35,9 @@ private _fnc_relative = {((_this - _heading) + 540) mod 360 - 180};
 // Compass
 if (_frame get "compass") then {
     private _span = 60;
-    private _cw = solar_60th_hud_compassWidth * safeZoneW;
-    private _cx = safeZoneX + safeZoneW / 2;
-    private _left = _cx - _cw / 2;
-    private _y = safeZoneY + solar_60th_hud_compassY * safeZoneH;
+    // Position and width from the layout editor
+    ("solar_60th_hud_compass_grid" call solar_60th_fnc_hudLayout) params ["_left", "_y", "_cw"];
+    private _cx = _left + _cw / 2;
     private _th = 0.044 * safeZoneH * _s;
     private _fnc_x = {_cx + (_this / _span) * (_cw / 2)};
     private _fnc_fade = {((abs _this) / _span) ^ 2};
@@ -52,6 +52,24 @@ if (_frame get "compass") then {
     _line ctrlSetPosition [_left, _y + _th - pixelH, _cw, pixelH];
     _line ctrlCommit 0;
     _line ctrlShow true;
+
+    // Accent L in each corner, like the panels
+    private _armW = 0.012 * _s;
+    private _armH = _armW * (pixelH / pixelW);
+    private _right = _left + _cw;
+    private _bottom = _y + _th;
+    {
+        private _bracket = (_controls get "compassBrackets") select _forEachIndex;
+        _bracket ctrlSetBackgroundColor (_accent + [1]);
+        _bracket ctrlSetPosition _x;
+        _bracket ctrlCommit 0;
+        _bracket ctrlShow true;
+    } forEach [
+        [_left, _y, _armW, 2 * pixelH], [_left, _y, 2 * pixelW, _armH],
+        [_right - _armW, _y, _armW, 2 * pixelH], [_right - 2 * pixelW, _y, 2 * pixelW, _armH],
+        [_left, _bottom - 2 * pixelH, _armW, 2 * pixelH], [_left, _bottom - _armH, 2 * pixelW, _armH],
+        [_right - _armW, _bottom - 2 * pixelH, _armW, 2 * pixelH], [_right - 2 * pixelW, _bottom - _armH, 2 * pixelW, _armH]
+    ];
 
     // Ticks and labels, walking from the left edge in 5 degree steps
     private _ticks = _controls get "compassTicks";
@@ -84,9 +102,9 @@ if (_frame get "compass") then {
             if ((_label getVariable ["solar_60th_hud_deg", -1]) != _wrapped) then {
                 _label setVariable ["solar_60th_hud_deg", _wrapped];
                 private _text = if (_wrapped mod 45 == 0) then {
-                    format ["<t size='%1' align='center' font='RobotoCondensedBold' color='%2'>%3</t>", _s * 0.85, _accent call _fnc_hex, ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] select (_wrapped / 45)]
+                    format ["<t size='%1' align='center' font='PuristaBold' color='%2'>%3</t>", _s * 0.85, _accent call _fnc_hex, ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] select (_wrapped / 45)]
                 } else {
-                    format ["<t size='%1' align='center' color='%2'>%3</t>", _s * 0.7, solar_60th_hud_colorHeader call _fnc_hex, _wrapped]
+                    format ["<t size='%1' align='center' font='PuristaLight' color='%2'>%3</t>", _s * 0.7, solar_60th_hud_colorHeader call _fnc_hex, [_wrapped, 3] call CBA_fnc_formatNumber]
                 };
                 _label ctrlSetStructuredText parseText _text;
             };
@@ -142,8 +160,8 @@ if (_frame get "compass") then {
         _wp ctrlShow true;
         private _wpDistance = _unit distance2D _wpPos;
         _wpLabel ctrlSetStructuredText parseText format [
-            "<t size='%1' align='center' font='RobotoCondensedBold' color='#ffffff'>WP %2</t>",
-            _s * 0.6, [format ["%1m", round _wpDistance], format ["%1km", (round (_wpDistance / 100)) / 10]] select (_wpDistance >= 1000)
+            "<t size='%1' align='center' font='PuristaBold' color='#ffffff'>NAV %2</t>",
+            _s * 0.6, [format ["%1M", round _wpDistance], format ["%1KM", (round (_wpDistance / 100)) / 10]] select (_wpDistance >= 1000)
         ];
         _wpLabel ctrlSetPosition [_wpX - 0.04 * _s, _y + _th + pixelH * 10 * _s, 0.08 * _s, 0.026 * _s];
         _wpLabel ctrlCommit 0;
@@ -156,6 +174,15 @@ if (_frame get "compass") then {
     _caret ctrlSetPosition [_cx - pixelW, _y + _th * 0.45, 2 * pixelW, _th * 0.55 + pixelH * 3];
     _caret ctrlCommit 0;
     _caret ctrlShow true;
+    // Pointer: a small triangle pointing down into the tape over the centre mark
+    private _pointer = _controls get "compassPointer";
+    private _pointerH = _th * 0.3;
+    private _pointerW = _pointerH / (pixelH / pixelW);
+    _pointer ctrlSetTextColor (_accent + [1]);
+    _pointer ctrlSetPosition [_cx - _pointerW / 2, _y + pixelH * 2, _pointerW, _pointerH];
+    _pointer ctrlSetAngle [180, 0.5, 0.5];
+    _pointer ctrlCommit 0;
+    _pointer ctrlShow true;
 
     private _readoutW = 0.06 * _s;
     private _readoutH = 0.028 * _s;
@@ -170,7 +197,7 @@ if (_frame get "compass") then {
     if ((_readout getVariable ["solar_60th_hud_deg", -1]) != _rounded) then {
         _readout setVariable ["solar_60th_hud_deg", _rounded];
         _readout ctrlSetStructuredText parseText format [
-            "<t size='%1' align='center' font='RobotoCondensedBold' color='#141414'>%2  %3</t>",
+            "<t size='%1' align='center' font='PuristaBold' color='#141414'>%2  %3</t>",
             _s * 0.7, [_rounded, 3] call CBA_fnc_formatNumber, ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] select ((round (_heading / 45)) mod 8)
         ];
     };
@@ -197,6 +224,16 @@ if (_radar isNotEqualTo []) then {
     _you ctrlSetAngle [0, 0.5, 0.5];
     _you ctrlCommit 0;
 
+    // Heading dial: turned so its 0 points north
+    private _dial = _controls get "radarDial";
+    _dial ctrlSetAngle [(360 - _heading) mod 360, 0.5, 0.5];
+    _dial ctrlCommit 0;
+
+    // Sweep: one turn every 4 seconds
+    private _sweep = _controls get "radarSweep";
+    _sweep ctrlSetAngle [(diag_tickTime * 90) mod 360, 0.5, 0.5];
+    _sweep ctrlCommit 0;
+
     private _blips = _controls get "radarBlips";
     private _blipIndex = 0;
     {
@@ -206,8 +243,8 @@ if (_radar isNotEqualTo []) then {
             private _distance = _unit distance2D _member;
             private _across = _distance * sin _relative;
             private _ahead = _distance * cos _relative;
-            // Past range: slide in along the same line to the edge of the square
-            private _over = ((abs _across) max (abs _ahead)) / _range;
+            // Past range: slide in along the same line to the dial's outer ring
+            private _over = _distance / _range;
             private _edge = _over > 1;
             if (_edge) then {
                 _across = _across / _over;

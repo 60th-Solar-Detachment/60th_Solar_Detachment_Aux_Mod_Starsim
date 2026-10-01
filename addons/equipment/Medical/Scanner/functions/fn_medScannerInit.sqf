@@ -14,7 +14,7 @@ solar_60th_medScanner_kat = isClass (configFile >> "CfgPatches" >> "kat_main");
 [
     "60th Solar Detachment",
     "solar_60th_medScanner_toggle",
-    ["Toggle Med Scanner HUD", "Shows or hides the squad medical panel while wearing a Med Scanner"],
+    ["Toggle Med Scanner HUD", "Shows or hides the squad medical panel while wearing a medic helmet as a medic or doctor"],
     {
         solar_60th_medScanner_hidden = !solar_60th_medScanner_hidden;
         solar_60th_medScanner_nextUpdate = 0; // refresh straight away
@@ -26,7 +26,7 @@ solar_60th_medScanner_kat = isClass (configFile >> "CfgPatches" >> "kat_main");
 [
     "60th Solar Detachment",
     "solar_60th_medScanner_open",
-    ["Open Med Scanner", "Opens the full scanner while wearing a Med Scanner: pick a squad member and see everything wrong with them. Press again to close"],
+    ["Open Med Scanner", "Doctors only: opens the full scanner while wearing a medic helmet. Pick a squad member and see everything wrong with them. Press again to close"],
     {
         [] call solar_60th_fnc_medScannerOpen
     },
