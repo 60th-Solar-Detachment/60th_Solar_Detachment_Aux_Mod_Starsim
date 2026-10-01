@@ -1,6 +1,6 @@
 /*
  * Fires the loaded wrist rocket where the unit is looking.
- * Uses the 3AS B2 wrist rocket and the quiet grenade launcher thump the B2 launcher uses.
+ * Fires our micro-rocket (solar_60th_R_WristRocket) with the quiet thump the 3AS B2 launcher uses.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -33,9 +33,15 @@ if (!ace_common_isReloading && {!isSwitchingWeapon _unit} && {stance _unit != "P
     private _dir = getCameraViewDirection _unit;
     private _pos = (eyePos _unit) vectorAdd (_dir vectorMultiply 1.5);
 
-    private _rocket = createVehicle ["3AS_R_DWRockets_AT", [0, 0, 0], [], 0, "CAN_COLLIDE"];
+    // Full orientation, not just a direction: aimed steeply up or down, setVectorDir alone leaves the up vector
+    // undefined and the rocket flies twisted. Up is world up, or north when aiming straight up or down
+    private _worldUp = [[0, 0, 1], [0, 1, 0]] select (abs (_dir select 2) > 0.99);
+    private _side = _dir vectorCrossProduct _worldUp;
+    private _up = vectorNormalized (_side vectorCrossProduct _dir);
+
+    private _rocket = createVehicle ["solar_60th_R_WristRocket", [0, 0, 0], [], 0, "CAN_COLLIDE"];
     _rocket setPosASL _pos;
-    _rocket setVectorDir _dir;
+    _rocket setVectorDirAndUp [_dir, _up];
     _rocket setVelocity (_dir vectorMultiply 100);
 
     // Credit kills and damage to the shooter (setShotParents only works on the server)
