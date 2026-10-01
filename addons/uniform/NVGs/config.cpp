@@ -11,13 +11,17 @@ class CfgPatches {
             "solar_60th_lamp_double",
             "solar_60th_lamp_right",
             "solar_60th_p2_visor",
-            "solar_60th_ARC_visor",
-            "solar_60th_NVG_MedScanner"
+            "solar_60th_ARC_visor"
         };
         requiredVersion = 2.0;
         requiredAddons[] = {"ls_characters_clone", "ls_characters_clone_legacy", "Indecisive_Armoury_units", "ls_activecamo"};
     };
 };
+
+// No goggle overlay or ACE night vision border, same as IDA's macrobinoculars (Airborne)
+#define NO_OVERLAY \
+    modelOptics = ""; \
+    ace_nightvision_border = ""
 
 class CfgWeapons {
     // Legion Studios
@@ -30,12 +34,12 @@ class CfgWeapons {
     class ls_cloneNVG_phase2Headlamp_right;
     class ls_cloneNVG_phase2_visor;
     class lsd_gar_p2Commander_nvg;
-    class lsd_gar_medicalScanner_nvg;
 
     class solar_60th_NVG_Rangefinder: ls_cloneNVG_phase2_rangefinder {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Rangefinder";
+        NO_OVERLAY;
         visionMode[] = {"Normal", "NVG", "TI"};
         thermalMode[] = {0}; // white hot only
     };
@@ -44,6 +48,7 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] ARF Antenna";
+        NO_OVERLAY;
         visionMode[] = {"Normal", "NVG", "TI"};
         thermalMode[] = {0}; // white hot only
         ls_activeCamo_camoItem = "solar_60th_NVG_Specialist_AC"; // LS active camo version
@@ -95,6 +100,7 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] P2 Visor";
+        NO_OVERLAY;
         visionMode[] = {"Normal", "NVG", "TI"};
         thermalMode[] = {0}; // white hot only
     };
@@ -103,20 +109,10 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] ARC Visor";
+        NO_OVERLAY;
         visionMode[] = {"Normal", "NVG", "TI"};
         thermalMode[] = {0}; // white hot only
     };
-
-    // Shows the squad medical HUD while worn (equipment\Medical\Scanner). Customs inheriting from it get the HUD too
-    class solar_60th_NVG_MedScanner: lsd_gar_medicalScanner_nvg {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] Med Scanner";
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
-        solar_60th_medScanner = 1;
-    };
-
 };
 
 // ACE Arsenal Extended: collapses every NVG into one "NVG" entry
@@ -125,7 +121,7 @@ class XtdGearModels {
         class solar_60th_NVGs {
             label = "NVG";
             author = "Caleb";
-            options[] = { "P2", "ARC", "Airborne", "ARF", "Headlamp", "Medical" };
+            options[] = { "P2", "ARC", "Airborne", "ARF", "Headlamp" };
 
             class P2 {
                 label = "P2";
@@ -170,14 +166,6 @@ class XtdGearModels {
                 class Double { label = "Headlamp (Double)"; description = "Headlamp (Double)"; };
                 class Right { label = "Headlamp (Right)"; description = "Headlamp (Right)"; };
             };
-
-            class Medical {
-                label = "Medical";
-                values[] = { "MedScanner" };
-                changeingame = 0;
-                alwaysSelectable = 1;
-                class MedScanner { label = "Med Scanner"; description = "Squad medical HUD, white hot thermals"; };
-            };
         };
     };
 };
@@ -193,7 +181,5 @@ class XtdGearInfos {
         class solar_60th_lamp_left { model = "solar_60th_NVGs"; Headlamp = "Left"; };
         class solar_60th_lamp_double { model = "solar_60th_NVGs"; Headlamp = "Double"; };
         class solar_60th_lamp_right { model = "solar_60th_NVGs"; Headlamp = "Right"; };
-        class solar_60th_p2_visor { model = "solar_60th_NVGs"; P2 = "Visor"; };
-        class solar_60th_NVG_MedScanner { model = "solar_60th_NVGs"; Medical = "MedScanner"; };
-    };
+        class solar_60th_p2_visor { model = "solar_60th_NVGs"; P2 = "Visor"; };    };
 };

@@ -1,7 +1,7 @@
 class CfgPatches {
     class solar_60th_uniform_Headgear_Airborne {
         units[] = {};
-        weapons[] = {"solar_60th_Helmet_Airborne_Base", "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Dev"};
+        weapons[] = {"solar_60th_Helmet_Airborne_Base", "solar_60th_Helmet_Airborne_Medic", "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Dev"};
         requiredVersion = 2.0;
         requiredAddons[] = {"ls_characters_clone"};
     };
@@ -38,6 +38,17 @@ class CfgWeapons {
         };
     };
 
+    class solar_60th_Helmet_Airborne_Medic: solar_60th_Helmet_Airborne {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone Airborne Helmet (Medic)";
+        solar_60th_medScanner = 1; // Med Scanner squad medical HUD (equipment\Medical\Scanner)
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60_helmet_airborne_medic_co.paa", // camo1
+            "\z\solar_60th\addons\uniform\data\60_helmet_airborne_medic_co.paa"  // visor
+        };
+    };
+
     // Starts as a copy of the Base texture, swap 60_helmet_airborne_dev_co.paa to retexture it.
     class solar_60th_Helmet_Airborne_Dev: solar_60th_Helmet_Airborne {
         scope = 2;
@@ -60,10 +71,11 @@ class XtdGearModels {
 
             class Standard {
                 label = "Standard";
-                values[] = { "Base" };
+                values[] = { "Base", "Medic" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Base { label = "Base"; description = "Standard Airborne Helmet"; };
+                class Medic { label = "Medic"; description = "Airborne Medic Helmet"; };
             };
             class Customs {
                 label = "Customs";
@@ -86,6 +98,7 @@ class XtdGearModels {
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_Airborne_Base { model = "solar_60th_Helmets_Airborne"; Standard = "Base"; };
+        class solar_60th_Helmet_Airborne_Medic { model = "solar_60th_Helmets_Airborne"; Standard = "Medic"; };
         class solar_60th_Helmet_Airborne_Dawn { model = "solar_60th_Helmets_Airborne"; Customs = "Dawn"; };
         class solar_60th_Helmet_Airborne_Dev { model = "solar_60th_Helmets_Airborne"; Dev = "Dev"; };
     };
