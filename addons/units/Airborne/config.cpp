@@ -74,6 +74,7 @@ class CfgVehicles {
         };
         // the first magazine of each weapon's type is loaded into it; the rest are spread over uniform and vest
         magazines[] = {
+            "solar_60th_3Rnd_DC17S_Flare_Purple", // loads into the DC-17S flare muzzle
             "3AS_40Rnd_EC40_Mag",
             "3AS_16Rnd_EC20_Mag",
             "Laserbatteries",
@@ -99,6 +100,7 @@ class CfgVehicles {
             "3AS_16Rnd_EC20_Mag"
         };
         respawnMagazines[] = {
+            "solar_60th_3Rnd_DC17S_Flare_Purple", // loads into the DC-17S flare muzzle
             "3AS_40Rnd_EC40_Mag",
             "3AS_16Rnd_EC20_Mag",
             "Laserbatteries",
