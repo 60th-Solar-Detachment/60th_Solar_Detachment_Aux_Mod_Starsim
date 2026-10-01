@@ -7,7 +7,7 @@
  *
  * Return Value:
  * Controls <HASHMAP>
- *   band, dot, title:  header
+ *   band, tab, tabText, dot, title:  header (MIN-DET tab, live dot, state)
  *   scope:             scope background
  *   rangeLines:        forward range marks at 25, 50, 75 and 100% of range
  *   rangeLabels:       their distances
@@ -18,6 +18,8 @@
  *   you:               your marker
  *   meter:             signal meter segments, 16
  *   readout:           nearest contact and counts
+ *   brackets:          an accent L in each corner of the panel, 8 bars, on top of everything
+ *   holoScan, holoAure: scan line sweeping down the panel, Aurebesh caption just outside it
  */
 params ["_display"];
 
@@ -33,6 +35,8 @@ private _fnc_many = {
 
 private _controls = createHashMap;
 _controls set ["band", call _fnc_box];
+_controls set ["tab", call _fnc_box];
+_controls set ["tabText", call _fnc_text];
 _controls set ["dot", call _fnc_box];
 _controls set ["title", call _fnc_text];
 _controls set ["scope", call _fnc_box];
@@ -46,6 +50,9 @@ _controls set ["blips", [24, _fnc_box] call _fnc_many];
 _controls set ["you", call _fnc_box];
 _controls set ["meter", [16, _fnc_box] call _fnc_many];
 _controls set ["readout", call _fnc_text];
+_controls set ["brackets", [8, _fnc_box] call _fnc_many];
+_controls set ["holoScan", call _fnc_box];
+_controls set ["holoAure", call _fnc_text];
 
 {
     if (_y isEqualType controlNull) then {_y ctrlShow false} else {{_x ctrlShow false} forEach _y};

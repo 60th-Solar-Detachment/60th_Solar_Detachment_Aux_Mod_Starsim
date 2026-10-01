@@ -2,6 +2,9 @@
 // view mode buttons and Feed Off underneath. Opened with solar_60th_fnc_hudCamOpen, refreshed by solar_60th_fnc_hudCamDialog.
 // Close it and the picked feed stays in the bottom right of the HUD.
 //
+// Clone helmet style: accent header tabs with a rule running off them, and solar_60th_fnc_hudCamOpen puts accent
+// corner brackets on the window, the squad list and the feed.
+//
 // Laid out on the standard 40 x 25 GUI grid, using a 32 x 20 block in the middle of it.
 
 #define QUOTE(P1) #P1
@@ -31,20 +34,29 @@ class solar_60th_hud_dlgBox: RscText {
     text = "";
     colorBackground[] = {0, 0, 0, 0};
 };
-class solar_60th_hud_dlgLabel: RscText {
+// Section header tab: solid accent block, dark letters
+class solar_60th_hud_dlgTab: RscText {
     idc = -1;
-    font = "RobotoCondensedBold";
-    sizeEx = QUOTE(PH(0.8));
-    colorText[] = {0.95, 0.72, 0.45, 1};
-    colorBackground[] = {0, 0, 0, 0};
+    style = 2;
+    font = "PuristaBold";
+    sizeEx = QUOTE(PH(0.75));
+    colorText[] = {0.08, 0.08, 0.08, 1};
+    colorBackground[] = {0.85, 0.52, 0.17, 0.9};
     shadow = 0;
+};
+// Rule running off a section tab
+class solar_60th_hud_dlgRule: RscText {
+    idc = -1;
+    text = "";
+    h = "pixelH";
+    colorBackground[] = {0.85, 0.52, 0.17, 0.45};
 };
 class solar_60th_hud_dlgText: RscStructuredText {
     idc = -1;
     size = QUOTE(PH(0.9));
     colorBackground[] = {0, 0, 0, 0};
     class Attributes {
-        font = "RobotoCondensed";
+        font = "PuristaMedium";
         color = "#dddddd";
         align = "left";
         valign = "middle";
@@ -53,7 +65,7 @@ class solar_60th_hud_dlgText: RscStructuredText {
 };
 class solar_60th_hud_dlgButton: RscButton {
     idc = -1;
-    font = "RobotoCondensedBold";
+    font = "PuristaBold";
     sizeEx = QUOTE(PH(0.8));
     shadow = 0;
     colorText[] = {0.87, 0.87, 0.87, 1};
@@ -84,7 +96,16 @@ class solar_60th_RscHudCamDialog {
         class TitleBand: solar_60th_hud_dlgBox {
             idc = 91;
             x = QUOTE(PX(0)); y = QUOTE(PY(0)); w = QUOTE(PW(32)); h = QUOTE(PH(1.6));
-            colorBackground[] = {0.85, 0.52, 0.17, 0.15};
+            colorBackground[] = {0.85, 0.52, 0.17, 0.08};
+        };
+        // Rules off the section tabs
+        class SquadRule: solar_60th_hud_dlgRule {
+            idc = 94;
+            x = QUOTE(PX(4.8)); y = QUOTE(PY(2.35)); w = QUOTE(PW(4.7));
+        };
+        class PreviewRule: solar_60th_hud_dlgRule {
+            idc = 95;
+            x = QUOTE(PX(14.8)); y = QUOTE(PY(2.35)); w = QUOTE(PW(16.7));
         };
         class TitleAccent: solar_60th_hud_dlgBox {
             idc = 92;
@@ -99,19 +120,25 @@ class solar_60th_RscHudCamDialog {
     };
 
     class controls {
+        class TitleTab: solar_60th_hud_dlgTab {
+            idc = 102;
+            text = "HLM-CAM";
+            x = QUOTE(PX(0.5)); y = QUOTE(PY(0.3)); w = QUOTE(PW(4)); h = QUOTE(PH(1));
+            sizeEx = QUOTE(PH(0.85));
+        };
         class Title: solar_60th_hud_dlgText {
             idc = 100;
-            x = QUOTE(PX(0.5)); y = QUOTE(PY(0.1)); w = QUOTE(PW(20)); h = QUOTE(PH(1.4));
+            x = QUOTE(PX(4.9)); y = QUOTE(PY(0.1)); w = QUOTE(PW(15.6)); h = QUOTE(PH(1.4));
         };
         class TitleRight: solar_60th_hud_dlgText {
             idc = 101;
             x = QUOTE(PX(16)); y = QUOTE(PY(0.1)); w = QUOTE(PW(15.5)); h = QUOTE(PH(1.4));
         };
 
-        class SquadLabel: solar_60th_hud_dlgLabel {
+        class SquadLabel: solar_60th_hud_dlgTab {
             idc = 200;
-            text = "SQUAD";
-            x = QUOTE(PX(0.5)); y = QUOTE(PY(1.9)); w = QUOTE(PW(9)); h = QUOTE(PH(0.9));
+            text = "SQD-NET";
+            x = QUOTE(PX(0.5)); y = QUOTE(PY(1.9)); w = QUOTE(PW(4)); h = QUOTE(PH(0.9));
         };
         class SquadList: RscListBox {
             idc = 201;
@@ -126,10 +153,10 @@ class solar_60th_RscHudCamDialog {
             onLBSelChanged = "params ['_ctrl', '_index']; if (_index >= 0) then {solar_60th_hud_camTarget = solar_60th_hud_camMembers select (_ctrl lbValue _index); solar_60th_hud_nextUpdate = 0; solar_60th_hud_camDialogNext = 0}";
         };
 
-        class PreviewLabel: solar_60th_hud_dlgLabel {
+        class PreviewLabel: solar_60th_hud_dlgTab {
             idc = 300;
             text = "LIVE FEED";
-            x = QUOTE(PX(10)); y = QUOTE(PY(1.9)); w = QUOTE(PW(21.5)); h = QUOTE(PH(0.9));
+            x = QUOTE(PX(10)); y = QUOTE(PY(1.9)); w = QUOTE(PW(4.5)); h = QUOTE(PH(0.9));
         };
         // Resized to 2:1 on open so the feed isn't stretched
         class Preview: RscPicture {

@@ -3,13 +3,16 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "ace_medical_engine", "ace_medical_gui"};
+        requiredAddons[] = {"cba_main", "cba_settings", "ace_medical_engine", "ace_medical_gui", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
-// Med Scanner: while wearing an NVG with solar_60th_medScanner = 1 (the [60th] Med Scanner), a HUD panel shows every
-// squad member's medical status, vitals, distance and bearing, and injured squad members get a marker in the world.
-// The Open Scanner key opens the full interface: pick a squad member and see everything wrong with them, live.
+// Med Scanner: medics and doctors wearing a helmet with solar_60th_medScanner = 1 (the ARC and Airborne medic helmets)
+// get a HUD panel with every squad member's medical status, distance and bearing, and injured squad members get a
+// marker in the world. Two tiers, by ACE medic permissions (solar_60th_fnc_medScannerTier):
+//   Basic (medic):     field HUD: status, blood, time down, bleeding, tourniquets, fractures. No scanner interface
+//   Advanced (doctor): full HUD with vitals and KAT readings, and the Open Scanner key opens the full interface:
+//                      pick a squad member and see everything wrong with them, live.
 // Works with plain ACE, and reads KAT Advanced Medical too when it's loaded (airway, breathing, rhythm, temperature...).
 // Colours, position, size and features are in Addon Options > 60th Solar Detachment > Med Scanner;
 // the keys are under Controls > Addon Options.
@@ -27,6 +30,7 @@ class CfgFunctions {
             class medScannerUpdate {};
             class medScannerCreate {};
             class medScannerSquad {};
+            class medScannerTier {};
             class medScannerStatus {};
             class medScannerVitals {};
             class medScannerScan {};
@@ -34,6 +38,29 @@ class CfgFunctions {
             class medScannerFillList {};
             class medScannerOpen {};
             class medScannerDialog {};
+        };
+    };
+};
+
+// Layout editor (Options > Game > Layout): drag the panel and stretch it sideways for its width.
+// Read by solar_60th_fnc_hudLayout. The height only sizes the box in the editor, the panel fits its rows
+class CfgUIGrids {
+    class IGUI {
+        class Presets {
+            class Arma3 {
+                class Variables {
+                    solar_60th_medScanner_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.12 * safeZoneH", "0.24 * safeZoneW", "0.3 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                };
+            };
+        };
+        class Variables {
+            class solar_60th_medScanner_grid {
+                displayName = "60th: Med Scanner";
+                description = "Squad medical panel (medic helmets). Drag to move, stretch sideways to change its width.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1, 2};
+                canResize = 1;
+            };
         };
     };
 };
@@ -79,6 +106,7 @@ class RscTitles {
                 x = 0; y = 0; w = 0; h = 0;
                 colorBackground[] = {0, 0, 0, 0.6};
             };
+            // Accent rule along the top of the panel
             class Accent: RscText {
                 idc = 2;
                 x = 0; y = 0; w = 0; h = 0;

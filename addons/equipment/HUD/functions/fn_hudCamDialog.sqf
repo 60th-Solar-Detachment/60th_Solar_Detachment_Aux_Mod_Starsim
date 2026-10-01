@@ -39,13 +39,14 @@ if (!isNull _camTarget && {!(_camTarget in _members)}) then {
 
 private _live = 0;
 private _rows = [];
+private _medic = [_unit] call solar_60th_fnc_hudIsMedic; // only medics see who is down
 {
     private _hasCam = [_x] call solar_60th_fnc_hudHasCam;
     private _blocked = !isNull objectParent _x && {difficultyOption "thirdPersonView" == 0};
     private _state = switch (true) do {
         case (!_hasCam): {["NO CAM", [1, 1, 1, 0.35]]};
         case (_blocked): {["IN VEHICLE", (solar_60th_hud_colorHeader select [0, 3]) + [0.7]]};
-        case (_x getVariable ["ACE_isUnconscious", false]): {["LIVE  DOWN", (solar_60th_hud_colorWarning select [0, 3]) + [1]]};
+        case (_medic && {_x getVariable ["ACE_isUnconscious", false]}): {["LIVE  DOWN", (solar_60th_hud_colorWarning select [0, 3]) + [1]]};
         default {["LIVE", [_accent, 1] call _fnc_rgba]};
     };
     if (_hasCam && {!_blocked}) then {_live = _live + 1};
@@ -66,13 +67,13 @@ if (lbCurSel _list != _targetIndex) then {_list lbSetCurSel _targetIndex};
 
 // Title
 (_display displayCtrl 100) ctrlSetStructuredText parseText format [
-    "<t size='1.3' font='RobotoCondensedBold' color='%1'>SQUAD CAMS</t><t size='1.3' color='%1'>  //  HELMET FEEDS</t>",
+    "<t size='1.3' font='PuristaBold' color='%1'>SQUAD CAMS</t><t size='1.3' font='PuristaLight' color='%1'>  //  HELMET FEEDS</t>",
     _headerHex
 ];
 private _time = date;
 (_display displayCtrl 101) ctrlSetStructuredText parseText format [
-    "<t align='right' size='1.05' font='RobotoCondensedBold' color='%1'>%2 LIVE</t><t align='right' size='1.05' color='%3'>     %4  //  %5:%6</t>",
-    _accent call _fnc_hex, _live, _headerHex, (groupId _group) call _fnc_escape,
+    "<t align='right' size='1.05' font='PuristaBold' color='%1'>%2 LIVE</t><t align='right' size='1.05' color='%3'>     %4  //  %5:%6</t>",
+    _accent call _fnc_hex, _live, _headerHex, toUpper ((groupId _group) call _fnc_escape),
     [_time select 3, 2] call CBA_fnc_formatNumber, [_time select 4, 2] call CBA_fnc_formatNumber
 ];
 
@@ -85,7 +86,7 @@ _preview ctrlShow (_status == "");
 private _statusCtrl = _display displayCtrl 303;
 _statusCtrl ctrlShow (_status != "");
 _statusCtrl ctrlSetStructuredText parseText format [
-    "<t size='1.4' align='center' font='RobotoCondensedBold' color='%1'>%2</t>",
+    "<t size='1.4' align='center' font='PuristaBold' color='%1'>%2</t>",
     [_warningHex, _headerHex] select (isNull _camTarget), _status
 ];
 
@@ -96,9 +97,9 @@ if (isNull _camTarget) then {
 } else {
     _previewTitle ctrlShow true;
     _previewTitle ctrlSetStructuredText parseText format [
-        "<t size='0.95' font='RobotoCondensedBold' color='%1'>%2</t><t size='0.95' font='RobotoCondensedBold' color='%3'>  %4</t><t size='0.8' color='%5'>   %6m</t><t size='0.8' align='right' font='RobotoCondensedBold' color='%5'>%7</t>",
+        "<t size='0.95' font='PuristaBold' color='%1'>%2</t><t size='0.95' font='PuristaBold' color='%3'>  %4</t><t size='0.8' color='%5'>   %6M</t><t size='0.8' align='right' font='PuristaBold' color='%5'>%7</t>",
         ["#ff3333", "#551111"] select (!_pulse || {_status != ""}), ["REC", "OFFLINE"] select (_status != ""),
-        _textHex, (name _camTarget) call _fnc_escape, _headerHex, round (_unit distance _camTarget),
+        _textHex, toUpper ((name _camTarget) call _fnc_escape), _headerHex, round (_unit distance _camTarget),
         _modeNames select solar_60th_hud_camViewMode
     ];
 };
@@ -112,6 +113,6 @@ if (isNull _camTarget) then {
 
 // Hint
 (_display displayCtrl 500) ctrlSetStructuredText parseText format [
-    "<t size='0.65' color='%1'>Pick a squad member to watch their helmet cam   //   Close to keep their feed in the bottom right of your HUD   //   Feed Off to clear it</t>",
-    _headerHex
+    "<t size='0.65' font='PuristaLight' color='%1'>PICK A SQUAD MEMBER TO WATCH THEIR HELMET CAM   //   CLOSE TO KEEP THEIR FEED ON YOUR HUD   //   FEED OFF TO CLEAR IT</t><t size='0.75' align='right' font='ls_aurebesh' color='%2'>60TH SOLAR</t>",
+    _headerHex, _accent call _fnc_hex
 ];

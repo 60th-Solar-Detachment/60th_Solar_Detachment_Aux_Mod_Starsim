@@ -1,7 +1,7 @@
 /*
  * Mine Detector addon options, under Addon Options > 60th Solar Detachment > Mine Detector.
  * Range, cone, memory and identification are server settings so everyone plays by the same rules.
- * Everything else is per player (client side).
+ * Everything else is per player (client side). Position and width are set in Options > Game > Layout.
  */
 private _category = ["60th Solar Detachment", "Mine Detector"];
 
@@ -38,24 +38,6 @@ private _category = ["60th Solar Detachment", "Mine Detector"];
 ] call CBA_fnc_addSetting;
 
 [
-    "solar_60th_mineDetector_posX", "SLIDER",
-    ["Position X", "Distance from the left edge of the screen (0 = left, 1 = right)."],
-    _category, [0, 1, 0.78, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_mineDetector_posY", "SLIDER",
-    ["Position Y", "Distance from the top edge of the screen (0 = top, 1 = bottom)."],
-    _category, [0, 1, 0.2, 2], 0
-] call CBA_fnc_addSetting;
-
-[
-    "solar_60th_mineDetector_width", "SLIDER",
-    ["Width", "Panel width as a share of the screen width."],
-    _category, [0.1, 0.4, 0.19, 2], 0
-] call CBA_fnc_addSetting;
-
-[
     "solar_60th_mineDetector_textSize", "SLIDER",
     ["Text Size", "Text size multiplier."],
     _category, [0.5, 2, 1, 2], 0
@@ -69,7 +51,7 @@ private _category = ["60th Solar Detachment", "Mine Detector"];
 
 [
     "solar_60th_mineDetector_colorAccent", "COLOR",
-    ["Accent Colour", "Side strip, header band, scope lines, sweep and signal meter."],
+    ["Accent Colour", "Corner brackets, header tab, scope lines, sweep and signal meter."],
     _category, [0.85, 0.52, 0.17, 1], 0
 ] call CBA_fnc_addSetting;
 

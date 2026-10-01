@@ -6,13 +6,15 @@
  * 0: HUD display <DISPLAY>
  *
  * Return Value:
- * Controls <HASHMAP>, keys prefixed by part:
- *   compass: compassBg, compassLine, compassTicks (37), compassLabels (9), compassMembers (12), compassWp, compassWpLabel,
- *            compassCaret, compassReadoutBg, compassReadout
- *   radar:   radarBg, radarStrip, radarTitle, radarScope, radarAxisV, radarAxisH, radarRing (4), radarRangeLabel,
- *            radarBlips (12 arrows), radarYou, radarList
- *   weapon:  weaponBg, weaponStrip, weaponName, weaponAmmo, weaponBar (30), weaponDivider, weaponInfo
- *   camera:  camBg, camStrip, camFeed, camTitle, camStatus, camDot
+ * Controls <HASHMAP>, keys prefixed by part. Every panel has a frame: Bg, Scan (holo scan line sweeping down it),
+ * Rule (accent line along the top), Brackets (8 bars, an L in each corner), Tab and TabText (the accent header tab,
+ * e.g. SQD-NET) and Aure (a small Aurebesh caption just outside the panel)
+ *   compass: compassBg, compassBrackets (8), compassLine, compassTicks (37), compassLabels (9), compassMembers (12),
+ *            compassWp, compassWpLabel, compassCaret, compassPointer, compassReadoutBg, compassReadout
+ *   radar:   radar frame, radarTitle, radarDisc, radarSweep, radarDial, radarCone, radarRangeLabel, radarBlips (12 arrows),
+ *            radarYou, radarList
+ *   weapon:  weapon frame, weaponHeader, weaponName, weaponAmmo, weaponBar (30), weaponDivider, weaponInfo
+ *   camera:  cam frame, camFeed, camTitle, camStatus, camDot
  */
 params ["_display"];
 
@@ -30,12 +32,27 @@ private _box = "solar_60th_hud_box";
 private _text = "solar_60th_hud_text";
 private _picture = "solar_60th_hud_picture";
 
+// A panel's frame, drawn behind its content
+private _fnc_frame = {
+    params ["_prefix"];
+    [
+        [_prefix + "Bg", _box],
+        [_prefix + "Scan", _box],
+        [_prefix + "Rule", _box],
+        [_prefix + "Brackets", _box, 8],
+        [_prefix + "Tab", _box],
+        [_prefix + "TabText", _text],
+        [_prefix + "Aure", _text]
+    ]
+};
+
 private _controls = createHashMap;
 {
     _x params ["_key", "_class", ["_count", 1]];
     _controls set [_key, [_class, _count] call _fnc_make];
-} forEach [
+} forEach ([
     ["compassBg", _box],
+    ["compassBrackets", _box, 8],
     ["compassLine", _box],
     ["compassTicks", _box, 37],
     ["compassLabels", _text, 9],
@@ -43,40 +60,42 @@ private _controls = createHashMap;
     ["compassWp", _box],
     ["compassWpLabel", _text],
     ["compassCaret", _box],
+    ["compassPointer", _picture],
     ["compassReadoutBg", _box],
-    ["compassReadout", _text],
-
-    ["radarBg", _box],
-    ["radarStrip", _box],
+    ["compassReadout", _text]
+] + ("radar" call _fnc_frame) + [
     ["radarTitle", _text],
-    ["radarScope", _box],
-    ["radarAxisV", _box],
-    ["radarAxisH", _box],
-    ["radarRing", _box, 4],
+    ["radarDisc", _picture],
+    ["radarSweep", _picture],
+    ["radarDial", _picture],
+    ["radarCone", _picture],
     ["radarRangeLabel", _text],
     ["radarBlips", _picture, 12],
     ["radarYou", _picture],
-    ["radarList", _text],
-
-    ["weaponBg", _box],
-    ["weaponStrip", _box],
+    ["radarList", _text]
+] + ("weapon" call _fnc_frame) + [
+    ["weaponHeader", _text],
     ["weaponName", _text],
     ["weaponAmmo", _text],
     ["weaponBar", _box, 30],
     ["weaponDivider", _box],
-    ["weaponInfo", _text],
-
-    ["camBg", _box],
-    ["camStrip", _box],
+    ["weaponInfo", _text]
+] + ("cam" call _fnc_frame) + [
     ["camFeed", _picture],
     ["camTitle", _text],
     ["camStatus", _text],
     ["camDot", _box]
-];
+]);
 
 private _arrow = "\A3\ui_f\data\map\markers\military\arrow2_ca.paa";
 {_x ctrlSetText _arrow} forEach (_controls get "radarBlips");
 (_controls get "radarYou") ctrlSetText _arrow;
+// Radar: glowing disc, a heading dial (rings and 0 / 90 / 180 / 270, turned to north every frame) and your view cone
+(_controls get "radarDisc") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\radarBackground_ca.paa";
+(_controls get "radarDial") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\radar_ca.paa";
+(_controls get "radarCone") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\viewdir_ca.paa";
+(_controls get "radarSweep") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\viewdir_ca.paa"; // faint wedge turning round the dial
+(_controls get "compassPointer") ctrlSetText "\A3\ui_f\data\map\markers\military\triangle_ca.paa";
 (_controls get "camFeed") ctrlSetText "#(argb,1024,512,1)r2t(solar60hudcam,1.0)";
 
 _display setVariable ["solar_60th_hud_controls", _controls];

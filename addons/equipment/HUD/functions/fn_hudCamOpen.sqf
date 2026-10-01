@@ -24,14 +24,13 @@ private _display = uiNamespace getVariable ["solar_60th_hud_camDialog", displayN
 if (isNull _display) exitWith {false};
 _display setVariable ["solar_60th_hud_openedAt", diag_tickTime];
 
-// Frame colours from the addon options
+// Frame colours from the addon options: header tabs and the rules off them
 private _accent = solar_60th_hud_colorAccent select [0, 3];
 (_display displayCtrl 90) ctrlSetBackgroundColor ((solar_60th_hud_colorBackground select [0, 3]) + [0.92]);
-(_display displayCtrl 91) ctrlSetBackgroundColor (_accent + [0.15]);
+(_display displayCtrl 91) ctrlSetBackgroundColor (_accent + [0.08]);
 (_display displayCtrl 92) ctrlSetBackgroundColor (_accent + [1]);
-{
-    (_display displayCtrl _x) ctrlSetTextColor ((solar_60th_hud_colorHeader select [0, 3]) + [1]);
-} forEach [200, 300];
+{(_display displayCtrl _x) ctrlSetBackgroundColor (_accent + [0.9])} forEach [102, 200, 300];
+{(_display displayCtrl _x) ctrlSetBackgroundColor (_accent + [0.45])} forEach [94, 95];
 
 // Fit the preview to the feed's 2:1 inside its box, centred
 private _box = ctrlPosition (_display displayCtrl 93);
@@ -46,6 +45,11 @@ if (_previewH > _boxH) then {
 private _preview = _display displayCtrl 301;
 _preview ctrlSetPosition [_boxX + (_boxW - _previewW) / 2, _boxY + (_boxH - _previewH) / 2, _previewW, _previewH];
 _preview ctrlCommit 0;
+
+// Corner brackets: the window, the squad list and the feed
+[_display, ctrlPosition (_display displayCtrl 90), _accent + [1], 0.025] call solar_60th_fnc_hudBrackets;
+[_display, ctrlPosition (_display displayCtrl 201), _accent + [1], 0.012] call solar_60th_fnc_hudBrackets;
+[_display, ctrlPosition _preview, _accent + [1], 0.02, 0.004] call solar_60th_fnc_hudBrackets;
 
 // The Squad Cameras key closes it again. Ignores key repeat from the press that opened it
 _display displayAddEventHandler ["KeyDown", {
