@@ -1,12 +1,5 @@
-/* Grants vanilla medic and ACE doctor-level permissions to a local unit. */
+/* Backward-compatible alias for the former doctor-level medic permission action. */
 
 params [["_unit", objNull, [objNull]]];
 
-if (isNull _unit || {!local _unit}) exitWith {false};
-
-_unit setUnitTrait ["Medic", true];
-_unit setVariable ["ace_medical_medicClass", 2, true];
-
-hint "Medic permissions granted.";
-diag_log format ["[60th Arsenal] Medic permissions granted to %1 (%2).", name _unit, getPlayerUID _unit];
-true
+[_unit] call solar_60th_fnc_setMedicAdvancedPerms
