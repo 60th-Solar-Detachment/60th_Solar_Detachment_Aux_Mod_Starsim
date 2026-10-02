@@ -48,7 +48,6 @@ class CfgFunctions
             class setEngineerPerms {};
             class setMedicAdvancedPerms {};
             class setMedicBasicPerms {};
-            class setMedicPerms {};
             class setPilotPerms {};
             class validateSnapshot {};
         };
