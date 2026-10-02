@@ -89,7 +89,8 @@ private _permissionsAction =
 private _permissionActions =
 [
     ["solar_60th_engineer_perms", "Engineer Perms", {[_player] call solar_60th_fnc_setEngineerPerms;}],
-    ["solar_60th_medic_perms", "Medic Perms", {[_player] call solar_60th_fnc_setMedicPerms;}],
+    ["solar_60th_medic_basic_perms", "Medic Basic", {[_player] call solar_60th_fnc_setMedicBasicPerms;}],
+    ["solar_60th_medic_advanced_perms", "Medic Advanced", {[_player] call solar_60th_fnc_setMedicAdvancedPerms;}],
     ["solar_60th_pilot_perms", "Pilot Perms", {[_player] call solar_60th_fnc_setPilotPerms;}],
     ["solar_60th_reset_perms", "Reset Perms", {[_player] call solar_60th_fnc_resetPerms;}]
 ];
