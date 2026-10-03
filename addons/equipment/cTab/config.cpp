@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {"Box_cTab_items"};
         weapons[] = {"ItemcTab", "ItemAndroid", "ItemMicroDAGR", "ItemcTabHCam"};
         requiredVersion = 2.02;
-        requiredAddons[] = {"cba_main", "A3_Data_F"};
+        requiredAddons[] = {"cba_main", "A3_Data_F", "A3_Weapons_F"};
     };
 };
 
@@ -6987,9 +6987,11 @@ class cTab_microDAGR_dlg
 };
 class CfgWeapons
 {
+	class ItemCore;
 	class CBA_MiscItem;
 	class CBA_MiscItem_ItemInfo;
-	class ItemcTab: CBA_MiscItem
+	// cTab devices use the assigned GPS slot and are therefore not treated as ACE miscellaneous items.
+	class ItemcTab: ItemCore
 	{
 		descriptionshort="Roda Panther DK10 Rugged Tablet PC";
 		descriptionuse="<t color='#9cf953'>Use: </t>Show Commander's Tablet";
@@ -6998,8 +7000,8 @@ class CfgWeapons
 		model="\A3\Props_F_Exp_A\Military\Equipment\Tablet_02_F.p3d";
 		scope=2;
 		author="Gundy-Riouken-Raspu";
-		simulation="Weapon";
-		class ItemInfo: CBA_MiscItem_ItemInfo
+		simulation="ItemGPS";
+		class ItemInfo
 		{
 			mass=12;
 		};
@@ -7011,7 +7013,7 @@ class CfgWeapons
 		displayname="[60th] Holoprojector";
 		picture="\z\solar_60th\addons\equipment\cTab\img\icon_Android.paa";
 		model="\A3\Structures_F\Items\Electronics\MobilePhone_smart_F.p3d";
-		class ItemInfo: CBA_MiscItem_ItemInfo
+		class ItemInfo
 		{
 			mass=4;
 		};
@@ -7024,7 +7026,7 @@ class CfgWeapons
 		displayname="[60th] Mini Datapad [GPS]";
 		picture="\z\solar_60th\addons\equipment\cTab\img\icon_MicroDAGR.paa";
 		model="\A3\Weapons_F\Items\gps.p3d";
-		class ItemInfo: CBA_MiscItem_ItemInfo
+		class ItemInfo
 		{
 			mass=2;
 		};
