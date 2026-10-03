@@ -88,7 +88,7 @@ Subscribe to all of these, or the mod won't load:
 - [Indecisive Armoury - Star Wars](https://steamcommunity.com/sharedfiles/filedetails/?id=2939850574)
 - [Just Like The Simulations - The Great War](https://steamcommunity.com/sharedfiles/filedetails/?id=1940589429)
 - [Improved Melee System](https://steamcommunity.com/sharedfiles/filedetails/?id=2291129343)
-- [Wolfpack Studios](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
+- [Wolfpack Studios Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
 - [Jenna's Jetpacks](https://steamcommunity.com/sharedfiles/filedetails/?id=3327438842)
 - [MokTech Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2853193856)
 - [MokTech Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=2853198944)
