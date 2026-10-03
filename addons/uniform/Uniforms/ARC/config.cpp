@@ -1,98 +1,100 @@
 class CfgPatches {
     class solar_60th_uniform_Uniforms_ARC {
-        units[] = {"solar_60th_Unit_Clone_ARC", "solar_60th_Unit_Clone_ARC_Medic"};
-        weapons[] = {"solar_60th_Uniform_Clone_ARC", "solar_60th_Uniform_Clone_ARC_Medic"};
+        units[] = {"solar_60th_Unit_ARC_Base", "solar_60th_Unit_ARC_Medic", "solar_60th_Unit_ARC_Engineer"};
+        weapons[] = {"solar_60th_Uniform_ARC_Base", "solar_60th_Uniform_ARC_Medic", "solar_60th_Uniform_ARC_Engineer"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"Indecisive_Armoury_units"};
+        requiredAddons[] = {"wps_uniforms"};
     };
 };
 
-class CfgVehicles {
-    // Indecisive Armoury
-    class IDA_Clone_DC15s;
+// The uniform item for a unit class below
+#define ARC_UNIFORM_INFO(UNIT) \
+    class ItemInfo: ItemInfo { \
+        uniformModel = "-"; \
+        uniformClass = UNIT; \
+        uniformType = "Neopren"; \
+        containerClass = "Supply200"; \
+        mass = 15; \
+    }
 
-    class solar_60th_Unit_Clone_ARC: IDA_Clone_DC15s {
+class CfgVehicles {
+    // Wolfpack Studios
+    class wps_uniforms_unit_Arc;
+
+    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's undersuit
+    class solar_60th_Unit_ARC: wps_uniforms_unit_Arc {
         scope = 1;
+        scopeCurator = 1;
+        author = "Caleb";
         displayName = "[60th] Clone (ARC)";
-        uniformClass = "solar_60th_Uniform_Clone_ARC";
+    };
+    class solar_60th_Unit_ARC_Base: solar_60th_Unit_ARC {
+        uniformClass = "solar_60th_Uniform_ARC_Base";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_base_co.paa", // Upper Body
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_base_co.paa" // Lower Body
+            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_base_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_base_co.paa", // Lower
+            "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };
-
-    class solar_60th_Unit_Clone_ARC_Medic: IDA_Clone_DC15s {
-        scope = 1;
+    class solar_60th_Unit_ARC_Medic: solar_60th_Unit_ARC {
         displayName = "[60th] Clone (ARC Medic)";
-        uniformClass = "solar_60th_Uniform_Clone_ARC_Medic";
+        uniformClass = "solar_60th_Uniform_ARC_Medic";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_medic_co.paa", // Upper Body
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_medic_co.paa" // Lower Body
+            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_medic_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_medic_co.paa", // Lower
+            "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
+        };
+    };
+    class solar_60th_Unit_ARC_Engineer: solar_60th_Unit_ARC {
+        displayName = "[60th] Clone (ARC Engineer)";
+        uniformClass = "solar_60th_Uniform_ARC_Engineer";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_engineer_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_engineer_co.paa", // Lower
+            "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };
 };
 
 class CfgWeapons {
-    // Indecisive Armoury
-    class IDA_Clone_Uniform;
-    class UniformItem;
+    // Wolfpack Studios
+    class wps_uniforms_uniform_Base;
+    class wps_uniforms_uniform_ARC: wps_uniforms_uniform_Base {
+        class ItemInfo;
+    };
 
-    class solar_60th_Uniform_ARC: IDA_Clone_Uniform {
+    class solar_60th_Uniform_ARC: wps_uniforms_uniform_ARC {
         scope = 1;
         scopeArsenal = 0;
-        displayName = "[60th] Clone ARC Armour";
+        author = "Caleb";
+        displayName = "[60th] Clone Phase 2 ARC Armour";
     };
 
-    class solar_60th_Uniform_Clone_ARC: solar_60th_Uniform_ARC {
+    class solar_60th_Uniform_ARC_Base: solar_60th_Uniform_ARC {
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[60th] Clone ARC Armour (Base)";
-        class ItemInfo: UniformItem {
-            uniformModel = "-";
-            uniformClass = "solar_60th_Unit_Clone_ARC";
-            uniformType = "Neopren";
-            containerClass = "Supply200";
-            mass = 15;
-        };
+        displayName = "[60th] Clone Phase 2 ARC Armour (Base)";
+        ARC_UNIFORM_INFO("solar_60th_Unit_ARC_Base");
     };
-
-    class solar_60th_Uniform_Clone_ARC_Medic: solar_60th_Uniform_ARC {
+    class solar_60th_Uniform_ARC_Medic: solar_60th_Uniform_ARC {
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[60th] Clone ARC Armour (Medic)";
-        class ItemInfo: UniformItem {
-            uniformModel = "-";
-            uniformClass = "solar_60th_Unit_Clone_ARC_Medic";
-            uniformType = "Neopren";
-            containerClass = "Supply200";
-            mass = 15;
-        };
+        displayName = "[60th] Clone Phase 2 ARC Armour (Medic)";
+        ARC_UNIFORM_INFO("solar_60th_Unit_ARC_Medic");
+    };
+    class solar_60th_Uniform_ARC_Engineer: solar_60th_Uniform_ARC {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone Phase 2 ARC Armour (Engineer)";
+        ARC_UNIFORM_INFO("solar_60th_Unit_ARC_Engineer");
     };
 };
 
-// ACE Arsenal Extended: collapses every ARC armour texture into one "ARC Armour" entry
-class XtdGearModels {
-    class CfgWeapons {
-        class solar_60th_Uniforms_ARC {
-            label = "ARC Armour";
-            author = "Caleb";
-            options[] = { "Standard" };
-
-            class Standard {
-                label = "Standard";
-                values[] = { "Base", "Medic" };
-                changeingame = 0;
-                alwaysSelectable = 1;
-                class Base { label = "Base"; description = "Standard ARC Armour"; };
-                class Medic { label = "Medic"; description = "ARC Medic Armour"; };
-            };
-        };
-    };
-};
-
+// ACE Arsenal Extended: one "Uniforms" entry for every uniform (Uniforms\config.cpp)
 class XtdGearInfos {
     class CfgWeapons {
-        class solar_60th_Uniform_Clone_ARC { model = "solar_60th_Uniforms_ARC"; Standard = "Base"; };
-        class solar_60th_Uniform_Clone_ARC_Medic { model = "solar_60th_Uniforms_ARC"; Standard = "Medic"; };
+        class solar_60th_Uniform_ARC_Base     { model = "solar_60th_Uniforms"; ARC = "ARC_Base"; };
+        class solar_60th_Uniform_ARC_Medic    { model = "solar_60th_Uniforms"; ARC = "ARC_Medic"; };
+        class solar_60th_Uniform_ARC_Engineer { model = "solar_60th_Uniforms"; ARC = "ARC_Engineer"; };
     };
 };

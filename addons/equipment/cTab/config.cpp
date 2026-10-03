@@ -198,10 +198,15 @@ class cTab_settings
 		"BWA3_OpsCore_Schwarz_Camera",
 		"BWA3_OpsCore_Tropen_Camera",
 		// 60th helmets: every class inheriting from these (customs, variants) gets a helmet cam automatically
+		"solar_60th_Helmet_Phase1",
+		"solar_60th_Helmet_Phase2",
 		"solar_60th_Helmet_Airborne",
 		"solar_60th_Helmet_ARC",
 		"solar_60th_Helmet_ARF",
-		"solar_60th_Helmet_Reserve"
+		"solar_60th_Helmet_BARC",
+		"solar_60th_Helmet_Engineer",
+		"solar_60th_Helmet_Pilot",
+		"solar_60th_Helmet_Tanker"
 	};
 };
 class cTab_keys

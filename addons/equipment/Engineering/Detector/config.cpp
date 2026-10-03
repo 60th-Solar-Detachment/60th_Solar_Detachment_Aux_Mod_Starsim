@@ -1,38 +1,19 @@
 class CfgPatches {
     class solar_60th_equipment_Engineering_Detector {
         units[] = {};
-        weapons[] = {"solar_60th_MineDetector"};
+        weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "A3_Weapons_F", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
+        requiredAddons[] = {"cba_main", "cba_settings", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
-// Mine Detector HUD: carrying a [60th] Mine Detector, the Toggle Mine Detector key turns on a sweep scope that picks up
+// Mine Detector HUD, built into the engineer helmets: wearing a helmet with solar_60th_mineDetector = 1 (the ARC
+// Engineer and Engineer helmets, uniform\Headgear), the Toggle Mine Detector key turns on a sweep scope that picks up
 // mines and explosives in a cone in front of you. Contacts show on the scope and in a signal meter,
 // and stay remembered for a while after you sweep past them. Range, cone and memory are server settings;
 // position, size and colours are per player. All in Addon Options > 60th Solar Detachment > Mine Detector,
 // the key is under Controls > Addon Options.
-//
-// Any item with solar_60th_mineDetector = 1 works, so customs inheriting from the [60th] Mine Detector do too
 
-class CfgWeapons {
-    class CBA_MiscItem;
-    class CBA_MiscItem_ItemInfo;
-
-    class solar_60th_MineDetector: CBA_MiscItem {
-        author = "Caleb";
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] Mine Detector";
-        descriptionShort = "Sweeps for mines and explosives. Turn it on with the Toggle Mine Detector key.";
-        picture = "\A3\Weapons_F\Items\data\UI\gear_MineDetector_CA.paa";
-        model = "\a3\Weapons_F\Ammo\mag_minedetector.p3d";
-        solar_60th_mineDetector = 1;
-        class ItemInfo: CBA_MiscItem_ItemInfo {
-            mass = 20; // 2 lb, same as the vanilla mine detector
-        };
-    };
-};
 class Extended_PreInit_EventHandlers {
     class solar_60th_mineDetector {
         init = "call compileScript ['\z\solar_60th\addons\equipment\Engineering\Detector\XEH_preInit.sqf']";

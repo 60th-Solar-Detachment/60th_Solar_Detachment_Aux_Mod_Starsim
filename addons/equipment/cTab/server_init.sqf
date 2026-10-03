@@ -24,7 +24,7 @@ publicVariable "cTab_vehicleClass_has_TAD_server";
 if (isArray (configFile >> "cTab_settings" >> "cTab_helmetClass_has_HCam")) then {
 	cTab_helmetClass_has_HCam_server = getArray (configFile >> "cTab_settings" >> "cTab_helmetClass_has_HCam");
 } else {
-	cTab_helmetClass_has_HCam_server = ["H_HelmetB_light","H_Helmet_Kerry","H_HelmetSpecB","H_HelmetO_ocamo","BWA3_OpsCore_Fleck_Camera","BWA3_OpsCore_Schwarz_Camera","BWA3_OpsCore_Tropen_Camera","solar_60th_Helmet_Airborne","solar_60th_Helmet_ARC","solar_60th_Helmet_ARF","solar_60th_Helmet_Reserve"];
+	cTab_helmetClass_has_HCam_server = ["H_HelmetB_light","H_Helmet_Kerry","H_HelmetSpecB","H_HelmetO_ocamo","BWA3_OpsCore_Fleck_Camera","BWA3_OpsCore_Schwarz_Camera","BWA3_OpsCore_Tropen_Camera","solar_60th_Helmet_Phase1","solar_60th_Helmet_Phase2","solar_60th_Helmet_Airborne","solar_60th_Helmet_ARC","solar_60th_Helmet_ARF","solar_60th_Helmet_BARC","solar_60th_Helmet_Engineer","solar_60th_Helmet_Pilot","solar_60th_Helmet_Tanker"];
 };
 publicVariable "cTab_helmetClass_has_HCam_server";
 

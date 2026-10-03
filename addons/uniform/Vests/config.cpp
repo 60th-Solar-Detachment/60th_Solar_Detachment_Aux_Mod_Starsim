@@ -2,108 +2,185 @@ class CfgPatches {
     class solar_60th_uniform_Vests {
         units[] = {};
         weapons[] = {
-            "solar_60th_Vest_Airborne",
+            "solar_60th_Vest_ARC",
             "solar_60th_Vest_ARF",
-            "solar_60th_Vest_ARC_Plates"
+            "solar_60th_Vest_Modular",
+            "solar_60th_Vest_Tanker",
+            "solar_60th_Vest_SquadLead",
+            "solar_60th_Vest_Airborne1",
+            "solar_60th_Vest_Airborne2",
+            "solar_60th_Vest_Airborne3"
         };
         requiredVersion = 2.0;
-        requiredAddons[] = {"Indecisive_Armoury_units", "ls_characters"};
+        requiredAddons[] = {"wps_vests"};
     };
 };
 
-// Vest hitpoint protection, matching Legion Studios' invisible armour levels
-// Body armour is left undefined (0) with passThrough 0.3, as in ls_vest_base
-#define VEST_PROTECTION(ARMOUR,PASS) \
-    class HitpointsProtectionInfo { \
-        class Chest { \
-            hitpointName = "HitChest"; \
-            armor = ARMOUR; \
-            passThrough = PASS; \
-        }; \
-        class Diaphragm { \
-            hitpointName = "HitDiaphragm"; \
-            armor = ARMOUR; \
-            passThrough = PASS; \
-        }; \
-        class Abdomen { \
-            hitpointName = "HitAbdomen"; \
-            armor = ARMOUR; \
-            passThrough = PASS; \
-        }; \
-        class Body { \
-            hitpointName = "HitBody"; \
-            passThrough = 0.3; \
-        }; \
+// Vest protection levels. A hitpoint not listed gets no protection from the vest
+//   Level 1 - Airborne: armour 8,  passThrough 0.5. Chest
+//   Level 2 - ARF:      armour 12, passThrough 0.4. Chest
+//   Level 3 - ARC:      armour 16, passThrough 0.3. Chest, body and arms
+#define HITPOINT(CLASS,NAME,ARMOUR,PASS) \
+    class CLASS { \
+        hitpointName = NAME; \
+        armor = ARMOUR; \
+        passThrough = PASS; \
+    }
+
+// Chest covers the chest, diaphragm and abdomen hitpoints
+#define CHEST(ARMOUR,PASS) \
+    HITPOINT(Chest,"HitChest",ARMOUR,PASS); \
+    HITPOINT(Diaphragm,"HitDiaphragm",ARMOUR,PASS); \
+    HITPOINT(Abdomen,"HitAbdomen",ARMOUR,PASS)
+
+#define LEVEL_1 class HitpointsProtectionInfo { CHEST(8,0.5); }
+#define LEVEL_2 class HitpointsProtectionInfo { CHEST(12,0.4); }
+#define LEVEL_3 class HitpointsProtectionInfo { \
+        CHEST(16,0.3); \
+        HITPOINT(Body,"HitBody",16,0.3); \
+        HITPOINT(Arms,"HitArms",16,0.3); \
+    }
+
+// Container, weight and protection level for a vest
+#define VEST_INFO(LEVEL) \
+    class ItemInfo: ItemInfo { \
+        containerClass = "Supply150"; \
+        mass = 80; \
+        LEVEL; \
     }
 
 class CfgWeapons {
-    // Legion Studios
-    class ls_vest_base;
-    class ls_vest_invisible_armorLevel1: ls_vest_base {
+    // Wolfpack Studios
+    class wps_vests_vest_Base;
+    class wps_vests_vest_Arc: wps_vests_vest_Base {
         class ItemInfo;
     };
-    class ls_vest_invisible_armorLevel2: ls_vest_invisible_armorLevel1 {
+    class wps_vests_vest_Arf: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_modular: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_Tanker: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_Sl: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_AirB1: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_AirB2: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_AirB3: wps_vests_vest_Base {
         class ItemInfo;
     };
 
-    // Indecisive Armoury
-    class IDA_vest_base;
-    class IDA_ARC_Plates: IDA_vest_base {
-        class ItemInfo;
-    };
-
-    // Level 1 - Airborne
-    class solar_60th_Vest_Airborne: ls_vest_invisible_armorLevel1 {
+    // Level 3 - ARC. Wearing it gives the wrist rocket (equipment\WristRockets)
+    class solar_60th_Vest_ARC: wps_vests_vest_Arc {
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[60th] Airborne Vest";
-        class ItemInfo: ItemInfo {
-            containerClass = "Supply150";
-            mass = 80;
-            VEST_PROTECTION(8,0.5);
-        };
+        author = "Caleb";
+        displayName = "[60th] ARC Vest";
+        VEST_INFO(LEVEL_3);
     };
     // Level 2 - ARF
-    class solar_60th_Vest_ARF: ls_vest_invisible_armorLevel2 {
+    class solar_60th_Vest_ARF: wps_vests_vest_Arf {
         scope = 2;
         scopeArsenal = 2;
+        author = "Caleb";
         displayName = "[60th] ARF Vest";
-        class ItemInfo: ItemInfo {
-            containerClass = "Supply150";
-            mass = 80;
-            VEST_PROTECTION(12,0.4);
-        };
+        VEST_INFO(LEVEL_2);
     };
-    // Level 3 - ARC
-    class solar_60th_Vest_ARC_Plates: IDA_ARC_Plates {
+    // Level 2 - Modular (ARF)
+    class solar_60th_Vest_Modular: wps_vests_vest_modular {
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[60th] ARC Armour Plates";
-        class ItemInfo: ItemInfo {
-            containerClass = "Supply150";
-            mass = 80;
-            VEST_PROTECTION(16,0.3);
-        };
+        author = "Caleb";
+        displayName = "[60th] Modular Vest";
+        VEST_INFO(LEVEL_2);
+    };
+    // Level 1 - Tank Crew
+    class solar_60th_Vest_Tanker: wps_vests_vest_Tanker {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Tank Crew Vest";
+        VEST_INFO(LEVEL_1);
+    };
+    // Level 1 - Squad Lead (Airborne)
+    class solar_60th_Vest_SquadLead: wps_vests_vest_Sl {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Squad Lead Vest";
+        VEST_INFO(LEVEL_1);
+    };
+    // Level 1 - Airborne
+    class solar_60th_Vest_Airborne1: wps_vests_vest_AirB1 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Airborne Vest 1";
+        VEST_INFO(LEVEL_1);
+    };
+    class solar_60th_Vest_Airborne2: wps_vests_vest_AirB2 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Airborne Vest 2";
+        VEST_INFO(LEVEL_1);
+    };
+    class solar_60th_Vest_Airborne3: wps_vests_vest_AirB3 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Airborne Vest 3";
+        VEST_INFO(LEVEL_1);
     };
 };
 
 
-// ACE Arsenal Extended: collapses every vest into one "Vests" entry
+// ACE Arsenal Extended: every vest in one "Vests" entry, one category per role
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_Vests {
             label = "Vests";
             author = "Caleb";
-            options[] = { "Type" };
+            options[] = { "ARF", "ARC", "Airborne", "Misc" };
 
-            class Type {
-                label = "Type";
-                values[] = { "Airborne", "ARF", "ARC" };
+            class ARF {
+                label = "ARF";
+                values[] = { "Modular", "Pouches" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class Airborne { label = "Airborne"; description = "Level 1 Vest"; };
-                class ARF      { label = "ARF";      description = "Level 2 Vest"; };
-                class ARC      { label = "ARC";      description = "Level 3 Vest"; };
+                class Modular { label = "Modular"; description = "Modular Vest, level 2"; };
+                class Pouches { label = "Pouches"; description = "ARF Vest, level 2"; };
+            };
+            class ARC {
+                label = "ARC";
+                values[] = { "Plating" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Plating { label = "Plating"; description = "ARC Vest, level 3 (chest, body and arms). Has the wrist rocket"; };
+            };
+            class Airborne {
+                label = "Airborne";
+                values[] = { "SquadLead", "Vest1", "Vest2", "Vest3" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class SquadLead { label = "Squad Lead"; description = "Squad Lead Vest, level 1"; };
+                class Vest1     { label = "Vest 1";     description = "Airborne Vest 1, level 1"; };
+                class Vest2     { label = "Vest 2";     description = "Airborne Vest 2, level 1"; };
+                class Vest3     { label = "Vest 3";     description = "Airborne Vest 3, level 1"; };
+            };
+            class Misc {
+                label = "Misc";
+                values[] = { "Tanker" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Tanker { label = "Tank Crew"; description = "Tank Crew Vest, level 1"; };
             };
         };
     };
@@ -111,8 +188,13 @@ class XtdGearModels {
 
 class XtdGearInfos {
     class CfgWeapons {
-        class solar_60th_Vest_Airborne { model = "solar_60th_Vests"; Type = "Airborne"; };
-        class solar_60th_Vest_ARF      { model = "solar_60th_Vests"; Type = "ARF"; };
-        class solar_60th_Vest_ARC_Plates { model = "solar_60th_Vests"; Type = "ARC"; };
+        class solar_60th_Vest_Modular   { model = "solar_60th_Vests"; ARF = "Modular"; };
+        class solar_60th_Vest_ARF       { model = "solar_60th_Vests"; ARF = "Pouches"; };
+        class solar_60th_Vest_ARC       { model = "solar_60th_Vests"; ARC = "Plating"; };
+        class solar_60th_Vest_SquadLead { model = "solar_60th_Vests"; Airborne = "SquadLead"; };
+        class solar_60th_Vest_Airborne1 { model = "solar_60th_Vests"; Airborne = "Vest1"; };
+        class solar_60th_Vest_Airborne2 { model = "solar_60th_Vests"; Airborne = "Vest2"; };
+        class solar_60th_Vest_Airborne3 { model = "solar_60th_Vests"; Airborne = "Vest3"; };
+        class solar_60th_Vest_Tanker    { model = "solar_60th_Vests"; Misc = "Tanker"; };
     };
 };

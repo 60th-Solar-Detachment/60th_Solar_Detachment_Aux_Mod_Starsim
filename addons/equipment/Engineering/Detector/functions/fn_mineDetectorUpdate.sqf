@@ -17,7 +17,7 @@ private _unit = call CBA_fnc_currentUnit;
 private _layer = "solar_60th_mineDetector";
 private _display = uiNamespace getVariable ["solar_60th_mineDetector_display", displayNull];
 
-// Rescan twice a second, and turn off if the player can no longer use it (dropped the detector, switched unit...)
+// Rescan twice a second, and turn off if the player can no longer use it (took the helmet off, switched unit...)
 if (solar_60th_mineDetector_active && {diag_tickTime >= solar_60th_mineDetector_nextScan}) then {
     solar_60th_mineDetector_nextScan = diag_tickTime + 0.5;
     ([_unit] call solar_60th_fnc_mineDetectorCanUse) params ["_canUse", "_reason"];

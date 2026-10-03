@@ -27,10 +27,19 @@ workshop = [
     "894678801", # TFAR (Task Force Arrowhead Radio 1.0)
     "2020940806", # KAT - Advanced Medical
     "3327438842", # Jenna's Jetpacks
+    "2291129343", # Improved Melee System (IDA knives)
+    "3388121219", # Wolfpack
+    "3020930712", # StarForge Armory
+    "3804661268", # ACE Loadout Organizer
+    "2791403093", # Better Inventory
 ]
 
 [files]
 include = [
     "mod.cpp",
     "LICENSE",
+]
+# Source images for the textures. Only the .paa versions go in the mod
+exclude = [
+    "*.png",
 ]

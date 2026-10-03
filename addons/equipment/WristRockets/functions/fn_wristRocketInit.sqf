@@ -4,7 +4,7 @@
  */
 if (!hasInterface) exitWith {};
 
-// Auto-load when the ARC Plates vest goes on (also runs straight away for the starting loadout)
+// Auto-load when the ARC vest goes on (also runs straight away for the starting loadout)
 ["loadout", {
     params ["_unit"];
     [_unit] call solar_60th_fnc_wristRocketAutoLoad;
@@ -13,7 +13,7 @@ if (!hasInterface) exitWith {};
 [
     "60th Solar Detachment",
     "solar_60th_wristRocket_fire",
-    ["Fire Wrist Rocket", "Fires the loaded wrist rocket (ARC Plates vest only)"],
+    ["Fire Wrist Rocket", "Fires the loaded wrist rocket (ARC vest only)"],
     {
         private _unit = call CBA_fnc_currentUnit;
 

@@ -1,5 +1,5 @@
 /*
- * Loads a free rocket the first time the unit puts on the ARC Plates vest.
+ * Loads a free rocket the first time the unit puts on the ARC vest.
  * Only once per life, so taking the vest off and on again doesn't give extra rockets. Respawning resets it.
  *
  * Arguments:

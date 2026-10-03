@@ -2,8 +2,10 @@ class CfgPatches {
     class solar_60th_equipment_TwoPrimaryWeapons {
         units[] = {};
         weapons[] = {};
-        requiredVersion = 2.02;
-        requiredAddons[] = {"cba_main", "ace_arsenal", "A3_Data_F", "A3_Weapons_F", "A3_Characters_F"};
+        requiredVersion = 2.14;
+        // AoW_Loadorder: after all of vanilla, so CargoNet_01_box_F (Apex) exists for the holder below. Without it the
+        // holder can load before its parent, can't be created, and the holstered weapon never shows
+        requiredAddons[] = {"cba_main", "ace_arsenal", "A3_Data_F_AoW_Loadorder"};
     };
 };
 

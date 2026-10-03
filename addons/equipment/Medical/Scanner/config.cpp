@@ -7,7 +7,8 @@ class CfgPatches {
     };
 };
 
-// Med Scanner: medics and doctors wearing a helmet with solar_60th_medScanner = 1 (the ARC and Airborne medic helmets)
+// Med Scanner: medics and doctors wearing a helmet with solar_60th_medScanner = 1 (no helmet has it until the medic
+// helmet textures come in; add it to the medic helmet variants in uniform\Headgear)
 // get a HUD panel with every squad member's medical status, distance and bearing, and injured squad members get a
 // marker in the world. Two tiers, by ACE medic permissions (solar_60th_fnc_medScannerTier):
 //   Basic (medic):     field HUD: status, blood, time down, bleeding, tourniquets, fractures. No scanner interface

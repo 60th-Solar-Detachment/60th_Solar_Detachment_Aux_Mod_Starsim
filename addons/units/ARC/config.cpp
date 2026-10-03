@@ -3,13 +3,13 @@ class CfgPatches {
         units[] = {"solar_60th_Soldier_ARC"};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_ARC", "solar_60th_uniform_Backpacks"};
+        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_ARC", "solar_60th_uniform_Backpacks", "solar_60th_uniform_Headgear_ARC", "solar_60th_uniform_Vests", "solar_60th_uniform_NVGs"};
     };
 };
 
 class CfgVehicles {
     // 60th
-    class solar_60th_Unit_Clone_ARC;
+    class solar_60th_Unit_ARC_Base;
     class solar_60th_Backpack_ARC;
 
     // Pre-filled backpack for this role (scope 1, only used by the soldier below)
@@ -49,11 +49,14 @@ class CfgVehicles {
         };
     };
 
-    class solar_60th_Soldier_ARC: solar_60th_Unit_Clone_ARC {
+    class solar_60th_Soldier_ARC: solar_60th_Unit_ARC_Base {
         author = "Caleb";
         scope = 2;
         scopeCurator = 2;
         side = 1;
+        // One look every time: ls_head_clone only holds LS's clone face, and NoGlasses keeps Arma from handing out
+        // random facewear
+        identityTypes[] = {"LanguageENG_F", "ls_head_clone", "NoGlasses"};
         faction = "solar_60th_faction";
         editorSubcategory = "solar_60th_edSubcat_ARC";
         displayName = "ARC Trooper";
@@ -144,7 +147,7 @@ class CfgVehicles {
             "ACE_CableTie"
         };
         linkedItems[] = {
-            "solar_60th_Vest_ARC_Plates",
+            "solar_60th_Vest_ARC",
             "solar_60th_Helmet_ARC_Base",
             "ItemMap",
             "B_UavTerminal",
@@ -154,7 +157,7 @@ class CfgVehicles {
             "solar_60th_NVG_Rangefinder"
         };
         respawnLinkedItems[] = {
-            "solar_60th_Vest_ARC_Plates",
+            "solar_60th_Vest_ARC",
             "solar_60th_Helmet_ARC_Base",
             "ItemMap",
             "B_UavTerminal",
@@ -162,15 +165,6 @@ class CfgVehicles {
             "ItemCompass",
             "ACE_Altimeter",
             "solar_60th_NVG_Rangefinder"
-        };
-    };
-};
-
-// Facewear can't be set in a unit config, so it is added when the unit spawns (unless it already has some)
-class Extended_InitPost_EventHandlers {
-    class solar_60th_Soldier_ARC {
-        class solar_60th_facewear {
-            init = "params ['_unit']; if (local _unit && {goggles _unit == ''}) then {_unit addGoggles 'solar_60th_Kama_Pauldron_ARC'};";
         };
     };
 };

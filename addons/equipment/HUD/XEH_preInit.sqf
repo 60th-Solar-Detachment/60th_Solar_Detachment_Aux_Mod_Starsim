@@ -49,11 +49,30 @@ private _category = ["60th Solar Detachment", "HUD"];
     _category, [10, 300, 50, 0], 0
 ] call CBA_fnc_addSetting;
 
+// Notifications
+[
+    "solar_60th_hud_notifications", "CHECKBOX",
+    ["Status Panel", "Small panel above the squad radar: your SR and LR radio channels, plus the airborne condition set by the squad lead on Airborne helmets."],
+    _category, true, 0
+] call CBA_fnc_addSetting;
+
 // Weapon
 [
     "solar_60th_hud_weapon", "CHECKBOX",
     ["Weapon Panel", "Weapon, fire mode, ammo, magazines, zeroing and grenades."],
     _category, true, 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_hud_weaponWidth", "SLIDER",
+    ["Weapon Panel Width", "How wide the weapon panel is (left to right), on top of HUD Scale. Lower makes it narrower."],
+    _category, [0.5, 1.5, 1, 2], 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_hud_weaponHeight", "SLIDER",
+    ["Weapon Panel Height", "How tall the weapon panel is (bottom to top), on top of HUD Scale. Scales its text, spacing and ammo bar."],
+    _category, [0.5, 1.5, 1, 2], 0
 ] call CBA_fnc_addSetting;
 
 // Colours
