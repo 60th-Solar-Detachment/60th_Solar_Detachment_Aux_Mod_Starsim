@@ -1,0 +1,50 @@
+class CfgPatches {
+    class solar_60th_uniform_Uniforms {
+        units[] = {};
+        weapons[] = {};
+        requiredVersion = 2.0;
+        requiredAddons[] = {};
+    };
+};
+
+// ACE Arsenal Extended: every 60th uniform in one "Uniforms" entry, one category per role.
+// Each uniform folder points its classes at a button here (XtdGearInfos)
+class XtdGearModels {
+    class CfgWeapons {
+        class solar_60th_Uniforms {
+            label = "Uniforms";
+            author = "Caleb";
+            options[] = { "ARC", "Airborne", "Reservist" };
+
+            class ARC {
+                label = "ARC";
+                values[] = { "ARC_Base", "ARC_Medic", "ARC_Engineer" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class ARC_Base { label = "Base"; description = "ARC Armour (Base)"; };
+                class ARC_Medic { label = "Medic"; description = "ARC Armour (Medic)"; };
+                class ARC_Engineer { label = "Engineer"; description = "ARC Armour (Engineer)"; };
+            };
+            class Airborne {
+                label = "Airborne";
+                values[] = { "ABN_Base", "ABN_Medic", "ABN_Engineer", "ABN_Dawn" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class ABN_Base { label = "Base"; description = "Airborne Armour (Base)"; };
+                class ABN_Medic { label = "Medic"; description = "Airborne Armour (Medic)"; };
+                class ABN_Engineer { label = "Engineer"; description = "Airborne Armour (Engineer)"; };
+                class ABN_Dawn { label = "Dawn"; description = "Dawn's Armour"; };
+            };
+            class Reservist {
+                label = "Reservist";
+                values[] = { "RES_Base", "RES_Medic", "RES_Engineer", "RES_NCO" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class RES_Base { label = "Base"; description = "Reservist Armour (Base)"; };
+                class RES_Medic { label = "Medic"; description = "Reservist Armour (Medic)"; };
+                class RES_Engineer { label = "Engineer"; description = "Reservist Armour (Engineer)"; };
+                class RES_NCO { label = "NCO"; description = "Reservist Armour (NCO)"; };
+            };
+        };
+    };
+};

@@ -26,7 +26,7 @@
 	{
 		if (commandingMenu isNotEqualTo "") exitWith {};
 		if (!(GVAR(launchers)) && ((secondaryWeapon player) isNotEqualTo "")) exitWith {};
-		private _delay = [1.4, 0.1] select (currentWeapon player isEqualTo "");
+		private _delay = [0.7, 0.1] select (currentWeapon player isEqualTo ""); // time for the holster animation before the swap
 		[_delay] call FUNC(switchPrimaryHandler)
 	},
 	{

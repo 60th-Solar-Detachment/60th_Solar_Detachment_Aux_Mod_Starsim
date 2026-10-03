@@ -1,6 +1,6 @@
 /*
  * Turns the mine detector on or off. Called by the Toggle Mine Detector keybind (fn_mineDetectorInit).
- * Won't turn on without a [60th] Mine Detector in the player's inventory, and says why.
+ * Won't turn on without an engineer helmet (solar_60th_fnc_mineDetectorCanUse), and says why.
  *
  * Return Value:
  * Handled <BOOL>

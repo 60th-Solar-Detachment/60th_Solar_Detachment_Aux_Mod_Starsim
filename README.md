@@ -7,7 +7,7 @@
 The unit's own kit, all in one place.
 
 ![Arma 3](https://img.shields.io/badge/Arma%203-Aux%20Mod-2b2b2b?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.3.0-4c7cc4?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.4.0-4c7cc4?style=flat-square)
 ![Built with HEMTT](https://img.shields.io/badge/built%20with-HEMTT-e0772d?style=flat-square)
 ![License](https://img.shields.io/badge/license-APL--SA-5a9e5a?style=flat-square)
 
@@ -15,7 +15,7 @@ The unit's own kit, all in one place.
 
 ---
 
-This is the aux mod we run for the **60th Solar Detachment**. It gives us our own armour, helmets and gear, a set of weapons with attachments set up the way we want them, and a few toys like the ARC wrist rocket and ARF active camo. Everything is grouped in ACE Arsenal Extended, so you pick one item and switch between the variants, not scroll through fifty copies of the same helmet.
+This is the aux mod we run for the **60th Solar Detachment**. It gives us our own armour, helmets and gear, a set of weapons with attachments set up the way we want them, and a few toys like the ARC wrist rocket. Everything is grouped in ACE Arsenal Extended, so you pick one item and switch between the variants, not scroll through fifty copies of the same helmet.
 
 ## What's in it
 
@@ -30,39 +30,38 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - Server-provided item whitelist and kits with an unrestricted offline fallback
 
 **Armour and helmets**
-- ARC, Airborne and ARF clone armour
-- Matching ARC, Airborne and ARF helmets
-- Custom sets live under *Customs* in the arsenal. Dawn is currently the only one, under Airborne.
+All built on Wolfpack Studios' models, in our own textures.
+- ARC, Airborne and Reservist armour (Base, Medic and Engineer, plus Reservist NCO and Dawn's custom), all in one **Uniforms** entry in the arsenal
+- Phase 1, Phase 2, Airborne, ARC, ARF, BARC, Engineer, Pilot, Tanker and Reservist helmets, all in one **Helmets** entry in the arsenal. Every helmet runs the 60th HUD. Medic helmets have the Med Scanner, engineer helmets the Mine Detector, and Dawn's has the Squad Lead Panel.
+- The HUD's Status panel shows your SR and LR radio channels, lights up TX while you transmit and RX when someone else is on your channel, and shows the airborne condition on Airborne helmets
 
 **Gear**
-- **Vests:** Airborne, ARF and ARC Plates, each a step up in protection
-- **Backpacks:** ARC Backpack, Airborne Jetpack, ARF Scout Pack and ARF Radiopack. All carry 50 lb, and the ARC pack and Jetpack are long-range radios if you run TFAR.
-- **No fall damage with a jetpack:** wearing the Airborne Jetpack (or any JLTS jumppack) means you never take damage from landing or falling. You can still be shot on the way down.
-- **Facewear:** ARC Kama + Pauldron, and Airborne and ARF chest harnesses with or without a kama
-- **NVGs:** Rangefinder, ARF Antenna, Macrobinoculars, P2 and ARC visors, and left, right or double headlamps
+- **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
+- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, JT-12 Jetpack (Billeted and Cadet) and Dawn's Jetpack. All carry 50 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
+- **No fall damage with a jetpack:** wearing a jetpack (or any JLTS jumppack) means you never take damage from landing or falling. You can still be shot on the way down.
+- **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
+- **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
 
 **Weapons**
 
 | Role | Weapons |
 |---|---|
-| Rifles and carbines | DC-15A, DC-15S, DC-15C, Westar-M5 (all with GL versions) |
-| Shotguns | Scattergun, DP-23 (+ GL) |
-| Marksman | Valken 38X, Firepuncher, DC-15X |
-| Heavy | Z-6, DC-15L |
-| Sidearms | DC-17S, DC-17S Dual, DC-15SA |
-| Launchers | RPS-6 (3AS disposable, HP and JLTS), PLX-1, HH-12 |
+| Basic | DC-15S, DC-15A, DC-15C |
+| ARC | Westar-M5 |
+| ARF | Firepuncher, NT-242 |
+| TL/SL | DC-15S, DC-15A, DC-15C, Westar-M5 and DP-23 with grenade launchers |
+| CQC | DP-23, Scattergun |
+| Marksman | Valken 38X, DC-15X, DC-15LE |
+| Fire Support | Z-6, DC-15L, T-21 |
+| Sidearms | DC-17S, DC-17S Dual, DC-15SA, Clone Knife, Vibro Knife |
+| Launchers | RPS-6 Disposable (Basic), PLX-1 (2 per platoon), HH-12, RPS-6 Reloadable and RPS-6 HP (Anti-Tank qualified) |
 
-Attachments are restricted on purpose. For example, the DC-15LE scope only fits the DC-15A and DC-15L, and the Z-6 takes nothing at all.
+Attachments are restricted on purpose. For example, most rifles take the MokTech Holo scopes, the marksman rifles take the Holo-DMS, and the Z-6 takes nothing at all.
 
 **ARC wrist rocket**
-- Built into the **ARC Armour Plates** vest. Put it on and you've got one rocket loaded.
+- Built into the **ARC Vest**. Put it on and you've got one rocket loaded.
 - Fire it with a keybind and it goes wherever you're looking, with a quiet launcher thump
 - Grab **Wrist Rocket Ammo** from the arsenal to reload through ACE self-interaction. One rocket per load.
-
-**ARF active camo**
-- The whole ARF kit cloaks: armour, helmet, chest harnesses, Scout Pack, Radiopack and ARF Antenna
-- Uses Legion Studios' active camo, so it has LS's cooldown, hit limit and firing settings
-- While cloaked you're next to invisible to AI. Players will still spot a dark shimmer if they're looking for you.
 
 **Two primary weapons**
 - Carry a second primary on your back and swap between them with a keybind
@@ -75,7 +74,6 @@ Attachments are restricted on purpose. For example, the DC-15LE scope only fits 
 |---|---|
 | Fire wrist rocket | **Ctrl+R** (change it in Configure Addons → 60th Solar Detachment) |
 | Load / unload wrist rocket | ACE self-interaction → Equipment |
-| Toggle active camo | ACE self-interaction → Equipment, or bind **Toggle Active Camo** in Configure Addons → Legion Studios |
 | Swap primary weapons | **4** (change it in Configure Addons → 60th Solar Detachment), or the Switch button in ACE Arsenal |
 
 ## Required mods
@@ -89,6 +87,12 @@ Subscribe to all of these, or the mod won't load:
 - [Legion Studios: Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2162749089)
 - [Indecisive Armoury - Star Wars](https://steamcommunity.com/sharedfiles/filedetails/?id=2939850574)
 - [Just Like The Simulations - The Great War](https://steamcommunity.com/sharedfiles/filedetails/?id=1940589429)
+- [Improved Melee System](https://steamcommunity.com/sharedfiles/filedetails/?id=2291129343)
+- [Wolfpack Studios](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
+- [Jenna's Jetpacks](https://steamcommunity.com/sharedfiles/filedetails/?id=3327438842)
+- [MokTech Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2853193856)
+- [MokTech Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=2853198944)
+- [StarForge Armory](https://steamcommunity.com/sharedfiles/filedetails/?id=3020930712)
 
 TFAR is optional. You only need it for the backpack radios.
 
@@ -117,7 +121,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury** and **JLTS**. This mod only contains configs and our own retextures. Go give their mods some love.
+The models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **MokTech Industries**, **StarForge Armory** and **JLTS**. This mod only contains configs and our own retextures. Go give their mods some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 

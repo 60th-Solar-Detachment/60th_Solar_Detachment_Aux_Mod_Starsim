@@ -13,7 +13,7 @@ solar_60th_mineDetector_contacts = createHashMap;
 [
     "60th Solar Detachment",
     "solar_60th_mineDetector_toggle",
-    ["Toggle Mine Detector", "Turns the mine detector HUD on or off. Needs a [60th] Mine Detector in your inventory"],
+    ["Toggle Mine Detector", "Turns the mine detector HUD on or off. Needs an engineer helmet"],
     {
         call solar_60th_fnc_mineDetectorToggle
     },

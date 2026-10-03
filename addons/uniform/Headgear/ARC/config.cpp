@@ -1,19 +1,21 @@
 class CfgPatches {
     class solar_60th_uniform_Headgear_ARC {
         units[] = {};
-        weapons[] = {"solar_60th_Helmet_ARC_Base", "solar_60th_Helmet_ARC_Medic"};
+        weapons[] = {"solar_60th_Helmet_ARC_Base", "solar_60th_Helmet_ARC_Medic", "solar_60th_Helmet_ARC_Engineer"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"ls_characters_clone"};
+        requiredAddons[] = {"wps_helmets"};
     };
 };
 
 class CfgWeapons {
-    // Legion Studios
-    class ls_cloneHelmet_arc;
+    // Wolfpack Studios
+    class wps_helmets_helmet_arc;
 
-    class solar_60th_Helmet_ARC: ls_cloneHelmet_arc {
+    // Texture variants go below, inheriting solar_60th_Helmet_ARC
+    class solar_60th_Helmet_ARC: wps_helmets_helmet_arc {
         scope = 1;
         scopeArsenal = 0;
+        author = "Caleb";
         displayName = "[60th] Clone ARC Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARC helmet inherits it
     };
@@ -22,48 +24,29 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Base)";
-        hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_helmet_arc_base_co.paa", // camo1
-            "\z\solar_60th\addons\uniform\data\60_helmet_arc_base_co.paa"  // visor
-        };
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_base_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
     };
-
     class solar_60th_Helmet_ARC_Medic: solar_60th_Helmet_ARC {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Medic)";
         solar_60th_medScanner = 1; // Med Scanner squad medical HUD (equipment\Medical\Scanner)
-        hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_helmet_arc_medic_co.paa", // camo1
-            "\z\solar_60th\addons\uniform\data\60_helmet_arc_medic_co.paa"  // visor
-        };
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_medic_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+    };
+    class solar_60th_Helmet_ARC_Engineer: solar_60th_Helmet_ARC {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone ARC Helmet (Engineer)";
+        solar_60th_mineDetector = 1; // Mine Detector HUD (equipment\Engineering\Detector)
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_engineer_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
     };
 };
 
-
-// ACE Arsenal Extended: collapses every ARC helmet texture into one "ARC Helmet" entry
-class XtdGearModels {
-    class CfgWeapons {
-        class solar_60th_Helmets_ARC {
-            label = "ARC Helmet";
-            author = "Caleb";
-            options[] = { "Standard" };
-
-            class Standard {
-                label = "Standard";
-                values[] = { "Base", "Medic" };
-                changeingame = 0;
-                alwaysSelectable = 1;
-                class Base { label = "Base"; description = "Standard ARC Helmet"; };
-                class Medic { label = "Medic"; description = "ARC Medic Helmet"; };
-            };
-        };
-    };
-};
-
+// ACE Arsenal Extended: one "Helmets" entry for every helmet (Headgear\config.cpp)
 class XtdGearInfos {
     class CfgWeapons {
-        class solar_60th_Helmet_ARC_Base { model = "solar_60th_Helmets_ARC"; Standard = "Base"; };
-        class solar_60th_Helmet_ARC_Medic { model = "solar_60th_Helmets_ARC"; Standard = "Medic"; };
+        class solar_60th_Helmet_ARC_Base { model = "solar_60th_Helmets"; ARC = "ARC_Base"; };
+        class solar_60th_Helmet_ARC_Medic { model = "solar_60th_Helmets"; ARC = "ARC_Medic"; };
+        class solar_60th_Helmet_ARC_Engineer { model = "solar_60th_Helmets"; ARC = "ARC_Engineer"; };
     };
 };

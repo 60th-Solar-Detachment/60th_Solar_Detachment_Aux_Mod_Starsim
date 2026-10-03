@@ -15,6 +15,9 @@ class CfgPatches {
 // Can hide vanilla weapon info and DUI while it's on. Everything is per player in
 // Addon Options > 60th Solar Detachment > HUD, the keys are under Controls > Addon Options.
 // Positions (and the compass and camera feed widths) are set in Options > Game > Layout, see CfgUIGrids below.
+// A small Status panel above the radar shows your SR and LR radio channels (TFAR). Helmets with solar_60th_hud_notify[]
+// also get a status light row per entry (Airborne helmets: {"airborne"}, the airborne condition the squad lead sets on
+// the Squad Lead Panel).
 class Extended_PreInit_EventHandlers {
     class solar_60th_hud {
         init = "call compileScript ['\z\solar_60th\addons\equipment\HUD\XEH_preInit.sqf']";
@@ -38,6 +41,7 @@ class CfgFunctions {
             class hudHideOthers {};
             class hudBrackets {};
             class hudLayout {};
+            class hudStatusColor {};
         };
     };
 };
@@ -52,6 +56,7 @@ class CfgUIGrids {
                 class Variables {
                     solar_60th_hud_compass_grid[] = {{"safeZoneX + 0.3 * safeZoneW", "safeZoneY + 0.01 * safeZoneH", "0.4 * safeZoneW", "0.044 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                     solar_60th_hud_radar_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.74 * safeZoneH", "0.13 * safeZoneH * (pixelW / pixelH) + 0.1 * safeZoneW + 0.025", "0.17 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                    solar_60th_hud_notify_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.655 * safeZoneH", "0.11 * safeZoneW", "0.075 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                     solar_60th_hud_weapon_grid[] = {{"safeZoneX + 0.785 * safeZoneW", "safeZoneY + 0.01 * safeZoneH", "0.21 * safeZoneW", "0.1 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                     solar_60th_hud_cam_grid[] = {{"safeZoneX + 0.805 * safeZoneW", "safeZoneY + 0.82 * safeZoneH", "0.19 * safeZoneW", "0.15 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                 };
@@ -72,9 +77,16 @@ class CfgUIGrids {
                 saveToProfile[] = {0, 1};
                 canResize = 0;
             };
+            class solar_60th_hud_notify_grid {
+                displayName = "60th HUD: Status";
+                description = "Radio channels and status lights (Airborne helmets). Sits on top of the squad radar until you move it. Size comes from the HUD Scale option.";
+                preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
+                saveToProfile[] = {0, 1};
+                canResize = 0;
+            };
             class solar_60th_hud_weapon_grid {
                 displayName = "60th HUD: Weapon Panel";
-                description = "Weapon, fire mode, ammo and grenades. Size comes from the HUD Scale option.";
+                description = "Weapon, fire mode, ammo and grenades. Size comes from HUD Scale, plus Weapon Panel Width and Height in Addon Options.";
                 preview = "#(argb,8,8,3)color(0.85,0.52,0.17,0.35)";
                 saveToProfile[] = {0, 1};
                 canResize = 0;

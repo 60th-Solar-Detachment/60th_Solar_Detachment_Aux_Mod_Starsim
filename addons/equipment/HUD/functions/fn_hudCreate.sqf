@@ -13,6 +13,9 @@
  *            compassWp, compassWpLabel, compassCaret, compassPointer, compassReadoutBg, compassReadout
  *   radar:   radar frame, radarTitle, radarDisc, radarSweep, radarDial, radarCone, radarRangeLabel, radarBlips (12 arrows),
  *            radarYou, radarList
+ *   notify:  notify frame, notifyTitle, then per row (4): notifyBands (row tint), notifyEdges (left stripe), notifyLabels,
+ *            notifyValues (radio rows' channel readout), notifyGlows (glow round the lit cell), and 4 meter cells each:
+ *            notifyBorders (16), notifyFills (16)
  *   weapon:  weapon frame, weaponHeader, weaponName, weaponAmmo, weaponBar (30), weaponDivider, weaponInfo
  *   camera:  cam frame, camFeed, camTitle, camStatus, camDot
  */
@@ -73,6 +76,15 @@ private _controls = createHashMap;
     ["radarBlips", _picture, 12],
     ["radarYou", _picture],
     ["radarList", _text]
+] + ("notify" call _fnc_frame) + [
+    ["notifyTitle", _text],
+    ["notifyBands", _box, 4],
+    ["notifyEdges", _box, 4],
+    ["notifyLabels", _text, 4],
+    ["notifyValues", _text, 4],
+    ["notifyGlows", _box, 4],
+    ["notifyBorders", _box, 16],
+    ["notifyFills", _box, 16]
 ] + ("weapon" call _fnc_frame) + [
     ["weaponHeader", _text],
     ["weaponName", _text],

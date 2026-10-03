@@ -3,13 +3,13 @@ class CfgPatches {
         units[] = {"solar_60th_Soldier_Airborne"};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_Airborne", "solar_60th_uniform_Backpacks"};
+        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_P2", "solar_60th_uniform_Backpacks", "solar_60th_uniform_Headgear_Airborne", "solar_60th_uniform_Vests", "solar_60th_uniform_NVGs"};
     };
 };
 
 class CfgVehicles {
     // 60th
-    class solar_60th_Unit_Clone_Airborne;
+    class solar_60th_Unit_P2_Base;
     class solar_60th_Jetpack_JT12;
 
     // Pre-filled backpack for this role (scope 1, only used by the soldier below)
@@ -49,11 +49,14 @@ class CfgVehicles {
         };
     };
 
-    class solar_60th_Soldier_Airborne: solar_60th_Unit_Clone_Airborne {
+    class solar_60th_Soldier_Airborne: solar_60th_Unit_P2_Base {
         author = "Caleb";
         scope = 2;
         scopeCurator = 2;
         side = 1;
+        // One look every time: ls_head_clone only holds LS's clone face, and NoGlasses keeps Arma from handing out
+        // random facewear
+        identityTypes[] = {"LanguageENG_F", "ls_head_clone", "NoGlasses"};
         faction = "solar_60th_faction";
         editorSubcategory = "solar_60th_edSubcat_Airborne";
         displayName = "Airborne Trooper";
@@ -154,33 +157,24 @@ class CfgVehicles {
             "ACE_CableTie"
         };
         linkedItems[] = {
-            "solar_60th_Vest_Airborne",
+            "solar_60th_Vest_Airborne1",
             "solar_60th_Helmet_Airborne_Base",
             "ItemMap",
             "B_UavTerminal",
             "solar_60th_Radio_CWP8",
             "ItemCompass",
             "ACE_Altimeter",
-            "solar_60th_NVG_Macro"
+            "solar_60th_NVG_Chip"
         };
         respawnLinkedItems[] = {
-            "solar_60th_Vest_Airborne",
+            "solar_60th_Vest_Airborne1",
             "solar_60th_Helmet_Airborne_Base",
             "ItemMap",
             "B_UavTerminal",
             "solar_60th_Radio_CWP8",
             "ItemCompass",
             "ACE_Altimeter",
-            "solar_60th_NVG_Macro"
-        };
-    };
-};
-
-// Facewear can't be set in a unit config, so it is added when the unit spawns (unless it already has some)
-class Extended_InitPost_EventHandlers {
-    class solar_60th_Soldier_Airborne {
-        class solar_60th_facewear {
-            init = "params ['_unit']; if (local _unit && {goggles _unit == ''}) then {_unit addGoggles 'solar_60th_Harness_Airborne'};";
+            "solar_60th_NVG_Chip"
         };
     };
 };

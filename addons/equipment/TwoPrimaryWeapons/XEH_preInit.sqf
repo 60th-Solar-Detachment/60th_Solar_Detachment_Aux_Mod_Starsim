@@ -15,8 +15,6 @@
  */
 
 
-call FUNC(addCBAKeybinds);
-call FUNC(addSettings);
 
 GVAR(positions) = [
 	[[
@@ -80,3 +78,7 @@ GVAR(displayNames) = [
 	"Back 2",
 	"Disabled"
 ];
+
+// After positions and displayNames: the position settings list them, and CBA rejects a list setting with no values
+call FUNC(addCBAKeybinds);
+call FUNC(addSettings);

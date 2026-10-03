@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// Wrist rocket: only works while wearing the ARC Plates vest (or a vest that inherits from it).
+// Wrist rocket: only works while wearing the ARC vest (or a vest that inherits from it).
 // Comes loaded the first time the vest goes on, reload with ACE self-interaction > Equipment,
 // fire with the CBA keybind (default Ctrl+R). Fires solar_60th_R_WristRocket: a small powered micro-rocket with an
 // orange glow, sparks and a smoke trail, flying straight where you look. Same warhead as the 3AS B2 wrist rocket.

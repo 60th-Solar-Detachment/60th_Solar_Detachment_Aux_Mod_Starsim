@@ -3,17 +3,17 @@ class CfgPatches {
         units[] = {"solar_60th_Soldier_ARF"};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_ARF", "solar_60th_uniform_Backpacks"};
+        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_P2", "solar_60th_uniform_Backpacks", "solar_60th_uniform_Headgear_ARF", "solar_60th_uniform_Vests", "solar_60th_uniform_NVGs", "solar_60th_uniform_Facewear_ARF"};
     };
 };
 
 class CfgVehicles {
     // 60th
-    class solar_60th_Unit_Clone_ARF;
-    class solar_60th_ScoutPack;
+    class solar_60th_Unit_P2_Base;
+    class solar_60th_Backpack_MiniLR;
 
     // Pre-filled backpack for this role (scope 1, only used by the soldier below)
-    class solar_60th_ScoutPack_ARFLoadout: solar_60th_ScoutPack {
+    class solar_60th_Backpack_MiniLR_ARFLoadout: solar_60th_Backpack_MiniLR {
         scope = 1;
         class TransportItems {
             class _xx_solar_60th_WristRocket_Ammo {
@@ -49,15 +49,18 @@ class CfgVehicles {
         };
     };
 
-    class solar_60th_Soldier_ARF: solar_60th_Unit_Clone_ARF {
+    class solar_60th_Soldier_ARF: solar_60th_Unit_P2_Base {
         author = "Caleb";
         scope = 2;
         scopeCurator = 2;
         side = 1;
+        // One look every time: ls_head_clone only holds LS's clone face, and NoGlasses leaves the facewear slot for
+        // ours (InitPost below)
+        identityTypes[] = {"LanguageENG_F", "ls_head_clone", "NoGlasses"};
         faction = "solar_60th_faction";
         editorSubcategory = "solar_60th_edSubcat_ARF";
         displayName = "ARF Trooper";
-        backpack = "solar_60th_ScoutPack_ARFLoadout";
+        backpack = "solar_60th_Backpack_MiniLR_ARFLoadout";
         weapons[] = {
             "solar_60th_Firepuncher",
             "solar_60th_DC17S",
@@ -145,23 +148,23 @@ class CfgVehicles {
         };
         linkedItems[] = {
             "solar_60th_Vest_ARF",
-            "solar_60th_Helmet_ARF",
+            "solar_60th_Helmet_ARF_Base",
             "ItemMap",
             "B_UavTerminal",
             "solar_60th_Radio_CWP8",
             "ItemCompass",
             "ACE_Altimeter",
-            "solar_60th_NVG_Specialist"
+            "solar_60th_NVG_Chip"
         };
         respawnLinkedItems[] = {
             "solar_60th_Vest_ARF",
-            "solar_60th_Helmet_ARF",
+            "solar_60th_Helmet_ARF_Base",
             "ItemMap",
             "B_UavTerminal",
             "solar_60th_Radio_CWP8",
             "ItemCompass",
             "ACE_Altimeter",
-            "solar_60th_NVG_Specialist"
+            "solar_60th_NVG_Chip"
         };
     };
 };
@@ -170,7 +173,7 @@ class CfgVehicles {
 class Extended_InitPost_EventHandlers {
     class solar_60th_Soldier_ARF {
         class solar_60th_facewear {
-            init = "params ['_unit']; if (local _unit && {goggles _unit == ''}) then {_unit addGoggles 'solar_60th_Harness_Scout'};";
+            init = "params ['_unit']; if (local _unit && {goggles _unit == ''}) then {_unit addGoggles 'solar_60th_Facewear_ARF_Flap'};";
         };
     };
 };

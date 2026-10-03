@@ -2,184 +2,119 @@ class CfgPatches {
     class solar_60th_uniform_NVGs {
         units[] = {};
         weapons[] = {
+            "solar_60th_NVG_Chip",
+            "solar_60th_NVG_P2Visor",
             "solar_60th_NVG_Rangefinder",
-            "solar_60th_NVG_Specialist",
-            "solar_60th_NVG_Specialist_AC",
-            "solar_60th_NVG_Macro",
-            "solar_60th_NVG_Macro_Flipped",
-            "solar_60th_lamp_left",
-            "solar_60th_lamp_double",
-            "solar_60th_lamp_right",
-            "solar_60th_p2_visor",
-            "solar_60th_ARC_visor"
+            "solar_60th_NVG_HeavyVisor1",
+            "solar_60th_NVG_HeavyVisor2"
         };
         requiredVersion = 2.0;
-        requiredAddons[] = {"ls_characters_clone", "ls_characters_clone_legacy", "Indecisive_Armoury_units", "ls_activecamo"};
+        requiredAddons[] = {"wps_attachments"};
     };
 };
 
-// No goggle overlay or ACE night vision border, same as IDA's macrobinoculars (Airborne)
+// No goggle overlay or ACE night vision border
 #define NO_OVERLAY \
     modelOptics = ""; \
     ace_nightvision_border = ""
 
-class CfgWeapons {
-    // Legion Studios
-    class ls_cloneNVG_phase2_rangefinder;
-    class lsd_gar_arfAntenna_nvg;
-    class IDA_Clone_NVG;
-    class IDA_Clone_NVG_flipped;
-    class ls_cloneNVG_phase2Headlamp;
-    class ls_cloneNVG_phase2Headlamp_double;
-    class ls_cloneNVG_phase2Headlamp_right;
-    class ls_cloneNVG_phase2_visor;
-    class lsd_gar_p2Commander_nvg;
+// Night vision and thermal (white hot only) on every NVG
+#define NVG_THERMAL \
+    visionMode[] = {"Normal", "NVG", "TI"}; \
+    thermalMode[] = {0}
 
-    class solar_60th_NVG_Rangefinder: ls_cloneNVG_phase2_rangefinder {
+class CfgWeapons {
+    // Wolfpack Studios
+    class WPS_NVGChip;
+    class WPS_NVGGoggles;
+    class WPS_Equipment_Rangefinder_Arc;
+    class wps_attachments_nvg_commandvisor_1;
+    class wps_attachments_nvg_commandvisor_2;
+
+    // No model on the helmet
+    class solar_60th_NVG_Chip: WPS_NVGChip {
         scope = 2;
         scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] NVG Chip";
+        NO_OVERLAY;
+        NVG_THERMAL;
+    };
+    class solar_60th_NVG_P2Visor: WPS_NVGGoggles {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] P2 NVG Visor";
+        NO_OVERLAY;
+        NVG_THERMAL;
+    };
+    class solar_60th_NVG_Rangefinder: WPS_Equipment_Rangefinder_Arc {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
         displayName = "[60th] Rangefinder";
         NO_OVERLAY;
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
+        NVG_THERMAL;
     };
-
-    class solar_60th_NVG_Specialist: lsd_gar_arfAntenna_nvg {
+    class solar_60th_NVG_HeavyVisor1: wps_attachments_nvg_commandvisor_1 {
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[60th] ARF Antenna";
+        author = "Caleb";
+        displayName = "[60th] Heavy Visor 1";
         NO_OVERLAY;
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
-        ls_activeCamo_camoItem = "solar_60th_NVG_Specialist_AC"; // LS active camo version
+        NVG_THERMAL;
     };
-
-    // Active Camo version: blank texture + LS's active camo material. Scope 1 keeps it out of the arsenal
-    class solar_60th_NVG_Specialist_AC: solar_60th_NVG_Specialist {
-        scope = 1;
-        scopeArsenal = 0;
-        hiddenSelectionsTextures[] = {"\ls\core\addons\data\textures\blank_ca.paa"}; // camo1
-        hiddenSelectionsMaterials[] = {"\ls\core\addons\data\materials\activeCamo.rvmat"}; // camo1
-    };
-
-    class solar_60th_NVG_Macro: IDA_Clone_NVG {
+    class solar_60th_NVG_HeavyVisor2: wps_attachments_nvg_commandvisor_2 {
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[60th] Macrobinocular";
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
-    };
-
-    class solar_60th_NVG_Macro_Flipped: IDA_Clone_NVG_flipped {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] Macrobinocular (Flipped)";
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
-    };
-
-    class solar_60th_lamp_left: ls_cloneNVG_phase2Headlamp {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] Headlamp (Left)";
-    };
-
-    class solar_60th_lamp_double: ls_cloneNVG_phase2Headlamp_double {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] Headlamp (Double)";
-    };
-
-    class solar_60th_lamp_right: ls_cloneNVG_phase2Headlamp_right {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] Headlamp (Right)";
-    };
-
-    class solar_60th_p2_visor: ls_cloneNVG_phase2_visor {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] P2 Visor";
+        author = "Caleb";
+        displayName = "[60th] Heavy Visor 2";
         NO_OVERLAY;
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
-    };
-
-    class solar_60th_ARC_visor: lsd_gar_p2Commander_nvg {
-        scope = 2;
-        scopeArsenal = 2;
-        displayName = "[60th] ARC Visor";
-        NO_OVERLAY;
-        visionMode[] = {"Normal", "NVG", "TI"};
-        thermalMode[] = {0}; // white hot only
+        NVG_THERMAL;
     };
 };
 
-// ACE Arsenal Extended: collapses every NVG into one "NVG" entry
+// ACE Arsenal Extended: every NVG in one "NVG" entry, one category per role
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_NVGs {
             label = "NVG";
             author = "Caleb";
-            options[] = { "P2", "ARC", "Airborne", "ARF", "Headlamp" };
-
-            class P2 {
-                label = "P2";
-                values[] = { "Visor" };
-                changeingame = 0;
-                alwaysSelectable = 1;
-                class Visor { label = "P2 Visor"; description = "P2 Visor"; };
-            };
-
-            class ARC {
-                label = "ARC";
-                values[] = { "Visor", "Rangefinder" };
-                changeingame = 0;
-                alwaysSelectable = 1;
-                class Visor { label = "ARC Visor"; description = "ARC Visor"; };
-                class Rangefinder { label = "Rangefinder"; description = "Rangefinder"; };
-            };
-
-            class Airborne {
-                label = "Airborne";
-                values[] = { "Macro", "Macro_Flipped" };
-                changeingame = 0;
-                alwaysSelectable = 1;
-                class Macro { label = "Macrobinocular"; description = "Macrobinocular"; };
-                class Macro_Flipped { label = "Macrobinocular (Flipped)"; description = "Macrobinocular (Flipped)"; };
-            };
+            options[] = { "ARF", "ARC", "Misc" };
 
             class ARF {
                 label = "ARF";
-                values[] = { "Specialist" };
+                values[] = { "Chip" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class Specialist { label = "ARF Antenna"; description = "ARF Antenna"; };
+                class Chip { label = "NVG Chip"; description = "Nothing on the helmet"; };
             };
-
-            class Headlamp {
-                label = "Headlamp";
-                values[] = { "Left", "Double", "Right" };
+            class ARC {
+                label = "ARC";
+                values[] = { "Rangefinder" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class Left { label = "Headlamp (Left)"; description = "Headlamp (Left)"; };
-                class Double { label = "Headlamp (Double)"; description = "Headlamp (Double)"; };
-                class Right { label = "Headlamp (Right)"; description = "Headlamp (Right)"; };
+                class Rangefinder { label = "Rangefinder"; description = "Rangefinder"; };
+            };
+            class Misc {
+                label = "Misc";
+                values[] = { "P2Visor", "Heavy1", "Heavy2" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class P2Visor { label = "P2 NVG Visor"; description = "P2 NVG Visor"; };
+                class Heavy1 { label = "Heavy Visor 1"; description = "Heavy Visor 1"; };
+                class Heavy2 { label = "Heavy Visor 2"; description = "Heavy Visor 2"; };
             };
         };
     };
 };
 
-
 class XtdGearInfos {
     class CfgWeapons {
+        class solar_60th_NVG_Chip        { model = "solar_60th_NVGs"; ARF = "Chip"; };
         class solar_60th_NVG_Rangefinder { model = "solar_60th_NVGs"; ARC = "Rangefinder"; };
-        class solar_60th_ARC_visor { model = "solar_60th_NVGs"; ARC = "Visor"; };
-        class solar_60th_NVG_Specialist { model = "solar_60th_NVGs"; ARF = "Specialist"; };
-        class solar_60th_NVG_Macro { model = "solar_60th_NVGs"; Airborne = "Macro"; };
-        class solar_60th_NVG_Macro_Flipped { model = "solar_60th_NVGs"; Airborne = "Macro_Flipped"; };
-        class solar_60th_lamp_left { model = "solar_60th_NVGs"; Headlamp = "Left"; };
-        class solar_60th_lamp_double { model = "solar_60th_NVGs"; Headlamp = "Double"; };
-        class solar_60th_lamp_right { model = "solar_60th_NVGs"; Headlamp = "Right"; };
-        class solar_60th_p2_visor { model = "solar_60th_NVGs"; P2 = "Visor"; };    };
+        class solar_60th_NVG_P2Visor     { model = "solar_60th_NVGs"; Misc = "P2Visor"; };
+        class solar_60th_NVG_HeavyVisor1 { model = "solar_60th_NVGs"; Misc = "Heavy1"; };
+        class solar_60th_NVG_HeavyVisor2 { model = "solar_60th_NVGs"; Misc = "Heavy2"; };
+    };
 };
