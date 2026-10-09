@@ -1,6 +1,6 @@
 /*
- * Starts the Med Scanner HUD loop and the casualty marker drawing, and registers the keybinds. Runs on postInit.
- * The keybinds have no default key, players can bind them under Controls > Addon Options > 60th Solar Detachment.
+ * Starts the Med Scanner HUD loop and the casualty marker drawing, and registers the toggle keybind. Runs on postInit.
+ * The keybind has no default key, players can bind it under Controls > Addon Options > 60th Solar Detachment.
  */
 if (!hasInterface) exitWith {};
 
@@ -19,16 +19,6 @@ solar_60th_medScanner_kat = isClass (configFile >> "CfgPatches" >> "kat_main");
         solar_60th_medScanner_hidden = !solar_60th_medScanner_hidden;
         solar_60th_medScanner_nextUpdate = 0; // refresh straight away
         true
-    },
-    ""
-] call CBA_fnc_addKeybind;
-
-[
-    "60th Solar Detachment",
-    "solar_60th_medScanner_open",
-    ["Open Med Scanner", "Doctors only: opens the full scanner while wearing a medic helmet. Pick a squad member and see everything wrong with them. Press again to close"],
-    {
-        [] call solar_60th_fnc_medScannerOpen
     },
     ""
 ] call CBA_fnc_addKeybind;
