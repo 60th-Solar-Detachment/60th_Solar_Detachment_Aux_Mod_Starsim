@@ -28,9 +28,9 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Helmets" entry for every helmet (Headgear\config.cpp)
+// ACE Arsenal Extended: the "Misc Helmets" entry (Headgear\config.cpp)
 class XtdGearInfos {
     class CfgWeapons {
-        class solar_60th_Helmet_BARC_Base { model = "solar_60th_Helmets"; Misc = "BARC"; };
+        class solar_60th_Helmet_BARC_Base { model = "solar_60th_Helmets_Misc"; Helmet = "BARC"; };
     };
 };

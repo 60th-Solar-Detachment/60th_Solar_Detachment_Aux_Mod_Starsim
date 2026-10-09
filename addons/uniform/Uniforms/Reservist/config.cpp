@@ -1,5 +1,5 @@
 class CfgPatches {
-    class solar_60th_uniform_Uniforms_P2 {
+    class solar_60th_uniform_Uniforms_Reservist {
         units[] = {"solar_60th_Unit_P2_Base", "solar_60th_Unit_P2_Medic", "solar_60th_Unit_P2_Engineer", "solar_60th_Unit_P2_NCO"};
         weapons[] = {"solar_60th_Uniform_P2_Base", "solar_60th_Uniform_P2_Medic", "solar_60th_Uniform_P2_Engineer", "solar_60th_Uniform_P2_NCO"};
         requiredVersion = 2.0;

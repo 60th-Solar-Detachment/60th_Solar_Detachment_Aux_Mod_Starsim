@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {"solar_60th_Soldier_Airborne"};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_P2", "solar_60th_uniform_Backpacks", "solar_60th_uniform_Headgear_Airborne", "solar_60th_uniform_Vests", "solar_60th_uniform_NVGs"};
+        requiredAddons[] = {"solar_60th_units", "solar_60th_uniform_Uniforms_Reservist", "solar_60th_uniform_Backpacks", "solar_60th_uniform_Headgear_Airborne", "solar_60th_uniform_Vests", "solar_60th_uniform_NVGs"};
     };
 };
 

@@ -21,7 +21,8 @@ class CfgVehicles {
     // Wolfpack Studios
     class wps_uniforms_unit_Arc;
 
-    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's undersuit
+    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's undersuit.
+    // Custom ARC armour is in Customs
     class solar_60th_Unit_ARC: wps_uniforms_unit_Arc {
         scope = 1;
         scopeCurator = 1;
@@ -54,6 +55,7 @@ class CfgVehicles {
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };
+
 };
 
 class CfgWeapons {
@@ -88,6 +90,7 @@ class CfgWeapons {
         displayName = "[60th] Clone Phase 2 ARC Armour (Engineer)";
         ARC_UNIFORM_INFO("solar_60th_Unit_ARC_Engineer");
     };
+
 };
 
 // ACE Arsenal Extended: one "Uniforms" entry for every uniform (Uniforms\config.cpp)

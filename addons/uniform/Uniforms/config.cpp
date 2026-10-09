@@ -14,7 +14,7 @@ class XtdGearModels {
         class solar_60th_Uniforms {
             label = "Uniforms";
             author = "Caleb";
-            options[] = { "ARC", "Airborne", "Reservist" };
+            options[] = { "ARC", "Airborne", "Reservist", "Customs" };
 
             class ARC {
                 label = "ARC";
@@ -44,6 +44,16 @@ class XtdGearModels {
                 class RES_Medic { label = "Medic"; description = "Reservist Armour (Medic)"; };
                 class RES_Engineer { label = "Engineer"; description = "Reservist Armour (Engineer)"; };
                 class RES_NCO { label = "NCO"; description = "Reservist Armour (NCO)"; };
+            };
+            // Members' custom armour (Customs folder). Dawn's sits under Airborne
+            class Customs {
+                label = "Customs";
+                values[] = { "Violet", "Waffle", "Nik" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Violet { label = "Violet"; description = "Violet's Armour"; };
+                class Waffle { label = "Waffle"; description = "Waffle's Armour"; };
+                class Nik { label = "Nik"; description = "Nik's Armour"; };
             };
         };
     };
