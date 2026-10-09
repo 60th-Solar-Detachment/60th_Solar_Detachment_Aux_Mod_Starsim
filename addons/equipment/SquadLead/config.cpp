@@ -8,8 +8,8 @@ class CfgPatches {
     };
 };
 
-// Squad Lead Panel: squad leads wearing a helmet with solar_60th_slPanel = 1 (for now only Dawn's Airborne helmet,
-// uniform\Headgear\Airborne)
+// Squad Lead Panel: squad leads wearing a helmet with solar_60th_slPanel = 1 (for now only Dawn's helmet,
+// uniform\Customs)
 // open it with the Squad Lead Panel key (Controls > Addon Options > 60th Solar Detachment). Sections on the left:
 //   Squad Status:    every squad member (SL / MED tagged) with a status light for their rifle mags, launcher and
 //                    medical state (from the Med Scanner)

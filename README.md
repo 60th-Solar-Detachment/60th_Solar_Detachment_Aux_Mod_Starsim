@@ -7,7 +7,7 @@
 The unit's own kit, all in one place.
 
 ![Arma 3](https://img.shields.io/badge/Arma%203-Aux%20Mod-2b2b2b?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.4.0-4c7cc4?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.5.2-4c7cc4?style=flat-square)
 ![Built with HEMTT](https://img.shields.io/badge/built%20with-HEMTT-e0772d?style=flat-square)
 ![License](https://img.shields.io/badge/license-APL--SA-5a9e5a?style=flat-square)
 
@@ -96,7 +96,7 @@ Subscribe to all of these, or the mod won't load:
 - [Indecisive Armoury - Star Wars](https://steamcommunity.com/sharedfiles/filedetails/?id=2939850574)
 - [Just Like The Simulations - The Great War](https://steamcommunity.com/sharedfiles/filedetails/?id=1940589429)
 - [Improved Melee System](https://steamcommunity.com/sharedfiles/filedetails/?id=2291129343)
-- [Wolfpack Studios](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
+- [Wolfpack Studios Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
 - [Jenna's Jetpacks](https://steamcommunity.com/sharedfiles/filedetails/?id=3327438842)
 - [MokTech Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2853193856)
 - [MokTech Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=2853198944)

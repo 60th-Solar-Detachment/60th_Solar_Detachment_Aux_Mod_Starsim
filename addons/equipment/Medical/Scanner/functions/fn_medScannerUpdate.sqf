@@ -11,7 +11,7 @@
  *         Injured and critical rows also get a blood bar and a detail line.
  *         Advanced: DOWN 1:24  BLOOD 72%  HR 128  SpO2 91%  VF  CPR  AIRWAY  TENSION PTX  BLEEDING  TQ 3:42 ...
  *         Basic:    DOWN 1:24  BLOOD 72%  CARDIAC ARREST  CPR  BLEEDING  TQ 3:42  FRACTURE
- * Footer: PRIORITY <worst, then nearest casualty>, +N MORE past 12 members, and (advanced) the scanner interface key
+ * Footer: PRIORITY <worst, then nearest casualty>, +N MORE past 12 members
  *
  * Critical rows pulse, and injured squad members in range get a marker in the world
  * (drawn by the Draw3D handler in fn_medScannerInit). All of it can be turned off in the options.
@@ -123,7 +123,7 @@ solar_60th_medScanner_markerList = if (solar_60th_medScanner_markers) then {
     }
 } else {[]};
 
-// Priority: worst status first, then nearest. The scanner interface opens on them
+// Priority: worst status first, then nearest
 private _priority = [];
 if (_casualties isNotEqualTo []) then {
     private _keyed = _casualties apply {[-((_x select 3) get "status"), _x select 4, _x select 0]};
@@ -345,7 +345,7 @@ private _textW = _innerW - _stripW - 2 * _padX;
     };
 } forEach _rowCtrls;
 
-// Footer: priority casualty, overflow and the scanner interface key
+// Footer: priority casualty and overflow
 _footerCtrls params ["_divider", "_footerText"];
 private _footerLines = [];
 if (_priority isNotEqualTo []) then {
@@ -361,17 +361,6 @@ if (_priority isNotEqualTo []) then {
         _line = _line + format ["<t size='%1' align='right' color='%2'>+%3 MORE</t>", _s * _small, _colorHeader, _extra];
     };
     _footerLines pushBack _line;
-};
-
-private _keybind = ["60th Solar Detachment", "solar_60th_medScanner_open"] call CBA_fnc_getKeybind;
-if (_advanced && {!isNil "_keybind"}) then {
-    (_keybind select 5) params [["_key", -1], ["_modifiers", [false, false, false]]];
-    if (_key > 0) then {
-        _footerLines pushBack format [
-            "<t size='%1' font='PuristaMedium' color='%2'>[%3]  OPEN SCANNER</t>",
-            _s * 0.7, _colorHeader, ([_key, _modifiers] call CBA_fnc_localizeKey) call _fnc_escape
-        ];
-    };
 };
 
 if (_footerLines isEqualTo []) then {

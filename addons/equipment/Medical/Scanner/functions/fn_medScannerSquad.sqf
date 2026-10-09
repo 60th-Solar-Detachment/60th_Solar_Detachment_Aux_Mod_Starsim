@@ -1,5 +1,5 @@
 /*
- * The Med Scanner's squad list, shared by the HUD and the scanner interface. Leader first, then squad order.
+ * The Med Scanner's squad list, used by the HUD. Leader first, then squad order.
  *
  * Dead members drop out of their group in Arma, so the list is remembered: a dead member stays
  * on as KIA until they respawn (same name, replaces the old row) or their body is deleted.

@@ -11,7 +11,7 @@ class CfgWeapons {
     // Wolfpack Studios
     class wps_helmets_helmet_arc;
 
-    // Texture variants go below, inheriting solar_60th_Helmet_ARC
+    // Texture variants go below, inheriting solar_60th_Helmet_ARC. Custom ARC helmets are in Customs
     class solar_60th_Helmet_ARC: wps_helmets_helmet_arc {
         scope = 1;
         scopeArsenal = 0;

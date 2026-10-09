@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "ace_medical_engine", "ace_medical_gui", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
+        requiredAddons[] = {"cba_main", "cba_settings", "ace_medical_engine", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
@@ -11,9 +11,8 @@ class CfgPatches {
 // helmet textures come in; add it to the medic helmet variants in uniform\Headgear)
 // get a HUD panel with every squad member's medical status, distance and bearing, and injured squad members get a
 // marker in the world. Two tiers, by ACE medic permissions (solar_60th_fnc_medScannerTier):
-//   Basic (medic):     field HUD: status, blood, time down, bleeding, tourniquets, fractures. No scanner interface
-//   Advanced (doctor): full HUD with vitals and KAT readings, and the Open Scanner key opens the full interface:
-//                      pick a squad member and see everything wrong with them, live.
+//   Basic (medic):     field HUD: status, blood, time down, bleeding, tourniquets, fractures
+//   Advanced (doctor): full HUD with vitals and KAT readings
 // Works with plain ACE, and reads KAT Advanced Medical too when it's loaded (airway, breathing, rhythm, temperature...).
 // Colours, position, size and features are in Addon Options > 60th Solar Detachment > Med Scanner;
 // the keys are under Controls > Addon Options.
@@ -34,11 +33,8 @@ class CfgFunctions {
             class medScannerTier {};
             class medScannerStatus {};
             class medScannerVitals {};
-            class medScannerScan {};
             class medScannerTime {};
-            class medScannerFillList {};
-            class medScannerOpen {};
-            class medScannerDialog {};
+            class medScannerFillList {}; // used by the HUD's Squad Cameras menu
         };
     };
 };
@@ -68,8 +64,6 @@ class CfgUIGrids {
 
 class RscText;
 class RscStructuredText;
-
-#include "dialog.hpp"
 
 // Building blocks the HUD creates at runtime (solar_60th_fnc_medScannerCreate)
 class solar_60th_medScanner_box: RscText {

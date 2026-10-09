@@ -42,9 +42,10 @@ private _inBinoculars = _binocular != "" && {cameraView == "GUNNER"} && {current
 if (_inBinoculars) then {_show = false};
 
 // TFAR's transmitting hint steps aside while the Status panel shows your transmissions, and comes back (if the player
-// has it on) whenever the panel is gone
+// has it on) whenever the panel is gone. The TFAR Transmit Notification option keeps it on alongside the panel
 if (!isNil "TFAR_showTransmittingHint") then {
-    TFAR_showTransmittingHint = (["TFAR_showTransmittingHint"] call CBA_settings_fnc_get) && {!(_show && solar_60th_hud_notifications)};
+    TFAR_showTransmittingHint = (["TFAR_showTransmittingHint"] call CBA_settings_fnc_get)
+        && {solar_60th_hud_tfarHint || {!(_show && solar_60th_hud_notifications)}};
 };
 
 // Helmet cam: runs while the feed is on the HUD or the Squad Cameras menu is open
@@ -308,8 +309,8 @@ if (solar_60th_hud_radar) then {
 //   | LR ................. CH 2  52.1 MHZ
 //   | AIRBORNE ................ [G][Y][R][B]
 // Every HUD helmet gets the SR and LR rows (TFAR): your active radio's channel, frequency and additional channel, or
-// NO RADIO. While you transmit the row goes warning coloured and pulses with TX (or TX ALT), standing in for TFAR's
-// transmitting hint. While someone else transmits on its channel it pulses in the accent with RX (or RX ALT). Then a row per entry in the helmet's solar_60th_hud_notify[], each with a meter of the four states (green,
+// NO RADIO. While you transmit the row goes the TX colour and pulses with TX (or TX ALT), standing in for TFAR's
+// transmitting hint. While someone else transmits on its channel it pulses in the RX colour with RX (or RX ALT). Then a row per entry in the helmet's solar_60th_hud_notify[], each with a meter of the four states (green,
 // yellow, red, black) with the one in effect lit, outlined and glowing. Every row has a stripe down its left edge, in
 // its status colour or the accent for radios. Black is drawn charcoal with a white outline so it shows on the dark
 // panel. A row flashes for 10 seconds after it changes. Sits on top of the radar, at the radar's width, until it's
@@ -321,14 +322,18 @@ if (solar_60th_hud_notifications) then {
 
     // Radios: channels are 0 based in TFAR, shown 1 based like the radio screens
     if (!isNil "TFAR_fnc_activeSwRadio") then {
+        // CH <n>  <frequency> MHZ, plus ALT <n>  <frequency> when an additional channel is set
         private _fnc_channel = {
-            params ["_channel", ["_frequency", ""], ["_additional", -1]];
+            params ["_radio", "_channel", ["_frequency", ""], ["_additional", -1]];
             private _text = format [
                 "<t font='PuristaBold' color='%1'>CH %2</t><t font='PuristaMedium' color='%3'>  %4 MHZ</t>",
                 _textHex, _channel + 1, _headerHex, _frequency
             ];
             if (_additional isEqualType 0 && {_additional >= 0}) then {
-                _text = _text + format ["<t font='PuristaMedium' color='%1'>  ALT %2</t>", _accent call _fnc_hex, _additional + 1];
+                _text = _text + format [
+                    "<t font='PuristaMedium' color='%1'>  ALT %2</t><t font='PuristaMedium' color='%3'>  %4</t>",
+                    _accent call _fnc_hex, _additional + 1, _headerHex, [_radio, _additional + 1] call TFAR_fnc_getChannelFrequency
+                ];
             };
             _text
         };
@@ -374,7 +379,7 @@ if (solar_60th_hud_notifications) then {
         } else {
             private _channel = _sr call TFAR_fnc_getSwChannel;
             private _additional = _sr call TFAR_fnc_getAdditionalSwChannel;
-            _rows pushBack ["radioSR", "SR", -1, [_channel, _sr call TFAR_fnc_getSwFrequency, _additional] call _fnc_channel, false,
+            _rows pushBack ["radioSR", "SR", -1, [_sr, _channel, _sr call TFAR_fnc_getSwFrequency, _additional] call _fnc_channel, false,
                 ["SR", _sr, _channel, _additional, _sr call TFAR_fnc_getSwRadioCode] call _fnc_signal];
         };
 
@@ -388,7 +393,7 @@ if (solar_60th_hud_notifications) then {
         } else {
             private _channel = _lr call TFAR_fnc_getLrChannel;
             private _additional = _lr call TFAR_fnc_getAdditionalLrChannel;
-            _rows pushBack ["radioLR", "LR", -1, [_channel, _lr call TFAR_fnc_getLrFrequency, _additional] call _fnc_channel, false,
+            _rows pushBack ["radioLR", "LR", -1, [_lr, _channel, _lr call TFAR_fnc_getLrFrequency, _additional] call _fnc_channel, false,
                 ["LR", _lr, _channel, _additional, _lr call TFAR_fnc_getLrRadioCode] call _fnc_signal];
         };
     };
@@ -468,9 +473,9 @@ if (solar_60th_hud_notifications) then {
             private _row = _forEachIndex;
             private _readout = _status < 0;
             private _black = _status == 3;
-            // On air: TX in the warning colour, RX in the accent
+            // On air: TX and RX in their own colours (addon options)
             private _live = _signal != "";
-            private _signalColor = [_accent, solar_60th_hud_colorWarning] select ((_signal select [0, 2]) == "TX");
+            private _signalColor = [solar_60th_hud_colorRX, solar_60th_hud_colorTX] select ((_signal select [0, 2]) == "TX");
             private _signalHex = _signalColor call _fnc_hex;
             private _color = switch (true) do {
                 case (_live): {_signalColor select [0, 3]};
