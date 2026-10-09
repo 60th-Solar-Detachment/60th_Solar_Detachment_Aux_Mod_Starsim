@@ -56,6 +56,12 @@ private _category = ["60th Solar Detachment", "HUD"];
     _category, true, 0
 ] call CBA_fnc_addSetting;
 
+[
+    "solar_60th_hud_tfarHint", "CHECKBOX",
+    ["TFAR Transmit Notification", "Keep TFAR's own transmitting notification while the Status panel is on. Off: the Status panel's TX row replaces it. TFAR's own setting for it still applies."],
+    _category, false, 0
+] call CBA_fnc_addSetting;
+
 // Weapon
 [
     "solar_60th_hud_weapon", "CHECKBOX",
@@ -98,6 +104,18 @@ private _category = ["60th Solar Detachment", "HUD"];
     "solar_60th_hud_colorText", "COLOR",
     ["Text Colour", "Main text: names, weapon, ammo."],
     _category, [0.87, 0.87, 0.87], 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_hud_colorTX", "COLOR",
+    ["Transmit (TX) Colour", "Status panel radio row while you're transmitting."],
+    _category, [0.9, 0.2, 0.2], 0
+] call CBA_fnc_addSetting;
+
+[
+    "solar_60th_hud_colorRX", "COLOR",
+    ["Receive (RX) Colour", "Status panel radio row while someone else is transmitting on your channel."],
+    _category, [0.3, 0.85, 0.4], 0
 ] call CBA_fnc_addSetting;
 
 [
