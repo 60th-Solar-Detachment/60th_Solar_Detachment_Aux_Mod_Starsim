@@ -24,10 +24,18 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - One-click connection button for the unit's Arma 3 server
 
 **Database arsenal**
-- Placeable `[60th] Arsenal` crate under *[60th] Solar Detachment > Crates*
+- Placeable `[60th] Arsenal` crate under *[60th] Solar Detachment - Supplies > Crates*
 - ACE interaction menus for ARC, Airborne, ARF, Combat Engineer, Medic, Marksman and CQC kits
 - Engineer, medic, pilot and reset permission actions
 - Server-provided item whitelist and kits with an unrestricted offline fallback
+
+**Zeus**
+
+- Activates only loaded 60th addons whose `CfgPatches` names start with `solar_60th_` and makes their Zeus-visible assets available to every Game Master
+- Extends the Game Master module's existing addon list with the 60th addons, including when the module uses *Scenario Addons* or *None*; other addon permissions and the module's addon mode are preserved
+- Applies at mission start and to Game Master modules created later; no arsenal crate needs to be placed
+- The empty supply category has a different display name from the BLUFOR faction so Zeus Enhanced's empty-tree decluttering keeps the arsenal visible
+- Requires the aux mod on the server; the server RPT reports `[60th Zeus] Enabled ... 60th addons ...`
 
 **Armour and helmets**
 All built on Wolfpack Studios' models, in our own textures.
