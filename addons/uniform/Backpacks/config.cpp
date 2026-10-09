@@ -21,7 +21,7 @@ class CfgPatches {
 #define JEN_JETPACK(FUEL,HEAT) \
     jen_jetpacks_core_isJetpack = 1; \
     jen_jetpacks_core_fuelCapacity = FUEL; \
-    jen_jetpacks_core_fuelCoef = 5; \
+    jen_jetpacks_core_fuelCoef = 1; \
     jen_jetpacks_core_heatCoef = HEAT; \
     jen_jetpacks_core_coolCoef = 2.8; \
     jen_jetpacks_core_acceleration = 4; \
@@ -56,7 +56,8 @@ class CfgVehicles {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] Engineer Backpack";
-        LOAD_50LB;
+        maximumLoad = 1000; // 100 lb capacity
+        TFAR_LR;
     };
     // Mini-LR, Demolitions LR and ARC Pack keep WPS's long-range radio
     class solar_60th_Backpack_MiniLR: wps_backpacks_backpack_mini_lr {
