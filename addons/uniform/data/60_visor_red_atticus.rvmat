@@ -1,0 +1,9 @@
+// Red Glow Visor
+ambient[] = {1, 1, 1, 1};
+diffuse[] = {1, 1, 1, 1};
+forcedDiffuse[] = {0, 0, 0, 0};
+emmisive[] = {150, 0, 0, 1};
+specular[] = {0.3, 0.3, 0.3, 1};
+specularPower = 80;
+PixelShaderID = "Normal";
+VertexShaderID = "Basic";
