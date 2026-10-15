@@ -56,7 +56,7 @@ class CfgVehicles {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] Engineer Backpack";
-        maximumLoad = 1000; // 100 lb capacity
+        maximumLoad = 2000; // 200 lb capacity
         TFAR_LR;
     };
     // Mini-LR, Demolitions LR and ARC Pack keep WPS's long-range radio
