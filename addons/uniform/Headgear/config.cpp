@@ -56,12 +56,14 @@ class XtdGearModels {
             // Members' custom helmets (Customs folder). Dawn's sits under Airborne, Atlas's under ARC
             class Customs {
                 label = "Customs";
-                values[] = { "Violet", "Waffle", "Nik" };
+                values[] = { "Cake", "Violet", "Waffle", "Nik", "Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
+                class Cake { label = "Cake"; description = "Airborne Helmet (Cake)"; };
                 class Violet { label = "Violet"; description = "ARC Helmet (Violet)"; };
                 class Waffle { label = "Waffle"; description = "ARC Helmet (Waffle)"; };
                 class Nik { label = "Nik"; description = "ARC Helmet (Nik)"; };
+                class Atticus { label = "Atticus"; description = "ARC Helmet (Atticus)"; };
             };
         };
 
