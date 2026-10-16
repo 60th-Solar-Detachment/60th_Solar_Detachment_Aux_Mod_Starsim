@@ -2,14 +2,15 @@
  * The Med Scanner's squad list, used by the HUD. Leader first, then squad order.
  *
  * Dead members drop out of their group in Arma, so the list is remembered: a dead member stays
- * on as KIA until they respawn (same name, replaces the old row) or their body is deleted.
+ * on as KIA until they respawn (same name, replaces the old row) or their body is deleted. A dead player
+ * also drops off if they disconnect or respawn into another group.
  * The list resets when the player changes group.
  *
  * Arguments:
  * 0: Player's unit <OBJECT>
  *
  * Return Value:
- * [[name, unit], ...] <ARRAY>
+ * [[name, unit, player UID], ...] <ARRAY>
  */
 params ["_unit"];
 
@@ -24,17 +25,31 @@ private _members = solar_60th_medScanner_members;
 {
     private _name = name _x;
     private _index = _members findIf {(_x select 0) == _name};
+    // A body can lose its player UID, so keep the one seen while they were alive
+    private _uid = getPlayerUID _x;
+    if (_uid == "" && {_index != -1}) then {_uid = (_members select _index) param [2, ""]};
     if (_index == -1) then {
-        _members pushBack [_name, _x];
+        _members pushBack [_name, _x, _uid];
     } else {
-        _members set [_index, [_name, _x]];
+        _members set [_index, [_name, _x, _uid]];
     };
 } forEach _current;
 
-// Keep current members, and dead ones whose body still exists. Anyone who left alive is dropped
+// Keep current members, and dead ones whose body still exists. A dead player only stays while they're connected and
+// haven't respawned into another group, so anyone who disconnected or moved squads drops off. Anyone who left alive
+// is dropped
+private _users = createHashMapFromArray (allUsers apply {
+    private _info = getUserInfo _x;
+    [_info select 2, _info select 10]
+});
 _members = _members select {
-    private _member = _x select 1;
-    (_member in _current) || {!isNull _member && {!alive _member}}
+    _x params ["", "_member", ["_uid", ""]];
+    if (_member in _current) exitWith {true};
+    if (isNull _member || {alive _member}) exitWith {false};
+    if (_uid == "") exitWith {true};
+    if !(_uid in _users) exitWith {false};
+    private _now = _users get _uid;
+    isNull _now || {_now == _member} || {!alive _now} || {group _now == _group}
 };
 
 // Squad leader at the top

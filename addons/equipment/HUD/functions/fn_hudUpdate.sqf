@@ -38,7 +38,9 @@ private _show = solar_60th_hud_enabled
 // readout. DUI stays hidden
 private _binocular = binocular _unit;
 private _inBinoculars = _binocular != "" && {cameraView == "GUNNER"} && {currentWeapon _unit == _binocular};
-[_show, _inBinoculars] call solar_60th_fnc_hudHideOthers;
+// In a vehicle seat that can't use your own weapons the weapon panel is off, so vanilla info stays for the turret
+private _useWeapon = isNull objectParent _unit || {_unit call CBA_fnc_canUseWeapon};
+[_show, _inBinoculars, _useWeapon] call solar_60th_fnc_hudHideOthers;
 if (_inBinoculars) then {_show = false};
 
 // TFAR's transmitting hint steps aside while the Status panel shows your transmissions, and comes back (if the player
@@ -590,7 +592,6 @@ private _panelW = 0.21 * safeZoneW * _s * solar_60th_hud_weaponWidth;
 private _ws = _s * solar_60th_hud_weaponHeight;
 ("solar_60th_hud_weapon_grid" call solar_60th_fnc_hudLayout) params ["_weaponX", "_weaponY"];
 _weaponX = _weaponX min (safeZoneX + safeZoneW - _panelW - _screenMargin);
-private _useWeapon = isNull objectParent _unit || {_unit call CBA_fnc_canUseWeapon};
 if (solar_60th_hud_weapon && {_useWeapon}) then {
     private _padX = 0.01 * _s;
     private _padY = 0.009 * _ws;
@@ -720,7 +721,7 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
     };
     _y = _y + ([
         _controls get "weaponInfo",
-        format ["<t size='%1' font='PuristaMedium' color='%2'>%3</t>", _ws * 0.65, _headerHex, (_info apply {_x call _fnc_escape}) joinString "     //     "],
+        format ["<t size='%1' font='PuristaSemibold' color='%2'>%3</t>", _ws * 0.8, _textHex, (_info apply {_x call _fnc_escape}) joinString "     //     "],
         _innerX, _y, _innerW
     ] call _fnc_setText);
 
