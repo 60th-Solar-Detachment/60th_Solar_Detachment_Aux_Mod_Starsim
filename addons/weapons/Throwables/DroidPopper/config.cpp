@@ -9,11 +9,17 @@ class CfgPatches {
 };
 
 // Droid popper: JLTS EMP grenade that also destroys every B1 battle droid within killRadius when it goes off.
-// B1 classes are matched by parent (isKindOf), so 3AS (JLTS_Droid_B1_E5) and Legion Studios (ls_droid_b1)
-// droids and all their variants are covered. Add more parents to targets[] if needed.
+// B1 classes are matched by parent (isKindOf). JLTS builds each B1 role on its own vanilla class rather than on
+// the E-5 B1, so every role is listed; their Geonosis/Scum/Training variants inherit from these. Legion Studios'
+// B1s share ls_droid_b1, and WebKnight's 3AS and LS B1s share their two baseclasses.
 class solar_60th_DroidPopper_Settings {
     killRadius = 15;
-    targets[] = {"JLTS_Droid_B1_E5", "ls_droid_b1"};
+    targets[] = {
+        "JLTS_Droid_B1_E5", "JLTS_Droid_B1_AR", "JLTS_Droid_B1_AT", "JLTS_Droid_B1_Commander",
+        "JLTS_Droid_B1_Marine", "JLTS_Droid_B1_Crew", "JLTS_Droid_B1_Pilot", "JLTS_Droid_B1_Sniper",
+        "ls_droid_b1",
+        "WBK_3AS_B1_Baseclass", "WBK_LS_B1_Baseclass"
+    };
 };
 
 class CfgFunctions {
