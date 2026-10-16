@@ -7,7 +7,7 @@
 The unit's own kit, all in one place.
 
 ![Arma 3](https://img.shields.io/badge/Arma%203-Aux%20Mod-2b2b2b?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.5.2-4c7cc4?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.6.0-4c7cc4?style=flat-square)
 ![Built with HEMTT](https://img.shields.io/badge/built%20with-HEMTT-e0772d?style=flat-square)
 ![License](https://img.shields.io/badge/license-APL--SA-5a9e5a?style=flat-square)
 
