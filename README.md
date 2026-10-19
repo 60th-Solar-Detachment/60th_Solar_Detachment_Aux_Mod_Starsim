@@ -37,6 +37,14 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - The empty supply category has a different display name from the BLUFOR faction so Zeus Enhanced's empty-tree decluttering keeps the arsenal visible
 - Requires the aux mod on the server; the server RPT reports `[60th Zeus] Enabled ... 60th addons ...`
 
+**Solar banner**
+
+- Flat, static 1 x 3 metre Solar banner with the unit's artwork on both sides
+- Placeable in Eden and Zeus under *[60th] Solar Detachment - Banners > Static Banners > [60th] Banner (Solar, 1 x 3 m)*
+- Class `sd60_banner_solar_1x3`; the `solar_60th_banner` patch is included in the existing Zeus addon registration
+- The editor thumbnail shows the flat artwork; the model has no pole, mounts or wind animation
+- Included directly in the AUX mod; load the AUX version instead of the standalone banner prototype
+
 **Armour and helmets**
 All built on Wolfpack Studios' models, in our own textures.
 - ARC, Airborne and Reservist armour (Base, Medic and Engineer, plus Reservist NCO and Dawn's custom), all in one **Uniforms** entry in the arsenal
@@ -129,7 +137,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **MokTech Industries**, **StarForge Armory** and **JLTS**. This mod only contains configs and our own retextures. Go give their mods some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **MokTech Industries**, **StarForge Armory** and **JLTS**. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 
