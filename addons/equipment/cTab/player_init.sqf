@@ -298,15 +298,15 @@ _classNames = [];
 		_classNames pushBack _x;
 	};
 } forEach cTab_helmetClass_has_HCam;
-// walk the list, appending child classes as we go, so every descendant (children of children too) of a listed helmet is included
-private _i = 0;
-while {_i < count _classNames} do {
-	_childClasses = "inheritsFrom _x == (configfile >> 'CfgWeapons' >> '" + (_classNames select _i) + "')" configClasses (configFile >> "CfgWeapons");
-	{
-		_classNames pushBackUnique configName _x;
-	} forEach _childClasses;
-	_i = _i + 1;
-};
+// add every descendant (children of children too) of a listed helmet. One pass over the headgear in CfgWeapons
+// (ItemInfo type 605) instead of a full CfgWeapons scan per class, which hitched mission start with the Star Wars mods
+private _bases = +_classNames;
+{
+	private _name = configName _x;
+	if (_classNames find _name == -1 && {_bases findIf {_name isKindOf [_x, configFile >> "CfgWeapons"]} != -1}) then {
+		_classNames pushBack _name;
+	};
+} forEach ("getNumber (_x >> 'ItemInfo' >> 'type') == 605" configClasses (configFile >> "CfgWeapons"));
 cTab_helmetClass_has_HCam = [] + _classNames;
 
 // add cTab_updatePulse event handler triggered periodically by the server

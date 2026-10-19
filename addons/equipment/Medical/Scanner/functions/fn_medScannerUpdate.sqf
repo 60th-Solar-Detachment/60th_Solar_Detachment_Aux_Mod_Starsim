@@ -73,9 +73,14 @@ if (solar_60th_medScanner_sort == 1) then {
     _entries = _keyed apply {_squadOrder select ((_x select 1) - 1)};
 };
 
+// Shared UI building blocks (equipment\UI)
+private _fnc_hex = solar_60th_fnc_uiHex;
+private _fnc_rgba = solar_60th_fnc_uiRGBA;
+private _fnc_escape = solar_60th_fnc_uiEscape; // names and callsigns are player text
+private _fnc_setText = solar_60th_fnc_uiSetText;
+private _fnc_setBox = solar_60th_fnc_uiSetBox;
+
 // Colours from the addon options
-private _fnc_hex = {(_this select [0, 3]) call BIS_fnc_colorRGBtoHTML};
-private _fnc_rgba = {params ["_color", "_alpha"]; (_color select [0, 3]) + [_alpha]};
 private _statusRGB = [
     solar_60th_medScanner_colorOK,
     solar_60th_medScanner_colorInjured,
@@ -88,10 +93,6 @@ private _colorHeader = solar_60th_medScanner_colorHeader call _fnc_hex;
 private _colorName = solar_60th_medScanner_colorName call _fnc_hex;
 private _accent = solar_60th_medScanner_colorAccent;
 
-// Names and callsigns are player text, so escape anything structured text would read as markup
-private _fnc_escape = {
-    ((_this regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]
-};
 private _fnc_where = {
     params ["_distance", "_bearing"];
     private _range = if (_distance < 1000) then {format ["%1M", round _distance]} else {format ["%1KM", (round (_distance / 100)) / 10]};
@@ -151,25 +152,6 @@ private _barH = 0.0035 * _s;
 private _innerX = _posX + _accentW + _padX;
 private _innerW = _w - _accentW - 2 * _padX;
 
-// Sets structured text and fits the control's height to it. Returns the height
-private _fnc_setText = {
-    params ["_ctrl", "_text", "_left", "_top", "_width"];
-    _ctrl ctrlSetStructuredText parseText _text;
-    _ctrl ctrlSetPosition [_left, _top, _width, 1];
-    _ctrl ctrlCommit 0;
-    private _height = ctrlTextHeight _ctrl;
-    _ctrl ctrlSetPosition [_left, _top, _width, _height];
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-    _height
-};
-private _fnc_setBox = {
-    params ["_ctrl", "_color", "_position"];
-    _ctrl ctrlSetBackgroundColor _color;
-    _ctrl ctrlSetPosition _position;
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-};
 // Fades between full and _fade over one update, alternating each update. Call after the control is positioned
 private _fnc_pulse = {
     params ["_ctrl", "_fade"];
@@ -218,10 +200,7 @@ private _healthH = 2 * pixelH * _s max (2 * pixelH);
 private _bandH = _headRowH + 2 * _padY + _healthH;
 [_band, [_accent, 0.08] call _fnc_rgba, [_posX, _y, _w, _bandH]] call _fnc_setBox;
 
-[_tab, [_accent, 0.9] call _fnc_rgba, [_innerX, _y + _padY, _tabW, _tabH]] call _fnc_setBox;
-private _tabTextH = [_tabText, format ["<t size='%1' align='center' font='PuristaBold' color='#141414'>%2</t>", _s * 0.85, ["MED-FLD", "MED-ADV"] select _advanced], _innerX, _y + _padY, _tabW] call _fnc_setText;
-_tabText ctrlSetPosition [_innerX, _y + _padY + (_tabH - _tabTextH) / 2, _tabW, _tabTextH];
-_tabText ctrlCommit 0;
+[_tab, _tabText, [_innerX, _y + _padY, _tabW, _tabH], ["MED-FLD", "MED-ADV"] select _advanced, _accent, _s * 0.85] call solar_60th_fnc_uiTab;
 
 // Live dot: blinks green while scanning, red while anyone is critical
 private _dotColor = [_statusRGB select 0, _statusRGB select 2] select ((_counts select 2) > 0);
@@ -375,52 +354,12 @@ if (_footerLines isEqualTo []) then {
 _holoCtrls params ["_scan", "_aure"];
 _y = _y + _gap;
 _y = _y + ([
-    _aure,
-    format [
-        "<t size='%1' font='PuristaLight' color='#80%2'>60TH // SD</t><t size='%3' align='right' font='ls_aurebesh' color='#BF%4'>%5</t>",
-        _s * 0.6, (solar_60th_medScanner_colorHeader call _fnc_hex) select [1], _s * 0.75, (_accent call _fnc_hex) select [1],
-        ["FIELD MEDIC", "MEDICAL SCAN"] select _advanced
-    ],
-    _innerX, _y, _innerW
-] call _fnc_setText);
+    _aure, _innerX, _y, _innerW, ["FIELD MEDIC", "MEDICAL SCAN"] select _advanced,
+    solar_60th_medScanner_colorHeader, _accent, _s * 0.6, _s * 0.75
+] call solar_60th_fnc_uiFooter);
 
-// Panel, clone helmet style: background, a faint rule along the top and an accent L in each corner
-private _h = _y - _posY + _padY;
-private _background = _display displayCtrl 1;
-_background ctrlSetBackgroundColor solar_60th_medScanner_colorBackground;
-_background ctrlSetPosition [_posX, _posY, _w, _h];
-_background ctrlCommit 0;
-
-private _rule = _display displayCtrl 2;
-_rule ctrlSetBackgroundColor ([_accent, 0.45] call _fnc_rgba);
-_rule ctrlSetPosition [_posX, _posY, _w, pixelH];
-_rule ctrlCommit 0;
-
-private _thickW = 2 * pixelW;
-private _thickH = 2 * pixelH;
-private _armW = 0.012 * _s;
-private _armH = _armW * pixelH / pixelW;
-private _right = _posX + _w;
-private _bottom = _posY + _h;
-private _bracketColor = [_accent, 1] call _fnc_rgba;
-{
-    [_bracketCtrls select _forEachIndex, _bracketColor, _x] call _fnc_setBox;
-} forEach [
-    [_posX, _posY, _armW, _thickH], [_posX, _posY, _thickW, _armH],
-    [_right - _armW, _posY, _armW, _thickH], [_right - _thickW, _posY, _thickW, _armH],
-    [_posX, _bottom - _thickH, _armW, _thickH], [_posX, _bottom - _armH, _thickW, _armH],
-    [_right - _armW, _bottom - _thickH, _armW, _thickH], [_right - _thickW, _bottom - _armH, _thickW, _armH]
-];
-
-// Holo: a faint scan line sweeping down the panel every 3 seconds (restarted when the last sweep finishes, so it
-// animates smoothly between updates)
-if (ctrlCommitted _scan) then {
-    _scan ctrlSetBackgroundColor ([_accent, 0.22] call _fnc_rgba);
-    _scan ctrlSetPosition [_posX, _posY, _w, 2 * pixelH];
-    _scan ctrlSetFade 0;
-    _scan ctrlCommit 0;
-    _scan ctrlSetPosition [_posX, _bottom - 2 * pixelH, _w, 2 * pixelH];
-    _scan ctrlSetFade 1;
-    _scan ctrlCommit 3;
-};
-_scan ctrlShow true;
+// Panel frame: background, holo scan line, accent rule and corner brackets
+[
+    _display displayCtrl 1, _scan, _display displayCtrl 2, _bracketCtrls, [_posX, _posY, _w, _y - _posY + _padY],
+    solar_60th_medScanner_colorBackground, _accent, 0.012 * _s
+] call solar_60th_fnc_uiPanel;

@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "ls_common", "solar_60th_equipment_cTab"}; // ls_common: Aurebesh font (ls_aurebesh)
+        requiredAddons[] = {"cba_main", "cba_settings", "ls_common", "solar_60th_equipment_cTab", "solar_60th_equipment_UI"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
@@ -47,18 +47,24 @@ class CfgFunctions {
 };
 
 // Layout editor (Options > Game > Layout): drag the parts of the HUD around, and stretch the compass and camera feed.
-// Saved in the player's profile as IGUI_<name>_X/_Y/_W, read by solar_60th_fnc_hudLayout.
-// Heights here only size the box in the editor, the panels fit their content
+// The 60th has its own category ("60th Solar Detachment" in the dropdown): the editor only has 22 boxes per category
+// and vanilla IGUI already uses 18, so the radar, status and others past the 22nd never showed up
+// Saved in the player's profile as solar_60th_<name>_X/_Y/_W, read by solar_60th_fnc_hudLayout.
+// Heights here only size the box in the editor, the panels fit their content. The camera feed's box matches its real
+// height (the 2:1 feed grows with the width, so it is taller on wide screens) so its default spot stays on screen
 class CfgUIGrids {
-    class IGUI {
+    class solar_60th {
+        displayName = "60th Solar Detachment";
         class Presets {
             class Arma3 {
+                displayName = "Default";
+                default = 1;
                 class Variables {
                     solar_60th_hud_compass_grid[] = {{"safeZoneX + 0.3 * safeZoneW", "safeZoneY + 0.01 * safeZoneH", "0.4 * safeZoneW", "0.044 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                     solar_60th_hud_radar_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.74 * safeZoneH", "0.13 * safeZoneH * (pixelW / pixelH) + 0.1 * safeZoneW + 0.025", "0.17 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                     solar_60th_hud_notify_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.655 * safeZoneH", "0.11 * safeZoneW", "0.075 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                     solar_60th_hud_weapon_grid[] = {{"safeZoneX + 0.785 * safeZoneW", "safeZoneY + 0.01 * safeZoneH", "0.21 * safeZoneW", "0.1 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
-                    solar_60th_hud_cam_grid[] = {{"safeZoneX + 0.805 * safeZoneW", "safeZoneY + 0.82 * safeZoneH", "0.19 * safeZoneW", "0.15 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
+                    solar_60th_hud_cam_grid[] = {{"safeZoneX + 0.805 * safeZoneW", "safeZoneY + 0.97 * safeZoneH - (0.095 * safeZoneW + 0.08)", "0.19 * safeZoneW", "0.095 * safeZoneW + 0.08"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                 };
             };
         };

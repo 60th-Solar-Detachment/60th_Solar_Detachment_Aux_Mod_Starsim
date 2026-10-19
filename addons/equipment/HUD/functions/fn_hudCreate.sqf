@@ -16,7 +16,7 @@
  *   notify:  notify frame, notifyTitle, then per row (4): notifyBands (row tint), notifyEdges (left stripe), notifyLabels,
  *            notifyValues (radio rows' channel readout), notifyGlows (glow round the lit cell), and 4 meter cells each:
  *            notifyBorders (16), notifyFills (16)
- *   weapon:  weapon frame, weaponHeader, weaponName, weaponAmmo, weaponBar (30), weaponDivider, weaponInfo
+ *   weapon:  weapon frame, weaponHeader, weaponName, weaponAmmo, weaponBar (30), weaponDivider, weaponInfo, weaponStowed
  *   camera:  cam frame, camFeed, camTitle, camStatus, camDot
  */
 params ["_display"];
@@ -91,7 +91,8 @@ private _controls = createHashMap;
     ["weaponAmmo", _text],
     ["weaponBar", _box, 30],
     ["weaponDivider", _box],
-    ["weaponInfo", _text]
+    ["weaponInfo", _text],
+    ["weaponStowed", _text]
 ] + ("cam" call _fnc_frame) + [
     ["camFeed", _picture],
     ["camTitle", _text],

@@ -15,30 +15,12 @@
 params ["_display", "_area", "_color", ["_arm", 0.012], ["_outset", 0]];
 _area params ["_x0", "_y0", "_w", "_h"];
 
-private _aspect = pixelH / pixelW;
-private _outsetH = _outset * _aspect;
-_x0 = _x0 - _outset;
-_y0 = _y0 - _outsetH;
-_w = _w + 2 * _outset;
-_h = _h + 2 * _outsetH;
-
-private _armW = _arm min (_w / 3);
-private _armH = (_arm * _aspect) min (_h / 3);
-private _thickW = 2 * pixelW;
-private _thickH = 2 * pixelH;
-private _right = _x0 + _w;
-private _bottom = _y0 + _h;
-
-[
-    [_x0, _y0, _armW, _thickH], [_x0, _y0, _thickW, _armH],
-    [_right - _armW, _y0, _armW, _thickH], [_right - _thickW, _y0, _thickW, _armH],
-    [_x0, _bottom - _thickH, _armW, _thickH], [_x0, _bottom - _armH, _thickW, _armH],
-    [_right - _armW, _bottom - _thickH, _armW, _thickH], [_right - _thickW, _bottom - _armH, _thickW, _armH]
-] apply {
+private _outsetH = _outset * pixelH / pixelW;
+private _bars = [];
+for "_i" from 1 to 8 do {
     private _bar = _display ctrlCreate ["solar_60th_hud_box", -1];
-    _bar ctrlSetBackgroundColor _color;
-    _bar ctrlSetPosition _x;
-    _bar ctrlCommit 0;
     _bar ctrlEnable false; // never takes clicks meant for the list or button under it
-    _bar
-}
+    _bars pushBack _bar;
+};
+[_bars, [_x0 - _outset, _y0 - _outsetH, _w + 2 * _outset, _h + 2 * _outsetH], _color, _arm, true] call solar_60th_fnc_uiBrackets;
+_bars

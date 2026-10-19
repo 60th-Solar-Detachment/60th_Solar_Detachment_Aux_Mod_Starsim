@@ -5,7 +5,7 @@ mainprefix = "z"
 
 [version]
 major = 1
-minor = 5
+minor = 6
 patch = 2
 build = 0
 git_hash = 0
@@ -15,6 +15,7 @@ workshop = [
     "450814997", # CBA_A3
     "463939057", # ACE
     "2058554822", # 3AS (Beta Test)
+    "2215872933", # 3AS Terrains (Beta) - props, needed for 3AS_Prop_Crates (arsenal box)
     "2162749089", # Legion Studios Core - Stable
     "2939850574", # Indecisive Armoury - Star Wars (IDA:SW)
     "2522638637", # ACE3 Arsenal Extended - Core
@@ -28,6 +29,7 @@ workshop = [
     "2020940806", # KAT - Advanced Medical
     "3327438842", # Jenna's Jetpacks
     "2291129343", # Improved Melee System (IDA knives)
+    "2567352444", # WebKnight Droids
     "3388121219", # Wolfpack
     "3020930712", # StarForge Armory
     "3804661268", # ACE Loadout Organizer

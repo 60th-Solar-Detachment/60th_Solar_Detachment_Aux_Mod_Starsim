@@ -36,17 +36,7 @@ for "_i" from 1 to 8 do {_brackets pushBack (call _fnc_box)};
 private _holo = [call _fnc_box, call _fnc_text];
 
 private _controls = [_header, _rows, _footer, _brackets, _holo];
-{
-    {
-        if (_x isEqualType controlNull) then {
-            _x ctrlShow false;
-        } else {
-            {
-                if (_x isEqualType controlNull) then {_x ctrlShow false} else {{_x ctrlShow false} forEach _x};
-            } forEach _x;
-        };
-    } forEach _x;
-} forEach _controls;
+_controls call solar_60th_fnc_uiHide;
 
 _display setVariable ["solar_60th_medScanner_controls", _controls];
 _controls

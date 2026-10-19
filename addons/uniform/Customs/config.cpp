@@ -117,7 +117,16 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Atlas)";
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_atlas_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60_helmet_arc_atlas_co.paa", 
+            "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", 
+            "#(argb,8,8,3)color(1,0.349,0,1,co)"
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\wps\addons\helmets\data\arc\Phase2ARC.rvmat",
+            "\z\wps\addons\helmets\data\arc\ARCLight.rvmat",
+            "\z\solar_60th\addons\uniform\data\60_visor_orange_atlas.rvmat"
+        };
     };
 
     // Violet Custom
@@ -161,7 +170,7 @@ class CfgWeapons {
         };
     };
 
-    // Armour
+    // Armour   
     class solar_60th_Uniform_Airborne_Dawn: solar_60th_Uniform_Airborne {
         scope = 2;
         scopeArsenal = 2;

@@ -10,6 +10,16 @@ if (!hasInterface) exitWith {};
     [_unit] call solar_60th_fnc_wristRocketAutoLoad;
 }, true] call CBA_fnc_addPlayerEventHandler;
 
+// Arma carries a unit's variables over to its respawned body, so without this the free rocket was once per mission,
+// not once per life, and a rocket loaded when you died came back with you
+["CAManBase", "Respawn", {
+    params ["_unit"];
+    if (!local _unit) exitWith {};
+    _unit setVariable ["solar_60th_wristRocket_loaded", false];
+    _unit setVariable ["solar_60th_wristRocket_autoLoaded", false];
+    [_unit] call solar_60th_fnc_wristRocketAutoLoad;
+}] call CBA_fnc_addClassEventHandler;
+
 [
     "60th Solar Detachment",
     "solar_60th_wristRocket_fire",

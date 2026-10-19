@@ -12,11 +12,9 @@ if (isNull _display) exitWith {};
 private _unit = call CBA_fnc_currentUnit;
 if (!alive _unit || {!([_unit] call solar_60th_fnc_hudCanUse)}) exitWith {_display closeDisplay 2};
 
-private _fnc_hex = {(_this select [0, 3]) call BIS_fnc_colorRGBtoHTML};
-private _fnc_rgba = {params ["_color", "_alpha"]; (_color select [0, 3]) + [_alpha]};
-private _fnc_escape = {
-    ((_this regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]
-};
+private _fnc_hex = solar_60th_fnc_uiHex;
+private _fnc_rgba = solar_60th_fnc_uiRGBA;
+private _fnc_escape = solar_60th_fnc_uiEscape;
 private _accent = solar_60th_hud_colorAccent;
 private _headerHex = solar_60th_hud_colorHeader call _fnc_hex;
 private _textHex = solar_60th_hud_colorText call _fnc_hex;

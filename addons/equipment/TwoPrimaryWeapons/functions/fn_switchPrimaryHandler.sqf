@@ -34,6 +34,10 @@ if (_systemEnabled && (_weapon isNotEqualTo "")) then {
 
 if ((!_systemEnabled) || (!_weaponIsValid)) exitWith {};
 
+// Already mid-swap: a second press during the holster delay would run the swap twice and lose a weapon
+if (player getVariable [QGVAR(switching), false]) exitWith {};
+player setVariable [QGVAR(switching), true];
+
 private _secondPrimaryEquipped = player getVariable [QGVAR(secondPrimaryEquipped),false];
 if (_secondPrimaryEquipped) then {
 	//De-equip second primary.
@@ -59,6 +63,7 @@ if (_secondPrimaryEquipped) then {
 				};
 			} forEach _primaryPrimaryInfo;
 			player setVariable [QGVAR(secondPrimaryEquipped), false];
+			player setVariable [QGVAR(switching), false];
 			if (primaryWeapon player isNotEqualTo "") then {
 				private _muzzleIndex = (player weaponsInfo [primaryWeapon player, false])#0#0;
 				player action ["SwitchWeapon", player, player, _muzzleIndex];
@@ -96,6 +101,7 @@ if (_secondPrimaryEquipped) then {
 				};
 			} forEach _secondPrimaryInfo;
 			player setVariable [QGVAR(secondPrimaryEquipped), true];
+			player setVariable [QGVAR(switching), false];
 			if (primaryWeapon player isNotEqualTo "") then {
 				private _muzzleIndex = (player weaponsInfo [primaryWeapon player, false])#0#0;
 				player action ["SwitchWeapon", player, player, _muzzleIndex];

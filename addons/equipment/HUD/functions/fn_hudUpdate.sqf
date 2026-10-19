@@ -10,13 +10,15 @@
  * Radar:   [SQD-NET] <callsign> ... <n> DOWN
  *          Heading-up scope with a glowing disc, a heading dial and your view cone, squad members as arrows in their
  *          fireteam colour pointing where they face, and a squad list beside it: name, SL / MED tags, distance, DOWN
- * Notify:  [NTF-SYS] STATUS, then your SR and LR radio channels (TFAR), then a row per entry in the helmet's
+ * Notify:  [NTF-SYS] STATUS, then your SR and LR radio channels (TFAR), the wrist rocket while wearing the ARC vest
+ *          (READY / EMPTY, spares, fire key), then a row per entry in the helmet's
  *          solar_60th_hud_notify[] with a four cell meter (green, yellow, red, black) with the state in effect lit
  *          (Airborne: the airborne condition). Sits on top of the radar until moved
  * Weapon:  [WPN-SYS] <slot> ........ [ <fire mode> ]
  *          <weapon>
  *          <ammo> / <capacity> .... <n> MAGS, with an ammo bar
  *          ZERO <m>  //  <grenade> x<n>
+ *          STOWED <second primary> ......... [<swap key>] (Two Primary Weapons, while one is stowed)
  * Camera:  [HLM-CAM] <live dot> <name> ..... <distance>, then their helmet cam feed, or why there isn't one.
  *          Bottom right corner
  */
@@ -38,7 +40,9 @@ private _show = solar_60th_hud_enabled
 // readout. DUI stays hidden
 private _binocular = binocular _unit;
 private _inBinoculars = _binocular != "" && {cameraView == "GUNNER"} && {currentWeapon _unit == _binocular};
-[_show, _inBinoculars] call solar_60th_fnc_hudHideOthers;
+// In a vehicle seat that can't use your own weapons the weapon panel is off, so vanilla info stays for the turret
+private _useWeapon = isNull objectParent _unit || {_unit call CBA_fnc_canUseWeapon};
+[_show, _inBinoculars, _useWeapon] call solar_60th_fnc_hudHideOthers;
 if (_inBinoculars) then {_show = false};
 
 // TFAR's transmitting hint steps aside while the Status panel shows your transmissions, and comes back (if the player
@@ -72,9 +76,15 @@ if (count _controls == 0) then {
     _controls = [_display] call solar_60th_fnc_hudCreate;
 };
 
+// Shared UI building blocks (equipment\UI)
+private _fnc_hex = solar_60th_fnc_uiHex;
+private _fnc_rgba = solar_60th_fnc_uiRGBA;
+private _fnc_escape = solar_60th_fnc_uiEscape;
+private _fnc_setText = solar_60th_fnc_uiSetText;
+private _fnc_setBox = solar_60th_fnc_uiSetBox;
+private _fnc_setPicture = solar_60th_fnc_uiSetPicture;
+
 // Colours
-private _fnc_hex = {(_this select [0, 3]) call BIS_fnc_colorRGBtoHTML};
-private _fnc_rgba = {params ["_color", "_alpha"]; (_color select [0, 3]) + [_alpha]};
 private _accent = solar_60th_hud_colorAccent;
 private _headerHex = solar_60th_hud_colorHeader call _fnc_hex;
 private _textHex = solar_60th_hud_colorText call _fnc_hex;
@@ -87,106 +97,34 @@ private _teamColors = createHashMapFromArray [
     ["YELLOW", [0.95, 0.85, 0.3]]
 ];
 
-private _fnc_escape = {
-    ((_this regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]) regexReplace [">", "&gt;"]
-};
-private _fnc_setText = {
-    params ["_ctrl", "_text", "_left", "_top", "_width"];
-    _ctrl ctrlSetStructuredText parseText _text;
-    _ctrl ctrlSetPosition [_left, _top, _width, 1];
-    _ctrl ctrlCommit 0;
-    private _height = ctrlTextHeight _ctrl;
-    _ctrl ctrlSetPosition [_left, _top, _width, _height];
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-    _height
-};
-private _fnc_setBox = {
-    params ["_ctrl", "_color", "_position"];
-    _ctrl ctrlSetBackgroundColor _color;
-    _ctrl ctrlSetPosition _position;
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-};
-private _fnc_setPicture = {
-    params ["_ctrl", "_color", "_position"];
-    _ctrl ctrlSetTextColor _color;
-    _ctrl ctrlSetPosition _position;
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-};
-// Holo scan line: a faint accent line that sweeps down a panel every 3 seconds. Restarted whenever the last sweep has
-// finished, so it animates smoothly between updates
-private _fnc_scan = {
-    params ["_ctrl", "_left", "_top", "_width", "_height", "_color"];
-    if (ctrlCommitted _ctrl) then {
-        _ctrl ctrlSetBackgroundColor _color;
-        _ctrl ctrlSetPosition [_left, _top, _width, 2 * pixelH];
-        _ctrl ctrlSetFade 0;
-        _ctrl ctrlCommit 0;
-        _ctrl ctrlSetPosition [_left, _top + _height - 2 * pixelH, _width, 2 * pixelH];
-        _ctrl ctrlSetFade 1;
-        _ctrl ctrlCommit 3;
-    };
-    _ctrl ctrlShow true;
-};
-// Footer strip along the bottom of a panel, inside its brackets: unit code on the left, the panel's name in Aurebesh
-// on the right. Call it at the bottom of the content; returns its height to add to the panel
+// Footer strip inside a panel's brackets (60TH // SD, the panel's name in Aurebesh). Returns its height
 private _fnc_footer = {
     params ["_prefix", "_left", "_top", "_width", "_caption"];
-    private _faint = "#80" + ((solar_60th_hud_colorHeader call _fnc_hex) select [1]); // header colour at 50%
-    private _aure = "#BF" + ((_accent call _fnc_hex) select [1]); // accent at 75%
     [
-        _controls get (_prefix + "Aure"),
-        format [
-            "<t size='%1' font='PuristaLight' color='%2'>60TH // SD</t><t size='%3' align='right' font='ls_aurebesh' color='%4'>%5</t>",
-            _s * 0.5, _faint, _s * 0.6, _aure, _caption
-        ],
-        _left, _top, _width
-    ] call _fnc_setText
+        _controls get (_prefix + "Aure"), _left, _top, _width, _caption,
+        solar_60th_hud_colorHeader, _accent, _s * 0.5, _s * 0.6
+    ] call solar_60th_fnc_uiFooter
 };
-// Panel frame, clone helmet style: background, holo scan line, a faint accent rule along the top and an accent L in
-// each corner
+// Panel frame: background, holo scan line, accent rule and corner brackets
 private _fnc_frame = {
     params ["_prefix", "_left", "_top", "_width", "_height"];
-    [_controls get (_prefix + "Bg"), solar_60th_hud_colorBackground, [_left, _top, _width, _height]] call _fnc_setBox;
-    [_controls get (_prefix + "Scan"), _left, _top, _width, _height, [_accent, 0.22] call _fnc_rgba] call _fnc_scan;
-    [_controls get (_prefix + "Rule"), [_accent, 0.45] call _fnc_rgba, [_left, _top, _width, pixelH]] call _fnc_setBox;
-    private _thickW = 2 * pixelW;
-    private _thickH = 2 * pixelH;
-    private _armW = 0.012 * _s;
-    private _armH = _armW * _aspect;
-    private _right = _left + _width;
-    private _bottom = _top + _height;
-    private _color = [_accent, 1] call _fnc_rgba;
-    private _brackets = _controls get (_prefix + "Brackets");
-    {
-        [_brackets select _forEachIndex, _color, _x] call _fnc_setBox;
-    } forEach [
-        [_left, _top, _armW, _thickH], [_left, _top, _thickW, _armH],
-        [_right - _armW, _top, _armW, _thickH], [_right - _thickW, _top, _thickW, _armH],
-        [_left, _bottom - _thickH, _armW, _thickH], [_left, _bottom - _armH, _thickW, _armH],
-        [_right - _armW, _bottom - _thickH, _armW, _thickH], [_right - _thickW, _bottom - _armH, _thickW, _armH]
-    ];
+    [
+        _controls get (_prefix + "Bg"), _controls get (_prefix + "Scan"), _controls get (_prefix + "Rule"),
+        _controls get (_prefix + "Brackets"), [_left, _top, _width, _height],
+        solar_60th_hud_colorBackground, _accent, 0.012 * _s
+    ] call solar_60th_fnc_uiPanel;
 };
-// Header tab: a solid accent block with the panel's code in dark letters (SQD-NET, WPN-SYS, HLM-CAM)
+// Header tab: the panel's code in dark letters on an accent block (SQD-NET, WPN-SYS, HLM-CAM)
 private _fnc_tab = {
     params ["_prefix", "_left", "_top", "_label"];
-    [_controls get (_prefix + "Tab"), [_accent, 0.9] call _fnc_rgba, [_left, _top, _tabW, _tabH]] call _fnc_setBox;
-    private _ctrl = _controls get (_prefix + "TabText");
-    private _textH = [
-        _ctrl, format ["<t size='%1' align='center' font='PuristaBold' color='#141414'>%2</t>", _s * 0.7, _label], _left, _top, _tabW
-    ] call _fnc_setText;
-    _ctrl ctrlSetPosition [_left, _top + (_tabH - _textH) / 2, _tabW, _textH];
-    _ctrl ctrlCommit 0;
+    [
+        _controls get (_prefix + "Tab"), _controls get (_prefix + "TabText"), [_left, _top, _tabW, _tabH], _label, _accent, _s * 0.7
+    ] call solar_60th_fnc_uiTab;
 };
 // Hides every control of a part, by key prefix ("radar", "weapon", "cam")
 private _fnc_hide = {
     params ["_prefix"];
-    {
-        private _ctrl = _controls get _x;
-        if (_ctrl isEqualType controlNull) then {_ctrl ctrlShow false} else {{_x ctrlShow false} forEach _ctrl};
-    } forEach ((keys _controls) select {(_x find _prefix) == 0});
+    (((keys _controls) select {(_x find _prefix) == 0}) apply {_controls get _x}) call solar_60th_fnc_uiHide;
 };
 
 private _s = solar_60th_hud_scale;
@@ -203,6 +141,8 @@ private _screenMargin = 0.005 * safeZoneW;
 private _frame = createHashMap;
 _frame set ["unit", _unit];
 _frame set ["compass", solar_60th_hud_compass];
+// Read from the layout editor here, five times a second, instead of every frame
+_frame set ["compassLayout", "solar_60th_hud_compass_grid" call solar_60th_fnc_hudLayout];
 
 // Squad: [unit, colour, down]. Only medics see who is down (solar_60th_fnc_hudIsMedic)
 private _group = group _unit;
@@ -398,6 +338,22 @@ if (solar_60th_hud_notifications) then {
         };
     };
 
+    // Wrist rocket, while wearing the ARC vest: READY or EMPTY, the spare rockets carried and the fire key.
+    // Greyed out while empty
+    if ([_unit] call solar_60th_fnc_hasWristRocket) then {
+        private _loaded = _unit getVariable ["solar_60th_wristRocket_loaded", false];
+        private _spare = {_x == "solar_60th_WristRocket_Ammo"} count (items _unit);
+        private _value = format [
+            "<t font='PuristaBold' color='%1'>%2</t><t font='PuristaMedium' color='%3'>  +%4</t>",
+            [_warningHex, _textHex] select _loaded, ["EMPTY", "READY"] select _loaded, _headerHex, _spare
+        ];
+        private _key = ["60th Solar Detachment", "solar_60th_wristRocket_fire"] call solar_60th_fnc_uiKeyName;
+        if (_key != "") then {
+            _value = _value + format ["<t font='PuristaMedium' color='%1'>  [%2]</t>", _accent call _fnc_hex, toUpper _key];
+        };
+        _rows pushBack ["wristRocket", "RKT", -1, _value, !_loaded, ""];
+    };
+
     {
         switch (toLower _x) do {
             // Set on the Squad Lead Panel: [condition, set by, time], green until someone sets it
@@ -562,7 +518,7 @@ if (solar_60th_hud_notifications) then {
         _y + _pad - _top
     };
 
-    // Nothing to show without TFAR on a helmet with no solar_60th_hud_notify[]
+    // Nothing to show without TFAR or the ARC vest, on a helmet with no solar_60th_hud_notify[]
     if (_rows isEqualTo []) then {
         "notify" call _fnc_hide;
     } else {
@@ -590,7 +546,6 @@ private _panelW = 0.21 * safeZoneW * _s * solar_60th_hud_weaponWidth;
 private _ws = _s * solar_60th_hud_weaponHeight;
 ("solar_60th_hud_weapon_grid" call solar_60th_fnc_hudLayout) params ["_weaponX", "_weaponY"];
 _weaponX = _weaponX min (safeZoneX + safeZoneW - _panelW - _screenMargin);
-private _useWeapon = isNull objectParent _unit || {_unit call CBA_fnc_canUseWeapon};
 if (solar_60th_hud_weapon && {_useWeapon}) then {
     private _padX = 0.01 * _s;
     private _padY = 0.009 * _ws;
@@ -720,9 +675,31 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
     };
     _y = _y + ([
         _controls get "weaponInfo",
-        format ["<t size='%1' font='PuristaMedium' color='%2'>%3</t>", _ws * 0.65, _headerHex, (_info apply {_x call _fnc_escape}) joinString "     //     "],
+        format ["<t size='%1' font='PuristaSemibold' color='%2'>%3</t>", _ws * 0.8, _textHex, (_info apply {_x call _fnc_escape}) joinString "     //     "],
         _innerX, _y, _innerW
     ] call _fnc_setText);
+
+    // Two Primary Weapons: the primary on your back and the key that swaps to it
+    private _stowedCtrl = _controls get "weaponStowed";
+    private _stowedInfo = _unit getVariable [
+        ["solar_60th_twoPrimary_secondPrimaryInfo", "solar_60th_twoPrimary_primaryPrimaryInfo"] select (_unit getVariable ["solar_60th_twoPrimary_secondPrimaryEquipped", false]),
+        []
+    ];
+    private _stowed = if (_stowedInfo isEqualType [] && {count _stowedInfo == 7}) then {_stowedInfo param [0, "", [""]]} else {""};
+    if (_stowed != "") then {
+        private _stowedLine = format [
+            "<t size='%1' font='PuristaMedium' color='%2'>STOWED  </t><t size='%1' font='PuristaSemibold' color='%3'>%4</t>",
+            _ws * 0.75, _headerHex, _textHex, toUpper ((getText (configFile >> "CfgWeapons" >> _stowed >> "displayName")) call _fnc_escape)
+        ];
+        private _key = ["60th Solar Detachment", "solar_60th_twoPrimary_SwitchToSecondPrimary"] call solar_60th_fnc_uiKeyName;
+        if (_key != "") then {
+            _stowedLine = _stowedLine + format ["<t size='%1' align='right' font='PuristaMedium' color='%2'>[%3]</t>", _ws * 0.75, _accent call _fnc_hex, toUpper _key];
+        };
+        _y = _y + _lineGap * 0.5;
+        _y = _y + ([_stowedCtrl, _stowedLine, _innerX, _y, _innerW] call _fnc_setText);
+    } else {
+        _stowedCtrl ctrlShow false;
+    };
 
     _y = _y + _lineGap;
     _y = _y + (["weapon", _innerX, _y, _innerW, "WEAPON SYSTEMS"] call _fnc_footer);
@@ -735,6 +712,10 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
 // Camera feed, bottom right by default. Position and width from the layout editor
 if (!isNull _camTarget) then {
     ("solar_60th_hud_cam_grid" call solar_60th_fnc_hudLayout) params ["_camX", "_camY", "_camW"];
+    // Keep the whole panel on screen. Its height depends on the width and the text, so last frame's height is used
+    _camW = _camW min safeZoneW;
+    _camX = (_camX min (safeZoneX + safeZoneW - _camW)) max safeZoneX;
+    _camY = (_camY min (safeZoneY + safeZoneH - (missionNamespace getVariable ["solar_60th_hud_camH", 0]))) max safeZoneY;
     private _innerX = _camX + _stripW + _pad;
     private _innerW = _camW - _stripW - 2 * _pad;
     private _feedH = (_innerW / 2) * _aspect; // the feed renders at 2:1
@@ -782,6 +763,7 @@ if (!isNull _camTarget) then {
     private _footerH = ["cam", _innerX, _feedY + _feedH + _gap, _innerW, "HELMET CAM"] call _fnc_footer;
     _h = _h + _footerH + _gap;
     ["cam", _camX, _top, _camW, _h] call _fnc_frame;
+    solar_60th_hud_camH = _h;
 } else {
     "cam" call _fnc_hide;
 };

@@ -15,5 +15,6 @@ _projectile addEventHandler ["Explode", {
 
     {
         if (alive _x) then { _x setDamage 1; };
-    } forEach (_position nearEntities [_targets, _radius]);
+    // Explode gives ASL, nearEntities wants AGL (they only match where the ground is at sea level)
+    } forEach ((ASLToAGL _position) nearEntities [_targets, _radius]);
 }];
