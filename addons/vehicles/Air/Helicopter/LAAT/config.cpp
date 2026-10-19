@@ -22,15 +22,6 @@ class CfgVehicles {
         displayName = "[60th] LAAT/I Mk.2";
         crew = "solar_60th_Soldier_Airborne";
         typicalCargo[] = {"solar_60th_Soldier_Airborne"};
-        hiddenSelections[] = {"camo", "camo1", "camo2", "camo3", "camo4"};
-        hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\vehicles\Air\Helicopter\LAAT\data\60th_laat_hull_co.paa",
-            "\z\solar_60th\addons\vehicles\Air\Helicopter\LAAT\data\60th_laat_wings_co.paa",
-            "\3AS\3AS_Laat\LAATI\data\Weapons_CO.paa",
-            "\3AS\3AS_Laat\LAATI\data\Weapon_Details_CO.paa",
-            "\3AS\3AS_Laat\LAATI\data\Interior_CO.paa"
-        };
-        class TextureSources {};
     };
 
     class solar_60th_LAAT_Mk2Lights: 3AS_LAAT_Mk2Lights {
@@ -43,14 +34,5 @@ class CfgVehicles {
         displayName = "[60th] LAAT/I Mk.2 (Lamps)";
         crew = "solar_60th_Soldier_Airborne";
         typicalCargo[] = {"solar_60th_Soldier_Airborne"};
-        hiddenSelections[] = {"camo", "camo1", "camo2", "camo3", "camo4"};
-        hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\vehicles\Air\Helicopter\LAAT\data\60th_laat_hull_co.paa",
-            "\z\solar_60th\addons\vehicles\Air\Helicopter\LAAT\data\60th_laat_wings_co.paa",
-            "\3AS\3AS_Laat\LAATI\data\Weapons_CO.paa",
-            "\3AS\3AS_Laat\LAATI\data\Weapon_Details_CO.paa",
-            "\3AS\3AS_Laat\LAATI\data\Interior_CO.paa"
-        };
-        class TextureSources {};
     };
 };
