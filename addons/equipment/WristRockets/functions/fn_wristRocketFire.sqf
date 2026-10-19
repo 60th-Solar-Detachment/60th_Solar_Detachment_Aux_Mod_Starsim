@@ -1,6 +1,6 @@
 /*
  * Fires the loaded wrist rocket where the unit is looking.
- * Fires our micro-rocket (solar_60th_R_WristRocket) with the quiet thump the 3AS B2 launcher uses.
+ * Fires our micro-rocket (solar_60th_R_WristRocket) with a grenade launcher thump.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -26,8 +26,11 @@ if (!ace_common_isReloading && {!isSwitchingWeapon _unit} && {stance _unit != "P
 [{
     params ["_unit"];
 
-    // Dont fire if the unit is dead or unconscious
+    // Dont fire if the unit is dead or unconscious. Knocked out mid-draw, the rocket stays loaded
     if (!alive _unit) exitWith {};
+    if (_unit getVariable ["ACE_isUnconscious", false]) exitWith {
+        _unit setVariable ["solar_60th_wristRocket_loaded", true];
+    };
 
     // Spawn just in front of the unit's face so it doesn't collide with the unit
     private _dir = getCameraViewDirection _unit;
@@ -47,14 +50,8 @@ if (!ace_common_isReloading && {!isSwitchingWeapon _unit} && {stance _unit != "P
     // Credit kills and damage to the shooter (setShotParents only works on the server)
     [_rocket, [_unit, _unit]] remoteExecCall ["setShotParents", 2];
 
-    // Launch sound, heard by everone in 150m radius
-    private _sound = selectRandom [
-        "3AS_Weapons\B2_Rocket_Launcher\sound\B2_Rocket_Launcher_Thump_01.ogg",
-        "3AS_Weapons\B2_Rocket_Launcher\sound\B2_Rocket_Launcher_Thump_02.ogg",
-        "3AS_Weapons\B2_Rocket_Launcher\sound\B2_Rocket_Launcher_Thump_03.ogg"
-    ];
-    playSound3D [_sound, _unit, false, eyePos _unit, 2, 1, 150
-    ];
+    // Launch sound, heard by everyone in 150m radius. The vanilla UGL thump, same as 3AS's own wrist launcher
+    playSound3D ["A3\Sounds_F\weapons\Grenades\ugl_shot_1.wss", _unit, false, eyePos _unit, 2, 1, 150];
 }, [_unit], 0.35] call CBA_fnc_waitAndExecute;
 
 true
