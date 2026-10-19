@@ -44,12 +44,15 @@ private _users = createHashMapFromArray (allUsers apply {
 });
 _members = _members select {
     _x params ["", "_member", ["_uid", ""]];
-    if (_member in _current) exitWith {true};
-    if (isNull _member || {alive _member}) exitWith {false};
-    if (_uid == "") exitWith {true};
-    if !(_uid in _users) exitWith {false};
-    private _now = _users get _uid;
-    isNull _now || {_now == _member} || {!alive _now} || {group _now == _group}
+    // exitWith inside select ends the whole select and returns that value, so this is written as one expression
+    private _now = if (_uid in _users) then {_users get _uid} else {objNull};
+    (_member in _current) || {
+        !isNull _member && {!alive _member} && {
+            _uid == "" || {
+                (_uid in _users) && {isNull _now || {_now == _member} || {!alive _now} || {group _now == _group}}
+            }
+        }
+    }
 };
 
 // Squad leader at the top

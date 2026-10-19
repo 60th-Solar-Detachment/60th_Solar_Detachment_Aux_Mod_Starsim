@@ -5,6 +5,9 @@
  */
 private _category = ["60th Solar Detachment", "HUD"];
 
+// Layout editor: "Custom" falls back to this preset for anything not moved yet, or every 60th box jumps to 0,0
+if (profileNamespace getVariable ["solar_60thpresetDefault", ""] == "") then {profileNamespace setVariable ["solar_60thpresetDefault", "Arma3"]};
+
 [
     "solar_60th_hud_enabled", "CHECKBOX",
     ["Show HUD", "Show the 60th HUD. The Toggle HUD key hides it for a moment without changing this."],

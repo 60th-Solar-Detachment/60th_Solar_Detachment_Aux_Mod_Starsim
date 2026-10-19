@@ -3,12 +3,12 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "ace_medical_engine", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
+        requiredAddons[] = {"cba_main", "cba_settings", "ace_medical_engine", "ls_common", "solar_60th_equipment_UI"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
-// Med Scanner: medics and doctors wearing a helmet with solar_60th_medScanner = 1 (no helmet has it until the medic
-// helmet textures come in; add it to the medic helmet variants in uniform\Headgear)
+// Med Scanner: medics and doctors wearing a helmet with solar_60th_medScanner = 1 (the Airborne, ARC and Reservist
+// medic helmets in uniform\Headgear; add it to any new medic helmet)
 // get a HUD panel with every squad member's medical status, distance and bearing, and injured squad members get a
 // marker in the world. Two tiers, by ACE medic permissions (solar_60th_fnc_medScannerTier):
 //   Basic (medic):     field HUD: status, blood, time down, bleeding, tourniquets, fractures
@@ -42,9 +42,12 @@ class CfgFunctions {
 // Layout editor (Options > Game > Layout): drag the panel and stretch it sideways for its width.
 // Read by solar_60th_fnc_hudLayout. The height only sizes the box in the editor, the panel fits its rows
 class CfgUIGrids {
-    class IGUI {
+    class solar_60th {
+        displayName = "60th Solar Detachment";
         class Presets {
             class Arma3 {
+                displayName = "Default";
+                default = 1;
                 class Variables {
                     solar_60th_medScanner_grid[] = {{"safeZoneX + 0.01 * safeZoneW", "safeZoneY + 0.12 * safeZoneH", "0.24 * safeZoneW", "0.3 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                 };

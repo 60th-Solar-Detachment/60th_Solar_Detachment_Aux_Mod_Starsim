@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        requiredAddons[] = {"cba_main", "cba_settings", "ls_common"}; // ls_common: Aurebesh font (ls_aurebesh)
+        requiredAddons[] = {"cba_main", "cba_settings", "ls_common", "solar_60th_equipment_UI"}; // ls_common: Aurebesh font (ls_aurebesh)
     };
 };
 
@@ -37,9 +37,12 @@ class CfgFunctions {
 // Layout editor (Options > Game > Layout): drag the panel and stretch it sideways for its width.
 // Read by solar_60th_fnc_hudLayout. The height only sizes the box in the editor, the panel fits its content
 class CfgUIGrids {
-    class IGUI {
+    class solar_60th {
+        displayName = "60th Solar Detachment";
         class Presets {
             class Arma3 {
+                displayName = "Default";
+                default = 1;
                 class Variables {
                     solar_60th_mineDetector_grid[] = {{"safeZoneX + 0.78 * safeZoneW", "safeZoneY + 0.2 * safeZoneH", "0.19 * safeZoneW", "0.3 * safeZoneH"}, "(((safeZoneW / safeZoneH) min 1.2) / 40)", "((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)"};
                 };

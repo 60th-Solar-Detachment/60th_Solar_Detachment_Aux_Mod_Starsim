@@ -39,7 +39,7 @@ call {
 		_targetOffSet = [0,8,1];
 	};
 	// if unit is in a vehilce, see if 3rd person view is allowed
-	if (difficultyEnabled "3rdPersonView") exitWith {
+	if (difficultyOption "thirdPersonView" > 0) exitWith {
 		_newHost = vehicle _newHost;
 		// Might want to calculate offsets based on the actual vehicle dimensions in the future
 		_camOffSet = [0,-8,4];

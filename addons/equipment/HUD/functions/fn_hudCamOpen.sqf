@@ -57,8 +57,8 @@ _display displayAddEventHandler ["KeyDown", {
     if (diag_tickTime < (_display getVariable ["solar_60th_hud_openedAt", 0]) + 0.3) exitWith {false};
     private _keybind = ["60th Solar Detachment", "solar_60th_hud_cams"] call CBA_fnc_getKeybind;
     if (isNil "_keybind") exitWith {false};
-    (_keybind select 5) params ["_bindKey", "_modifiers"];
-    if (_key == _bindKey && {_modifiers isEqualTo [_shift, _ctrl, _alt]}) exitWith {
+    // Every key it's bound to, not just the first
+    if (((_keybind select 8) findIf {_x isEqualTo [_key, [_shift, _ctrl, _alt]]}) != -1) exitWith {
         _display closeDisplay 1;
         true
     };

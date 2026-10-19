@@ -54,9 +54,7 @@ _controls set ["brackets", [8, _fnc_box] call _fnc_many];
 _controls set ["holoScan", call _fnc_box];
 _controls set ["holoAure", call _fnc_text];
 
-{
-    if (_y isEqualType controlNull) then {_y ctrlShow false} else {{_x ctrlShow false} forEach _y};
-} forEach _controls;
+_controls call solar_60th_fnc_uiHide;
 
 _display setVariable ["solar_60th_mineDetector_controls", _controls];
 _controls

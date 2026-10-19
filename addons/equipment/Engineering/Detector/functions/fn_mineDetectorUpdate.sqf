@@ -104,9 +104,13 @@ if (_live isNotEqualTo []) then {
 };
 private _danger = _nearest isNotEqualTo [] && {(_nearest select 1) <= _dangerClose};
 
+// Shared UI building blocks (equipment\UI)
+private _fnc_hex = solar_60th_fnc_uiHex;
+private _fnc_rgba = solar_60th_fnc_uiRGBA;
+private _fnc_setText = solar_60th_fnc_uiSetText;
+private _fnc_setBox = solar_60th_fnc_uiSetBox;
+
 // Colours from the addon options
-private _fnc_hex = {(_this select [0, 3]) call BIS_fnc_colorRGBtoHTML};
-private _fnc_rgba = {params ["_color", "_alpha"]; (_color select [0, 3]) + [_alpha]};
 private _accent = solar_60th_mineDetector_colorAccent;
 private _header = solar_60th_mineDetector_colorHeader;
 private _contactColor = solar_60th_mineDetector_colorContact;
@@ -125,25 +129,6 @@ private _gap = 0.004 * _s;
 private _innerX = _posX + _accentW + _padX;
 private _innerW = _w - _accentW - 2 * _padX;
 private _aspect = pixelH / pixelW; // x units to y units for the same number of pixels
-
-private _fnc_setText = {
-    params ["_ctrl", "_text", "_left", "_top", "_width"];
-    _ctrl ctrlSetStructuredText parseText _text;
-    _ctrl ctrlSetPosition [_left, _top, _width, 1];
-    _ctrl ctrlCommit 0;
-    private _height = ctrlTextHeight _ctrl;
-    _ctrl ctrlSetPosition [_left, _top, _width, _height];
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-    _height
-};
-private _fnc_setBox = {
-    params ["_ctrl", "_color", "_position"];
-    _ctrl ctrlSetBackgroundColor _color;
-    _ctrl ctrlSetPosition _position;
-    _ctrl ctrlCommit 0;
-    _ctrl ctrlShow true;
-};
 
 // Frame colour: accent, red while danger close
 private _frameColor = [_accent, _dangerColor] select _danger;
@@ -174,11 +159,7 @@ private _bandH = _rowH + 2 * _padY;
 // Band: faint, flashes red while danger close
 private _bandColor = [[_accent, 0.08] call _fnc_rgba, [_dangerColor, [0.2, 0.45] select _pulse] call _fnc_rgba] select _danger;
 [_band, _bandColor, [_posX, _y, _w, _bandH]] call _fnc_setBox;
-[_controls get "tab", [_frameColor, 0.9] call _fnc_rgba, [_innerX, _y + _padY, _tabW, _tabH]] call _fnc_setBox;
-private _tabText = _controls get "tabText";
-private _tabTextH = [_tabText, format ["<t size='%1' align='center' font='PuristaBold' color='#141414'>MIN-DET</t>", _s * 0.85], _innerX, _y + _padY, _tabW] call _fnc_setText;
-_tabText ctrlSetPosition [_innerX, _y + _padY + (_tabH - _tabTextH) / 2, _tabW, _tabTextH];
-_tabText ctrlCommit 0;
+[_controls get "tab", _controls get "tabText", [_innerX, _y + _padY, _tabW, _tabH], "MIN-DET", _frameColor, _s * 0.85] call solar_60th_fnc_uiTab;
 [_dot, [_frameColor, [0.25, 1] select _pulse] call _fnc_rgba, [_innerX + _tabW + _padX, _y + (_bandH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
 _y = _y + _bandH + _gap;
 
@@ -314,7 +295,7 @@ if (_nearest isEqualTo []) then {
     _lines pushBack format [
         "<t size='%1' font='PuristaBold' color='%2'>CONTACT  </t><t size='%1' font='PuristaBold' color='#dddddd'>%3M</t><t size='%4' font='PuristaMedium' color='%5'>   %6 O'CLOCK</t><t size='%4' align='right' font='PuristaBold' color='%2'>%7</t>",
         _s, _color call _fnc_hex, (round (_distance * 10)) / 10, _s * 0.75, _headerHex, _clock,
-        (_type regexReplace ["&", "&amp;"]) regexReplace ["<", "&lt;"]
+        _type call solar_60th_fnc_uiEscape
     ];
 };
 
@@ -323,11 +304,8 @@ private _status = [
     format ["RANGE %1M", round _range],
     ["CONE " + str round _cone, "CONE 360"] select (_cone >= 360)
 ];
-private _keybind = ["60th Solar Detachment", "solar_60th_mineDetector_toggle"] call CBA_fnc_getKeybind;
-if (!isNil "_keybind") then {
-    (_keybind select 5) params [["_key", -1], ["_modifiers", [false, false, false]]];
-    if (_key > 0) then {_status pushBack format ["[%1] OFF", [_key, _modifiers] call CBA_fnc_localizeKey]};
-};
+private _key = ["60th Solar Detachment", "solar_60th_mineDetector_toggle"] call solar_60th_fnc_uiKeyName;
+if (_key != "") then {_status pushBack format ["[%1] OFF", _key]};
 _lines pushBack format ["<t size='%1' font='PuristaMedium' color='%2'>%3</t>", _s * 0.65, _headerHex, _status joinString "   //   "];
 _y = _y + ([_controls get "readout", _lines joinString "<br/>", _innerX, _y, _innerW] call _fnc_setText);
 
@@ -335,53 +313,11 @@ _y = _y + ([_controls get "readout", _lines joinString "<br/>", _innerX, _y, _in
 // danger close)
 _y = _y + _gap;
 _y = _y + ([
-    _controls get "holoAure",
-    format [
-        "<t size='%1' font='PuristaLight' color='#80%2'>60TH // SD</t><t size='%3' align='right' font='ls_aurebesh' color='#BF%4'>MINE DETECTOR</t>",
-        _s * 0.6, _headerHex select [1], _s * 0.75, (_frameColor call _fnc_hex) select [1]
-    ],
-    _innerX, _y, _innerW
-] call _fnc_setText);
+    _controls get "holoAure", _innerX, _y, _innerW, "MINE DETECTOR", _header, _frameColor, _s * 0.6, _s * 0.75
+] call solar_60th_fnc_uiFooter);
 
-// Panel, clone helmet style: background, a faint rule along the top and an L in each corner, red while danger close
-private _h = _y - _posY + _padY;
-private _background = _display displayCtrl 1;
-_background ctrlSetBackgroundColor solar_60th_mineDetector_colorBackground;
-_background ctrlSetPosition [_posX, _posY, _w, _h];
-_background ctrlCommit 0;
-
-private _rule = _display displayCtrl 2;
-_rule ctrlSetBackgroundColor ([_frameColor, 0.45] call _fnc_rgba);
-_rule ctrlSetPosition [_posX, _posY, _w, pixelH];
-_rule ctrlCommit 0;
-
-private _thickW = 2 * pixelW;
-private _thickH = 2 * pixelH;
-private _armW = 0.012 * _s;
-private _armH = _armW * _aspect;
-private _right = _posX + _w;
-private _bottom = _posY + _h;
-private _bracketColor = [_frameColor, 1] call _fnc_rgba;
-private _brackets = _controls get "brackets";
-{
-    [_brackets select _forEachIndex, _bracketColor, _x] call _fnc_setBox;
-} forEach [
-    [_posX, _posY, _armW, _thickH], [_posX, _posY, _thickW, _armH],
-    [_right - _armW, _posY, _armW, _thickH], [_right - _thickW, _posY, _thickW, _armH],
-    [_posX, _bottom - _thickH, _armW, _thickH], [_posX, _bottom - _armH, _thickW, _armH],
-    [_right - _armW, _bottom - _thickH, _armW, _thickH], [_right - _thickW, _bottom - _armH, _thickW, _armH]
-];
-
-// Holo: a faint scan line sweeping down the panel every 3 seconds (restarted when the last sweep finishes), red while
-// danger close
-private _scan = _controls get "holoScan";
-if (ctrlCommitted _scan) then {
-    _scan ctrlSetBackgroundColor ([_frameColor, 0.22] call _fnc_rgba);
-    _scan ctrlSetPosition [_posX, _posY, _w, 2 * pixelH];
-    _scan ctrlSetFade 0;
-    _scan ctrlCommit 0;
-    _scan ctrlSetPosition [_posX, _bottom - 2 * pixelH, _w, 2 * pixelH];
-    _scan ctrlSetFade 1;
-    _scan ctrlCommit 3;
-};
-_scan ctrlShow true;
+// Panel frame: background, holo scan line, rule and corner brackets, all red while danger close
+[
+    _display displayCtrl 1, _controls get "holoScan", _display displayCtrl 2, _controls get "brackets",
+    [_posX, _posY, _w, _y - _posY + _padY], solar_60th_mineDetector_colorBackground, _frameColor, 0.012 * _s
+] call solar_60th_fnc_uiPanel;

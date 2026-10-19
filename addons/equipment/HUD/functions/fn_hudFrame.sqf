@@ -24,7 +24,7 @@ private _s = solar_60th_hud_scale;
 private _accent = solar_60th_hud_colorAccent select [0, 3];
 private _warning = solar_60th_hud_colorWarning select [0, 3];
 private _pulse = 0.55 + 0.45 * sin (diag_tickTime * 540);
-private _fnc_hex = {(_this select [0, 3]) call BIS_fnc_colorRGBtoHTML};
+private _fnc_hex = solar_60th_fnc_uiHex;
 private _fnc_bearing = {
     private _offset = (getPosASLVisual _this) vectorDiff _origin;
     (((_offset select 0) atan2 (_offset select 1)) + 360) mod 360
@@ -35,41 +35,40 @@ private _fnc_relative = {((_this - _heading) + 540) mod 360 - 180};
 // Compass
 if (_frame get "compass") then {
     private _span = 60;
-    // Position and width from the layout editor
-    ("solar_60th_hud_compass_grid" call solar_60th_fnc_hudLayout) params ["_left", "_y", "_cw"];
+    // Position and width from the layout editor, read by solar_60th_fnc_hudUpdate
+    (_frame get "compassLayout") params ["_left", "_y", "_cw"];
     private _cx = _left + _cw / 2;
     private _th = 0.044 * safeZoneH * _s;
     private _fnc_x = {_cx + (_this / _span) * (_cw / 2)};
     private _fnc_fade = {((abs _this) / _span) ^ 2};
+    private _readoutW = 0.06 * _s;
+    private _readoutH = 0.028 * _s;
+    private _readoutY = _y + _th + pixelH * 3;
 
-    private _bg = _controls get "compassBg";
-    _bg ctrlSetBackgroundColor solar_60th_hud_colorBackground;
-    _bg ctrlSetPosition [_left, _y, _cw, _th];
-    _bg ctrlCommit 0;
-    _bg ctrlShow true;
-    private _line = _controls get "compassLine";
-    _line ctrlSetBackgroundColor (_accent + [0.8]);
-    _line ctrlSetPosition [_left, _y + _th - pixelH, _cw, pixelH];
-    _line ctrlCommit 0;
-    _line ctrlShow true;
+    // The parts that don't move with the view (background, line, corner brackets, centre mark, pointer, readout box)
+    // are only redrawn when the layout, scale or colours change
+    private _staticKey = [_left, _y, _cw, _s, solar_60th_hud_colorAccent, solar_60th_hud_colorBackground];
+    if (_staticKey isNotEqualTo (_display getVariable ["solar_60th_hud_compassStatic", []])) then {
+        _display setVariable ["solar_60th_hud_compassStatic", _staticKey];
 
-    // Accent L in each corner, like the panels
-    private _armW = 0.012 * _s;
-    private _armH = _armW * (pixelH / pixelW);
-    private _right = _left + _cw;
-    private _bottom = _y + _th;
-    {
-        private _bracket = (_controls get "compassBrackets") select _forEachIndex;
-        _bracket ctrlSetBackgroundColor (_accent + [1]);
-        _bracket ctrlSetPosition _x;
-        _bracket ctrlCommit 0;
-        _bracket ctrlShow true;
-    } forEach [
-        [_left, _y, _armW, 2 * pixelH], [_left, _y, 2 * pixelW, _armH],
-        [_right - _armW, _y, _armW, 2 * pixelH], [_right - 2 * pixelW, _y, 2 * pixelW, _armH],
-        [_left, _bottom - 2 * pixelH, _armW, 2 * pixelH], [_left, _bottom - _armH, 2 * pixelW, _armH],
-        [_right - _armW, _bottom - 2 * pixelH, _armW, 2 * pixelH], [_right - 2 * pixelW, _bottom - _armH, 2 * pixelW, _armH]
-    ];
+        [_controls get "compassBg", solar_60th_hud_colorBackground, [_left, _y, _cw, _th]] call solar_60th_fnc_uiSetBox;
+        [_controls get "compassLine", _accent + [0.8], [_left, _y + _th - pixelH, _cw, pixelH]] call solar_60th_fnc_uiSetBox;
+        [_controls get "compassBrackets", [_left, _y, _cw, _th], _accent + [1], 0.012 * _s] call solar_60th_fnc_uiBrackets;
+
+        // Centre mark, and a small triangle pointing down into the tape over it
+        [_controls get "compassCaret", _accent + [1], [_cx - pixelW, _y + _th * 0.45, 2 * pixelW, _th * 0.55 + pixelH * 3]] call solar_60th_fnc_uiSetBox;
+        private _pointer = _controls get "compassPointer";
+        private _pointerH = _th * 0.3;
+        private _pointerW = _pointerH / (pixelH / pixelW);
+        _pointer ctrlSetAngle [180, 0.5, 0.5];
+        [_pointer, _accent + [1], [_cx - _pointerW / 2, _y + pixelH * 2, _pointerW, _pointerH]] call solar_60th_fnc_uiSetPicture;
+
+        [_controls get "compassReadoutBg", _accent + [0.9], [_cx - _readoutW / 2, _readoutY, _readoutW, _readoutH]] call solar_60th_fnc_uiSetBox;
+        private _readout = _controls get "compassReadout";
+        _readout ctrlSetPosition [_cx - _readoutW / 2, _readoutY, _readoutW, _readoutH];
+        _readout ctrlCommit 0;
+        _readout ctrlShow true;
+    };
 
     // Ticks and labels, walking from the left edge in 5 degree steps
     private _ticks = _controls get "compassTicks";
@@ -168,30 +167,7 @@ if (_frame get "compass") then {
         _wpLabel ctrlShow true;
     };
 
-    // Centre mark and heading readout
-    private _caret = _controls get "compassCaret";
-    _caret ctrlSetBackgroundColor (_accent + [1]);
-    _caret ctrlSetPosition [_cx - pixelW, _y + _th * 0.45, 2 * pixelW, _th * 0.55 + pixelH * 3];
-    _caret ctrlCommit 0;
-    _caret ctrlShow true;
-    // Pointer: a small triangle pointing down into the tape over the centre mark
-    private _pointer = _controls get "compassPointer";
-    private _pointerH = _th * 0.3;
-    private _pointerW = _pointerH / (pixelH / pixelW);
-    _pointer ctrlSetTextColor (_accent + [1]);
-    _pointer ctrlSetPosition [_cx - _pointerW / 2, _y + pixelH * 2, _pointerW, _pointerH];
-    _pointer ctrlSetAngle [180, 0.5, 0.5];
-    _pointer ctrlCommit 0;
-    _pointer ctrlShow true;
-
-    private _readoutW = 0.06 * _s;
-    private _readoutH = 0.028 * _s;
-    private _readoutY = _y + _th + pixelH * 3;
-    private _readoutBg = _controls get "compassReadoutBg";
-    _readoutBg ctrlSetBackgroundColor (_accent + [0.9]);
-    _readoutBg ctrlSetPosition [_cx - _readoutW / 2, _readoutY, _readoutW, _readoutH];
-    _readoutBg ctrlCommit 0;
-    _readoutBg ctrlShow true;
+    // Heading readout: only rewritten when the rounded heading changes
     private _readout = _controls get "compassReadout";
     private _rounded = (round _heading) mod 360;
     if ((_readout getVariable ["solar_60th_hud_deg", -1]) != _rounded) then {
@@ -205,10 +181,8 @@ if (_frame get "compass") then {
     _readout ctrlCommit 0;
     _readout ctrlShow true;
 } else {
-    {
-        private _ctrl = _controls get _x;
-        if (_ctrl isEqualType controlNull) then {_ctrl ctrlShow false} else {{_x ctrlShow false} forEach _ctrl};
-    } forEach ((keys _controls) select {(_x find "compass") == 0});
+    (((keys _controls) select {(_x find "compass") == 0}) apply {_controls get _x}) call solar_60th_fnc_uiHide;
+    _display setVariable ["solar_60th_hud_compassStatic", []]; // redraw the static parts when it comes back
 };
 
 // Radar blips
