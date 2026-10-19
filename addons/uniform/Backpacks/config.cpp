@@ -5,6 +5,7 @@ class CfgPatches {
             "solar_60th_Backpack_MiniLR",
             "solar_60th_Backpack_DemoLR",
             "solar_60th_Backpack_ARC",
+            "solar_60th_Backpack_ARC_NoLR",
             "solar_60th_Jetpack_JT12",
             "solar_60th_Jetpack_JT12_Cadet",
             "solar_60th_Jetpack_Dawn"
@@ -72,11 +73,17 @@ class CfgVehicles {
         displayName = "[60th] Demolitions LR";
         LOAD_50LB;
     };
+    // ARC LR keeps the old class name, so saved loadouts, the arsenal kits and the ARC unit keep their radio
     class solar_60th_Backpack_ARC: wps_backpacks_backpack_arc {
         scope = 2;
         author = "Caleb";
-        displayName = "[60th] ARC Pack";
+        displayName = "[60th] ARC LR";
         LOAD_50LB;
+    };
+    // Same pack without the long-range radio
+    class solar_60th_Backpack_ARC_NoLR: solar_60th_Backpack_ARC {
+        displayName = "[60th] ARC";
+        tf_hasLRradio = 0;
     };
 
     // Billeted: JT-12 (WPS Mandalorian jetpack model), 300 fuel, heat 1.5 (overheats after ~34 s on one key, ~15 s on two)
@@ -130,10 +137,11 @@ class XtdGearModels {
             };
             class ARC {
                 label = "ARC";
-                values[] = { "ARC" };
+                values[] = { "ARC_LR", "ARC" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class ARC { label = "ARC Pack"; description = "Long-range radio"; };
+                class ARC_LR { label = "ARC LR"; description = "ARC Pack, long-range radio"; };
+                class ARC { label = "ARC"; description = "ARC Pack, no long-range radio"; };
             };
             class ARF {
                 label = "ARF";
@@ -159,7 +167,8 @@ class XtdGearInfos {
         class solar_60th_Jetpack_JT12       { model = "solar_60th_Backpacks"; Jetpacks = "JT12"; };
         class solar_60th_Jetpack_JT12_Cadet { model = "solar_60th_Backpacks"; Jetpacks = "JT12_Cadet"; };
         class solar_60th_Jetpack_Dawn       { model = "solar_60th_Backpacks"; Jetpacks = "Dawn"; };
-        class solar_60th_Backpack_ARC       { model = "solar_60th_Backpacks"; ARC = "ARC"; };
+        class solar_60th_Backpack_ARC       { model = "solar_60th_Backpacks"; ARC = "ARC_LR"; };
+        class solar_60th_Backpack_ARC_NoLR  { model = "solar_60th_Backpacks"; ARC = "ARC"; };
         class solar_60th_Backpack_MiniLR    { model = "solar_60th_Backpacks"; ARF = "MiniLR"; };
         class solar_60th_Backpack_DemoLR    { model = "solar_60th_Backpacks"; ARF = "DemoLR"; };
         class solar_60th_Backpack_Engineer  { model = "solar_60th_Backpacks"; Misc = "Engineer"; };
