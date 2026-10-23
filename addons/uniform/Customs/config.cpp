@@ -1,19 +1,23 @@
 class CfgPatches {
     class solar_60th_uniform_Customs {
-        units[] = {"solar_60th_Unit_Airborne_Dawn", "solar_60th_Unit_ARC_Violet", "solar_60th_Unit_ARC_Waffle", "solar_60th_Unit_ARC_Nik"};
+        units[] = {
+            "solar_60th_Unit_Airborne_Dawn", "solar_60th_Unit_ARC_Violet", "solar_60th_Unit_ARC_Waffle", "solar_60th_Unit_ARC_Nik", "solar_60th_Unit_ARC_Atticus",
+            "solar_60th_Unit_ARC_Vash", "solar_60th_Backpack_Engineer_Atticus"
+        };
         weapons[] = {
-            "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Cake", "solar_60th_Helmet_ARC_Atlas", "solar_60th_Helmet_ARC_Violet", "solar_60th_Helmet_ARC_Waffle", "solar_60th_Helmet_ARC_Nik", "solar_60th_Helmet_ARC_Atticus",
-            "solar_60th_Uniform_Airborne_Dawn", "solar_60th_Uniform_ARC_Violet", "solar_60th_Uniform_ARC_Waffle", "solar_60th_Uniform_ARC_Nik"
+            "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Cake", "solar_60th_Helmet_ARC_Atlas", "solar_60th_Helmet_ARC_Violet", "solar_60th_Helmet_ARC_Waffle", "solar_60th_Helmet_ARC_Nik", "solar_60th_Helmet_ARC_Atticus", "solar_60th_Helmet_ARC_Vash",
+            "solar_60th_Uniform_Airborne_Dawn", "solar_60th_Uniform_ARC_Violet", "solar_60th_Uniform_ARC_Waffle", "solar_60th_Uniform_ARC_Nik", "solar_60th_Uniform_ARC_Atticus",
+            "solar_60th_Uniform_ARC_Vash", "solar_60th_Vest_ARC_Atticus"
         };
         requiredVersion = 2.0;
         requiredAddons[] = {
             "solar_60th_uniform_Headgear_ARC", "solar_60th_uniform_Headgear_Airborne", "solar_60th_uniform_Headgear_Phase2",
-            "solar_60th_uniform_Uniforms_ARC", "solar_60th_uniform_Uniforms_Airborne"
+            "solar_60th_uniform_Uniforms_ARC", "solar_60th_uniform_Uniforms_Airborne", "solar_60th_uniform_Vests", "solar_60th_uniform_Backpacks"
         };
     };
 };
 
-// Members' custom helmets and armour, all in one place. Class names keep their old ARC/Airborne names so saved
+// Members' custom helmets, armour, vests and backpacks, all in one place. Class names keep their old ARC/Airborne names so saved
 // loadouts keep working. In the arsenal, Dawn's sit under Airborne, Atlas's under ARC and the rest under Customs.
 // Dawn's jetpack stays with the other jetpacks (Backpacks)
 
@@ -31,6 +35,8 @@ class CfgVehicles {
     // 60th units (Uniforms\ARC and Uniforms\Airborne)
     class solar_60th_Unit_ARC;
     class solar_60th_Unit_Airborne;
+    // 60th backpacks (Backpacks)
+    class solar_60th_Backpack_Engineer;
 
     // Dawn Custom
     class solar_60th_Unit_Airborne_Dawn: solar_60th_Unit_Airborne {
@@ -75,6 +81,38 @@ class CfgVehicles {
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };
+
+    // Atticus Custom
+    class solar_60th_Unit_ARC_Atticus: solar_60th_Unit_ARC {
+        displayName = "[60th] Clone (Atticus)";
+        uniformClass = "solar_60th_Uniform_ARC_Atticus";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60_uniform_upper_atticus_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60_uniform_lower_atticus_co.paa", // Lower
+            "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
+        };
+    };
+
+    // Vash Custom
+    class solar_60th_Unit_ARC_Vash: solar_60th_Unit_ARC {
+        displayName = "[60th] Clone (Vash)";
+        uniformClass = "solar_60th_Uniform_ARC_Vash";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60_uniform_upper_vash_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60_uniform_lower_vash_co.paa", // Lower
+            "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
+        };
+    };
+
+    // Backpacks
+    // Atticus Custom: the Engineer Backpack (same capacity and radio) in Atticus's textures
+    class solar_60th_Backpack_Engineer_Atticus: solar_60th_Backpack_Engineer {
+        displayName = "[60th] Engineer Backpack (Atticus)";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60th_backpack_atticus_co.paa", // Pack
+            "\z\solar_60th\addons\uniform\data\60th_backpack_accessories_atticus_co.paa" // Pouches and attachments
+        };
+    };
 };
 
 class CfgWeapons {
@@ -92,6 +130,9 @@ class CfgWeapons {
     class solar_60th_Uniform_Airborne: wps_uniforms_uniform_P2 {
         class ItemInfo;
     };
+
+    // 60th vests (Vests)
+    class solar_60th_Vest_ARC;
 
     // Helmets
     // Dawn's: the 60th Phase 2 helmet (HUD and helmet cam) in Dawn's texture, plus the Airborne extras
@@ -117,6 +158,7 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Atlas)";
+        solar_60th_slPanel = 1; // Squad Lead Panel (equipment\SquadLead)
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\data\60_helmet_arc_atlas_co.paa", 
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", 
@@ -158,6 +200,7 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Atticus)";
+        solar_60th_mineDetector = 1; // Mine Detector HUD (equipment\Engineering\Detector)
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\data\60th_helmet_arc_atticus_co.paa",
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa",
@@ -168,6 +211,14 @@ class CfgWeapons {
             "\z\wps\addons\helmets\data\arc\ARCLight.rvmat",
             "\z\solar_60th\addons\uniform\data\60_visor_red_atticus.rvmat"
         };
+    };
+
+    // Vash Custom
+    class solar_60th_Helmet_ARC_Vash: solar_60th_Helmet_ARC {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone ARC Helmet (Vash)";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_vash_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
     };
 
     // Armour   
@@ -201,9 +252,36 @@ class CfgWeapons {
         displayName = "[60th] Clone Phase 2 ARC Armour (Nik)";
         CUSTOM_UNIFORM_INFO("solar_60th_Unit_ARC_Nik");
     };
+
+    // Atticus Custom
+    class solar_60th_Uniform_ARC_Atticus: solar_60th_Uniform_ARC {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone Phase 2 ARC Armour (Atticus)";
+        CUSTOM_UNIFORM_INFO("solar_60th_Unit_ARC_Atticus");
+    };
+
+    // Vash Custom
+    class solar_60th_Uniform_ARC_Vash: solar_60th_Uniform_ARC {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone Phase 2 ARC Armour (Vash)";
+        CUSTOM_UNIFORM_INFO("solar_60th_Unit_ARC_Vash");
+    };
+
+    // Vests
+    // Atticus Custom: the ARC Vest (same protection, keeps the wrist rocket) in Atticus's textures
+    class solar_60th_Vest_ARC_Atticus: solar_60th_Vest_ARC {
+        displayName = "[60th] ARC Vest (Atticus)";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60th_arc_attachment__2_atticus_co.paa", // Top
+            "\z\solar_60th\addons\uniform\data\60th_arc_attachment__1_atticus_co.paa" // Bottom
+        };
+    };
 };
 
-// ACE Arsenal Extended: the "Helmets" and "Uniforms" entries (Headgear\config.cpp, Uniforms\config.cpp)
+// ACE Arsenal Extended: the "Helmets", "Uniforms", "Vests" and "Clone Backpacks" entries (Headgear\config.cpp,
+// Uniforms\config.cpp, Vests\config.cpp, Backpacks\config.cpp)
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_Airborne_Dawn { model = "solar_60th_Helmets"; Airborne = "Dawn"; };
@@ -213,10 +291,18 @@ class XtdGearInfos {
         class solar_60th_Helmet_ARC_Waffle    { model = "solar_60th_Helmets"; Customs = "Waffle"; };
         class solar_60th_Helmet_ARC_Nik       { model = "solar_60th_Helmets"; Customs = "Nik"; };
         class solar_60th_Helmet_ARC_Atticus   { model = "solar_60th_Helmets"; Customs = "Atticus"; };
+        class solar_60th_Helmet_ARC_Vash      { model = "solar_60th_Helmets"; Customs = "Vash"; };
 
         class solar_60th_Uniform_Airborne_Dawn { model = "solar_60th_Uniforms"; Airborne = "ABN_Dawn"; };
         class solar_60th_Uniform_ARC_Violet    { model = "solar_60th_Uniforms"; Customs = "Violet"; };
         class solar_60th_Uniform_ARC_Waffle    { model = "solar_60th_Uniforms"; Customs = "Waffle"; };
         class solar_60th_Uniform_ARC_Nik       { model = "solar_60th_Uniforms"; Customs = "Nik"; };
+        class solar_60th_Uniform_ARC_Atticus   { model = "solar_60th_Uniforms"; Customs = "Atticus"; };
+        class solar_60th_Uniform_ARC_Vash      { model = "solar_60th_Uniforms"; Customs = "Vash"; };
+
+        class solar_60th_Vest_ARC_Atticus { model = "solar_60th_Vests"; ARC = "Atticus"; };
+    };
+    class CfgVehicles {
+        class solar_60th_Backpack_Engineer_Atticus { model = "solar_60th_Backpacks"; Misc = "Engineer_Atticus"; };
     };
 };

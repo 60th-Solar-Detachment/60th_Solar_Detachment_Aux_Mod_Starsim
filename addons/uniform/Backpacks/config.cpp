@@ -153,10 +153,11 @@ class XtdGearModels {
             };
             class Misc {
                 label = "Misc";
-                values[] = { "Engineer" };
+                values[] = { "Engineer", "Engineer_Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Engineer { label = "Engineer"; description = "Engineer Backpack"; };
+                class Engineer_Atticus { label = "Engineer (Atticus)"; description = "Atticus's Engineer Backpack"; };
             };
         };
     };

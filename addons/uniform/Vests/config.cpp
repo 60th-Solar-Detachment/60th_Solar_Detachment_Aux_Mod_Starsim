@@ -160,10 +160,11 @@ class XtdGearModels {
             };
             class ARC {
                 label = "ARC";
-                values[] = { "Plating" };
+                values[] = { "Plating", "Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Plating { label = "Plating"; description = "ARC Vest, level 3 (chest, body and arms). Has the wrist rocket"; };
+                class Atticus { label = "Atticus"; description = "Atticus's ARC Vest, level 3. Has the wrist rocket"; };
             };
             class Airborne {
                 label = "Airborne";
