@@ -14,7 +14,7 @@ class XtdGearModels {
         class solar_60th_Helmets {
             label = "Helmets";
             author = "Caleb";
-            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Customs" };
+            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Customs", "Droids" };
 
             class ARC {
                 label = "ARC";
@@ -65,6 +65,14 @@ class XtdGearModels {
                 class Nik { label = "Nik"; description = "ARC Helmet (Nik)"; };
                 class Atticus { label = "Atticus"; description = "ARC Helmet (Atticus)"; };
                 class Vash { label = "Vash"; description = "ARC Helmet (Vash)"; };
+            };
+            // Members' custom droid heads (Customs folder)
+            class Droids {
+                label = "Droids";
+                values[] = { "B1_Rodeo" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class B1_Rodeo { label = "B1 (Rodeo)"; description = "Rodeo's B1 Droid Head"; };
             };
         };
 

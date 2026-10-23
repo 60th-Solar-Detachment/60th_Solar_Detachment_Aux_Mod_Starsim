@@ -14,7 +14,7 @@ class XtdGearModels {
         class solar_60th_Uniforms {
             label = "Uniforms";
             author = "Caleb";
-            options[] = { "ARC", "Airborne", "Reservist", "Customs" };
+            options[] = { "ARC", "Airborne", "Reservist", "Customs", "Droids" };
 
             class ARC {
                 label = "ARC";
@@ -56,6 +56,14 @@ class XtdGearModels {
                 class Nik { label = "Nik"; description = "Nik's Armour"; };
                 class Atticus { label = "Atticus"; description = "Atticus's Armour"; };
                 class Vash { label = "Vash"; description = "Vash's Armour"; };
+            };
+            // Members' custom droid outfits (Customs folder)
+            class Droids {
+                label = "Droids";
+                values[] = { "B1_Rodeo" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class B1_Rodeo { label = "B1 (Rodeo)"; description = "Rodeo's B1 Battle Droid"; };
             };
         };
     };

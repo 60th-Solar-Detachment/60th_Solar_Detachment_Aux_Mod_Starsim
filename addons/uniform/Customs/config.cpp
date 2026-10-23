@@ -2,24 +2,25 @@ class CfgPatches {
     class solar_60th_uniform_Customs {
         units[] = {
             "solar_60th_Unit_Airborne_Dawn", "solar_60th_Unit_ARC_Violet", "solar_60th_Unit_ARC_Waffle", "solar_60th_Unit_ARC_Nik", "solar_60th_Unit_ARC_Atticus",
-            "solar_60th_Unit_ARC_Vash", "solar_60th_Backpack_Engineer_Atticus"
+            "solar_60th_Unit_ARC_Vash", "solar_60th_Unit_B1_Rodeo", "solar_60th_Backpack_Engineer_Atticus"
         };
         weapons[] = {
-            "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Cake", "solar_60th_Helmet_ARC_Atlas", "solar_60th_Helmet_ARC_Violet", "solar_60th_Helmet_ARC_Waffle", "solar_60th_Helmet_ARC_Nik", "solar_60th_Helmet_ARC_Atticus", "solar_60th_Helmet_ARC_Vash",
+            "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Cake", "solar_60th_Helmet_ARC_Atlas", "solar_60th_Helmet_ARC_Violet", "solar_60th_Helmet_ARC_Waffle", "solar_60th_Helmet_ARC_Nik", "solar_60th_Helmet_ARC_Atticus", "solar_60th_Helmet_ARC_Vash", "solar_60th_Helmet_B1_Rodeo",
             "solar_60th_Uniform_Airborne_Dawn", "solar_60th_Uniform_ARC_Violet", "solar_60th_Uniform_ARC_Waffle", "solar_60th_Uniform_ARC_Nik", "solar_60th_Uniform_ARC_Atticus",
-            "solar_60th_Uniform_ARC_Vash", "solar_60th_Vest_ARC_Atticus"
+            "solar_60th_Uniform_ARC_Vash", "solar_60th_Uniform_B1_Rodeo", "solar_60th_Vest_ARC_Atticus"
         };
         requiredVersion = 2.0;
         requiredAddons[] = {
             "solar_60th_uniform_Headgear_ARC", "solar_60th_uniform_Headgear_Airborne", "solar_60th_uniform_Headgear_Phase2",
-            "solar_60th_uniform_Uniforms_ARC", "solar_60th_uniform_Uniforms_Airborne", "solar_60th_uniform_Vests", "solar_60th_uniform_Backpacks"
+            "solar_60th_uniform_Uniforms_ARC", "solar_60th_uniform_Uniforms_Airborne", "solar_60th_uniform_Vests", "solar_60th_uniform_Backpacks",
+            "ls_characters_droid" // Legion Studios B1 (Rodeo)
         };
     };
 };
 
 // Members' custom helmets, armour, vests and backpacks, all in one place. Class names keep their old ARC/Airborne names so saved
 // loadouts keep working. In the arsenal, Dawn's sit under Airborne, Atlas's under ARC and the rest under Customs.
-// Dawn's jetpack stays with the other jetpacks (Backpacks)
+// Dawn's jetpack stays with the other jetpacks (Backpacks). Rodeo's B1 sits under its own Droids category
 
 // The uniform item for a unit class below
 #define CUSTOM_UNIFORM_INFO(UNIT) \
@@ -37,6 +38,8 @@ class CfgVehicles {
     class solar_60th_Unit_Airborne;
     // 60th backpacks (Backpacks)
     class solar_60th_Backpack_Engineer;
+    // Legion Studios
+    class ls_droid_b1;
 
     // Dawn Custom
     class solar_60th_Unit_Airborne_Dawn: solar_60th_Unit_Airborne {
@@ -104,6 +107,22 @@ class CfgVehicles {
         };
     };
 
+    // Rodeo Custom: Legion Studios' B1 body in Rodeo's textures. The head is its own helmet (CfgWeapons below), the
+    // backpack stays LS's. Hidden from Eden and Zeus, worn through the uniform below.
+    // LS droids are OPFOR models (modelSides 0, 3), so every side is allowed here or BLUFOR players couldn't wear it
+    class solar_60th_Unit_B1_Rodeo: ls_droid_b1 {
+        scope = 1;
+        scopeCurator = 1;
+        author = "Caleb";
+        displayName = "[60th] B1 Battle Droid (Rodeo)";
+        uniformClass = "solar_60th_Uniform_B1_Rodeo";
+        modelSides[] = {0, 1, 2, 3};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60th_b1_upper_rodeo_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60th_b1_lower_rodeo_co.paa" // Lower
+        };
+    };
+
     // Backpacks
     // Atticus Custom: the Engineer Backpack (same capacity and radio) in Atticus's textures
     class solar_60th_Backpack_Engineer_Atticus: solar_60th_Backpack_Engineer {
@@ -133,6 +152,13 @@ class CfgWeapons {
 
     // 60th vests (Vests)
     class solar_60th_Vest_ARC;
+
+    // Legion Studios
+    class ls_droidHelmet_b1;
+    class ls_droidUniform_base;
+    class ls_droidUniform_b1: ls_droidUniform_base {
+        class ItemInfo;
+    };
 
     // Helmets
     // Dawn's: the 60th Phase 2 helmet (HUD and helmet cam) in Dawn's texture, plus the Airborne extras
@@ -221,6 +247,15 @@ class CfgWeapons {
         hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_vash_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
     };
 
+    // Rodeo Custom: Legion Studios' B1 head. LS paints it from the body's upper texture, so it uses Rodeo's upper
+    class solar_60th_Helmet_B1_Rodeo: ls_droidHelmet_b1 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] B1 Droid Head (Rodeo)";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60th_b1_upper_rodeo_co.paa"};
+    };
+
     // Armour   
     class solar_60th_Uniform_Airborne_Dawn: solar_60th_Uniform_Airborne {
         scope = 2;
@@ -269,6 +304,21 @@ class CfgWeapons {
         CUSTOM_UNIFORM_INFO("solar_60th_Unit_ARC_Vash");
     };
 
+    // Rodeo Custom: keeps LS's B1 uniform item (container, weight, picture), with Rodeo's textures on the ground model
+    class solar_60th_Uniform_B1_Rodeo: ls_droidUniform_b1 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] B1 Battle Droid (Rodeo)";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60th_b1_upper_rodeo_co.paa",
+            "\z\solar_60th\addons\uniform\data\60th_b1_lower_rodeo_co.paa"
+        };
+        class ItemInfo: ItemInfo {
+            uniformClass = "solar_60th_Unit_B1_Rodeo";
+        };
+    };
+
     // Vests
     // Atticus Custom: the ARC Vest (same protection, keeps the wrist rocket) in Atticus's textures
     class solar_60th_Vest_ARC_Atticus: solar_60th_Vest_ARC {
@@ -292,6 +342,7 @@ class XtdGearInfos {
         class solar_60th_Helmet_ARC_Nik       { model = "solar_60th_Helmets"; Customs = "Nik"; };
         class solar_60th_Helmet_ARC_Atticus   { model = "solar_60th_Helmets"; Customs = "Atticus"; };
         class solar_60th_Helmet_ARC_Vash      { model = "solar_60th_Helmets"; Customs = "Vash"; };
+        class solar_60th_Helmet_B1_Rodeo      { model = "solar_60th_Helmets"; Droids = "B1_Rodeo"; };
 
         class solar_60th_Uniform_Airborne_Dawn { model = "solar_60th_Uniforms"; Airborne = "ABN_Dawn"; };
         class solar_60th_Uniform_ARC_Violet    { model = "solar_60th_Uniforms"; Customs = "Violet"; };
@@ -299,6 +350,7 @@ class XtdGearInfos {
         class solar_60th_Uniform_ARC_Nik       { model = "solar_60th_Uniforms"; Customs = "Nik"; };
         class solar_60th_Uniform_ARC_Atticus   { model = "solar_60th_Uniforms"; Customs = "Atticus"; };
         class solar_60th_Uniform_ARC_Vash      { model = "solar_60th_Uniforms"; Customs = "Vash"; };
+        class solar_60th_Uniform_B1_Rodeo      { model = "solar_60th_Uniforms"; Droids = "B1_Rodeo"; };
 
         class solar_60th_Vest_ARC_Atticus { model = "solar_60th_Vests"; ARC = "Atticus"; };
     };
