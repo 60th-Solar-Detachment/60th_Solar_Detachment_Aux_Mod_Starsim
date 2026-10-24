@@ -11,7 +11,7 @@
  *          Heading-up scope with a glowing disc, a heading dial and your view cone, squad members as arrows in their
  *          fireteam colour pointing where they face, and a squad list beside it: name, SL / MED tags, distance, DOWN
  * Notify:  [NTF-SYS] STATUS, then your SR and LR radio channels (TFAR), the wrist rocket while wearing the ARC vest
- *          (READY / EMPTY, spares, fire key), then a row per entry in the helmet's
+ *          (READY / EMPTY, spares, fire key or reload key), then a row per entry in the helmet's
  *          solar_60th_hud_notify[] with a four cell meter (green, yellow, red, black) with the state in effect lit
  *          (Airborne: the airborne condition). Sits on top of the radar until moved
  * Weapon:  [WPN-SYS] <slot> ........ [ <fire mode> ]
@@ -338,8 +338,8 @@ if (solar_60th_hud_notifications) then {
         };
     };
 
-    // Wrist rocket, while wearing the ARC vest: READY or EMPTY, the spare rockets carried and the fire key.
-    // Greyed out while empty
+    // Wrist rocket, while wearing the ARC vest: READY or EMPTY, the spare rockets carried and the fire key, or the
+    // reload key while empty with a spare. Greyed out while empty
     if ([_unit] call solar_60th_fnc_hasWristRocket) then {
         private _loaded = _unit getVariable ["solar_60th_wristRocket_loaded", false];
         private _spare = {_x == "solar_60th_WristRocket_Ammo"} count (items _unit);
@@ -347,7 +347,8 @@ if (solar_60th_hud_notifications) then {
             "<t font='PuristaBold' color='%1'>%2</t><t font='PuristaMedium' color='%3'>  +%4</t>",
             [_warningHex, _textHex] select _loaded, ["EMPTY", "READY"] select _loaded, _headerHex, _spare
         ];
-        private _key = ["60th Solar Detachment", "solar_60th_wristRocket_fire"] call solar_60th_fnc_uiKeyName;
+        private _action = ["solar_60th_wristRocket_fire", "solar_60th_wristRocket_reload"] select (!_loaded && {_spare > 0});
+        private _key = ["60th Solar Detachment", _action] call solar_60th_fnc_uiKeyName;
         if (_key != "") then {
             _value = _value + format ["<t font='PuristaMedium' color='%1'>  [%2]</t>", _accent call _fnc_hex, toUpper _key];
         };
