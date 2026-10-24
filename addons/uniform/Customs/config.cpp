@@ -2,12 +2,12 @@ class CfgPatches {
     class solar_60th_uniform_Customs {
         units[] = {
             "solar_60th_Unit_Airborne_Dawn", "solar_60th_Unit_ARC_Violet", "solar_60th_Unit_ARC_Waffle", "solar_60th_Unit_ARC_Nik", "solar_60th_Unit_ARC_Atticus",
-            "solar_60th_Unit_ARC_Vash", "solar_60th_Unit_B1_Rodeo", "solar_60th_Backpack_Engineer_Atticus"
+            "solar_60th_Unit_ARC_Vash", "solar_60th_Unit_B1_Rodeo", "solar_60th_Unit_Airborne_Caleb","solar_60th_Backpack_Engineer_Atticus"
         };
         weapons[] = {
             "solar_60th_Helmet_Airborne_Dawn", "solar_60th_Helmet_Airborne_Cake", "solar_60th_Helmet_ARC_Atlas", "solar_60th_Helmet_ARC_Violet", "solar_60th_Helmet_ARC_Waffle", "solar_60th_Helmet_ARC_Nik", "solar_60th_Helmet_ARC_Atticus", "solar_60th_Helmet_ARC_Vash", "solar_60th_Helmet_B1_Rodeo",
             "solar_60th_Uniform_Airborne_Dawn", "solar_60th_Uniform_ARC_Violet", "solar_60th_Uniform_ARC_Waffle", "solar_60th_Uniform_ARC_Nik", "solar_60th_Uniform_ARC_Atticus",
-            "solar_60th_Uniform_ARC_Vash", "solar_60th_Uniform_B1_Rodeo", "solar_60th_Vest_ARC_Atticus"
+            "solar_60th_Uniform_ARC_Vash", "solar_60th_Uniform_B1_Rodeo", "solar_60th_Uniform_Airborne_Caleb","solar_60th_Vest_ARC_Atticus"
         };
         requiredVersion = 2.0;
         requiredAddons[] = {
@@ -48,6 +48,17 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\data\60_uniform_upper_dawn_co.paa", // Upper
             "\z\solar_60th\addons\uniform\data\60_uniform_lower_dawn_co.paa", // Lower
+            "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
+        };
+    };
+
+    // Caleb Custom
+    class solar_60th_Unit_Airborne_Caleb: solar_60th_Unit_Airborne {
+        displayName = "[60th] Clone (Caleb)";
+        uniformClass = "solar_60th_Uniform_Airborne_Caleb";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\data\60_uniform_upper_caleb_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\data\60_uniform_lower_caleb_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -264,6 +275,14 @@ class CfgWeapons {
         CUSTOM_UNIFORM_INFO("solar_60th_Unit_Airborne_Dawn");
     };
 
+    // Caleb Custom
+    class solar_60th_Uniform_Airborne_Caleb: solar_60th_Uniform_Airborne {
+        scope = 2;
+        scopeArsenal = 2;
+        displayName = "[60th] Clone Airborne Armour (Caleb)";
+        CUSTOM_UNIFORM_INFO("solar_60th_Unit_Airborne_Caleb");
+    };
+
     // Violet Custom
     class solar_60th_Uniform_ARC_Violet: solar_60th_Uniform_ARC {
         scope = 2;
@@ -350,6 +369,7 @@ class XtdGearInfos {
         class solar_60th_Uniform_ARC_Nik       { model = "solar_60th_Uniforms"; Customs = "Nik"; };
         class solar_60th_Uniform_ARC_Atticus   { model = "solar_60th_Uniforms"; Customs = "Atticus"; };
         class solar_60th_Uniform_ARC_Vash      { model = "solar_60th_Uniforms"; Customs = "Vash"; };
+        class solar_60th_Uniform_Airborne_Caleb { model = "solar_60th_Uniforms"; Customs = "Caleb"; };
         class solar_60th_Uniform_B1_Rodeo      { model = "solar_60th_Uniforms"; Droids = "B1_Rodeo"; };
 
         class solar_60th_Vest_ARC_Atticus { model = "solar_60th_Vests"; ARC = "Atticus"; };
