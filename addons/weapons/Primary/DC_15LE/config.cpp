@@ -3,15 +3,15 @@ class CfgPatches {
         units[] = {};
         weapons[] = {"solar_60th_DC15LE"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"mti_armoury_weapons_dc15le"};
+        requiredAddons[] = {"rri_armoury_weapons_dc15le"};
     };
 };
 
 class CfgWeapons {
-    // MokTech Industries Armoury (SOB)
-    class mti_armoury_weapon_DC15LE;
+    // Rowdy Rodent Industries Armoury (SOB)
+    class rri_armoury_weapon_DC15LE;
 
-    class solar_60th_DC15LE: mti_armoury_weapon_DC15LE {
+    class solar_60th_DC15LE: rri_armoury_weapon_DC15LE {
         scope = 2;
         scopeArsenal = 2;
         baseWeapon = "solar_60th_DC15LE";

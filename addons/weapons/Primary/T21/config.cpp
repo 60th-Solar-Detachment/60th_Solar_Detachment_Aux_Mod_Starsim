@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {"solar_60th_T21"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"SFA_Weapons_N", "mti_armoury_weapons_core"};
+        requiredAddons[] = {"SFA_Weapons_N", "rri_armoury_weapons_core"};
     };
 };
 
@@ -44,13 +44,13 @@ class CfgWeapons {
         class medium: medium {
             autoFire = 1;
         };
-        // Scopes: SOB (MokTech) Holo-MRCO, Holo-MRD and Holo-RCO in blue, green and red, in place of SFA's holosight
+        // Scopes: SOB (RRI) Holo-MRCO, Holo-MRD and Holo-RCO in blue, green and red, in place of SFA's holosight
         class WeaponSlotsInfo: WeaponSlotsInfo {
             class CowsSlot: CowsSlot {
                 compatibleItems[] = {
-                    "mti_armoury_weapons_core_HMRCO_Blue", "mti_armoury_weapons_core_HMRCO_Green", "mti_armoury_weapons_core_HMRCO_Red",
-                    "mti_armoury_weapons_core_HMRD_Blue", "mti_armoury_weapons_core_HMRD_Green", "mti_armoury_weapons_core_HMRD_Red",
-                    "mti_armoury_weapons_core_HRCO_Blue", "mti_armoury_weapons_core_HRCO_Green", "mti_armoury_weapons_core_HRCO_Red"
+                    "rri_armoury_weapons_core_HMRCO_Blue", "rri_armoury_weapons_core_HMRCO_Green", "rri_armoury_weapons_core_HMRCO_Red",
+                    "rri_armoury_weapons_core_HMRD_Blue", "rri_armoury_weapons_core_HMRD_Green", "rri_armoury_weapons_core_HMRD_Red",
+                    "rri_armoury_weapons_core_HRCO_Blue", "rri_armoury_weapons_core_HRCO_Green", "rri_armoury_weapons_core_HRCO_Red"
                 };
             };
         };
