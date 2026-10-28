@@ -17,6 +17,7 @@ if (!hasInterface) exitWith {};
     params ["_unit"];
     if (!local _unit) exitWith {};
     _unit setVariable ["solar_60th_wristRocket_loaded", false];
+    _unit setVariable ["solar_60th_wristRocket_round", "solar_60th_WristRocket_Ammo"];
     _unit setVariable ["solar_60th_wristRocket_autoLoaded", false];
     [_unit] call solar_60th_fnc_wristRocketAutoLoad;
 }] call CBA_fnc_addClassEventHandler;
@@ -24,7 +25,7 @@ if (!hasInterface) exitWith {};
 [
     "60th Solar Detachment",
     "solar_60th_wristRocket_fire",
-    ["Fire Wrist Rocket", "Fires the loaded wrist rocket (ARC vest only)"],
+    ["Fire Wrist Launcher", "Fires whatever the wrist launcher has loaded, rocket or grapple hook (ARC vest only)"],
     {
         private _unit = call CBA_fnc_currentUnit;
 
@@ -39,11 +40,11 @@ if (!hasInterface) exitWith {};
     [0x13, [false, true, false]] // Ctrl+R
 ] call CBA_fnc_addKeybind;
 
-// Same as ACE self-interaction > Equipment > Load Wrist Rocket: one Wrist Rocket Ammo from the inventory, 3 s bar
+// Same as the ACE self-interaction > Equipment load actions (3 s bar), and swaps round type while loaded
 [
     "60th Solar Detachment",
     "solar_60th_wristRocket_reload",
-    ["Reload Wrist Rocket", "Loads a Wrist Rocket Ammo from your inventory (ARC vest only)"],
+    ["Reload / Swap Wrist Launcher", "Loads a round from your inventory, or swaps to the next kind you carry, like the grapple hook (ARC vest only)"],
     {
         private _unit = call CBA_fnc_currentUnit;
 
@@ -51,16 +52,7 @@ if (!hasInterface) exitWith {};
         if !([_unit] call solar_60th_fnc_hasWristRocket) exitWith {false};
         if (!alive _unit || {_unit getVariable ["ACE_isUnconscious", false]}) exitWith {false};
 
-        if (_unit getVariable ["solar_60th_wristRocket_loaded", false]) exitWith {
-            ["Wrist rocket already loaded"] call ace_common_fnc_displayTextStructured;
-            true
-        };
-        if !("solar_60th_WristRocket_Ammo" in (items _unit)) exitWith {
-            ["No Wrist Rocket Ammo"] call ace_common_fnc_displayTextStructured;
-            true
-        };
-
-        [_unit] call solar_60th_fnc_wristRocketLoad;
+        [_unit] call solar_60th_fnc_wristRocketReload;
         true
     },
     "",

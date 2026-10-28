@@ -338,21 +338,25 @@ if (solar_60th_hud_notifications) then {
         };
     };
 
-    // Wrist rocket, while wearing the ARC vest: READY or EMPTY, the spare rockets carried and the fire key, or the
-    // reload key while empty with a spare. Greyed out while empty
+    // Wrist launcher, while wearing the ARC vest: labelled with the round in it (RKT, GRP), READY or EMPTY, the spares
+    // of that round carried and the fire key, or the reload key while empty with any round to load. Greyed out while
+    // empty
     if ([_unit] call solar_60th_fnc_hasWristRocket) then {
         private _loaded = _unit getVariable ["solar_60th_wristRocket_loaded", false];
-        private _spare = {_x == "solar_60th_WristRocket_Ammo"} count (items _unit);
+        private _round = _unit getVariable ["solar_60th_wristRocket_round", "solar_60th_WristRocket_Ammo"];
+        private _items = items _unit;
+        private _spare = {_x == _round} count _items;
         private _value = format [
             "<t font='PuristaBold' color='%1'>%2</t><t font='PuristaMedium' color='%3'>  +%4</t>",
             [_warningHex, _textHex] select _loaded, ["EMPTY", "READY"] select _loaded, _headerHex, _spare
         ];
-        private _action = ["solar_60th_wristRocket_fire", "solar_60th_wristRocket_reload"] select (!_loaded && {_spare > 0});
+        private _canLoad = !_loaded && {(call solar_60th_fnc_wristRocketRounds) findIf {_x in _items} >= 0};
+        private _action = ["solar_60th_wristRocket_fire", "solar_60th_wristRocket_reload"] select _canLoad;
         private _key = ["60th Solar Detachment", _action] call solar_60th_fnc_uiKeyName;
         if (_key != "") then {
             _value = _value + format ["<t font='PuristaMedium' color='%1'>  [%2]</t>", _accent call _fnc_hex, toUpper _key];
         };
-        _rows pushBack ["wristRocket", "RKT", -1, _value, !_loaded, ""];
+        _rows pushBack ["wristRocket", getText (configFile >> "CfgWeapons" >> _round >> "solar_60th_wristRocket_hudName"), -1, _value, !_loaded, ""];
     };
 
     {

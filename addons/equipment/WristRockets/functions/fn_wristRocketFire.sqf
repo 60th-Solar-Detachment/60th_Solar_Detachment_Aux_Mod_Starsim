@@ -1,6 +1,7 @@
 /*
- * Fires the loaded wrist rocket where the unit is looking.
- * Fires our micro-rocket (solar_60th_R_WristRocket) with a grenade launcher thump.
+ * Fires the loaded wrist launcher round where the unit is looking, with a grenade launcher thump.
+ * The round's item config says what flies (solar_60th_wristRocket_projectile, at solar_60th_wristRocket_speed) and
+ * what runs once it's out (solar_60th_wristRocket_onFired, e.g. the grapple hook tracking where it lands).
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -11,7 +12,7 @@
 params ["_unit"];
 
 if !(_unit getVariable ["solar_60th_wristRocket_loaded", false]) exitWith {
-    ["Wrist rocket not loaded"] call ace_common_fnc_displayTextStructured;
+    ["Wrist launcher not loaded"] call ace_common_fnc_displayTextStructured;
     false
 };
 
@@ -22,15 +23,17 @@ if (!ace_common_isReloading && {!isSwitchingWeapon _unit} && {stance _unit != "P
     [_unit, "GesturePoint", 1] call ace_common_fnc_doGesture;
 };
 
-// Give the unit a little time to point their arm out before firing the rocket
+// Give the unit a little time to point their arm out before firing
 [{
     params ["_unit"];
 
-    // Dont fire if the unit is dead or unconscious. Knocked out mid-draw, the rocket stays loaded
+    // Dont fire if the unit is dead or unconscious. Knocked out mid-draw, the round stays loaded
     if (!alive _unit) exitWith {};
     if (_unit getVariable ["ACE_isUnconscious", false]) exitWith {
         _unit setVariable ["solar_60th_wristRocket_loaded", true];
     };
+
+    private _round = configFile >> "CfgWeapons" >> (_unit getVariable ["solar_60th_wristRocket_round", "solar_60th_WristRocket_Ammo"]);
 
     // Spawn just in front of the unit's face so it doesn't collide with the unit
     private _dir = getCameraViewDirection _unit;
@@ -42,17 +45,21 @@ if (!ace_common_isReloading && {!isSwitchingWeapon _unit} && {stance _unit != "P
     private _side = _dir vectorCrossProduct _worldUp;
     private _up = vectorNormalized (_side vectorCrossProduct _dir);
 
-    private _rocket = createVehicle ["solar_60th_R_WristRocket", [0, 0, 0], [], 0, "CAN_COLLIDE"];
-    _rocket setPosASL _pos;
-    _rocket setVectorDirAndUp [_dir, _up];
-    _rocket setVelocity (_dir vectorMultiply 100);
+    private _projectile = createVehicle [getText (_round >> "solar_60th_wristRocket_projectile"), [0, 0, 0], [], 0, "CAN_COLLIDE"];
+    _projectile setPosASL _pos;
+    _projectile setVectorDirAndUp [_dir, _up];
+    _projectile setVelocity (_dir vectorMultiply getNumber (_round >> "solar_60th_wristRocket_speed"));
 
     // Credit kills and damage to the shooter (setShotParents only works on the server)
-    [_rocket, [_unit, _unit]] remoteExecCall ["setShotParents", 2];
+    [_projectile, [_unit, _unit]] remoteExecCall ["setShotParents", 2];
+
+    private _onFired = getText (_round >> "solar_60th_wristRocket_onFired");
+    if (_onFired != "") then {
+        [_unit, _projectile] call (missionNamespace getVariable [_onFired, {}]);
+    };
 
     // Launch sound, heard by everyone in 150m radius. The vanilla UGL thump, same as 3AS's own wrist launcher
     playSound3D ["A3\Sounds_F\weapons\Grenades\ugl_shot_1.wss", _unit, false, eyePos _unit, 2, 1, 150];
 }, [_unit], 0.35] call CBA_fnc_waitAndExecute;
 
 true
-
