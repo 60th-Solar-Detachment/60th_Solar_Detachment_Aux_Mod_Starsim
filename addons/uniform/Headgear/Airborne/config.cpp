@@ -18,6 +18,8 @@ class CfgWeapons {
         author = "Caleb";
         displayName = "[60th] Clone Airborne Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every Airborne helmet inherits it
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2Airborne.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
         solar_60th_hud_notify[] = {"airborne"}; // HUD Notifications panel rows: airborne condition set on the Squad Lead Panel
     };
 

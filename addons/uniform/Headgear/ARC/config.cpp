@@ -18,6 +18,8 @@ class CfgWeapons {
         author = "Caleb";
         displayName = "[60th] Clone ARC Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARC helmet inherits it
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat", "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
     };
 
     class solar_60th_Helmet_ARC_Base: solar_60th_Helmet_ARC {

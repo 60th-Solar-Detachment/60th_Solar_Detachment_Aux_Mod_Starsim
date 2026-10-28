@@ -28,6 +28,8 @@ class CfgVehicles {
         scopeCurator = 1;
         author = "Caleb";
         displayName = "[60th] Clone (Airborne)";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat"};
     };
     class solar_60th_Unit_Airborne_Base: solar_60th_Unit_Airborne {
         uniformClass = "solar_60th_Uniform_Airborne_Base";

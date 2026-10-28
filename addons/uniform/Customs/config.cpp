@@ -202,8 +202,8 @@ class CfgWeapons {
             "#(argb,8,8,3)color(1,0.349,0,1,co)"
         };
         hiddenSelectionsMaterials[] = {
-            "\z\wps\addons\helmets\data\arc\Phase2ARC.rvmat",
-            "\z\wps\addons\helmets\data\arc\ARCLight.rvmat",
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat",
+            "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat",
             "\z\solar_60th\addons\uniform\data\60_visor_orange_atlas.rvmat"
         };
     };
@@ -244,8 +244,8 @@ class CfgWeapons {
             "#(argb,8,8,3)color(0.20784314,0.023529412,0.011764706,1,co)"
         };
         hiddenSelectionsMaterials[] = {
-            "\z\wps\addons\helmets\data\arc\Phase2ARC.rvmat",
-            "\z\wps\addons\helmets\data\arc\ARCLight.rvmat",
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat",
+            "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat",
             "\z\solar_60th\addons\uniform\data\60_visor_red_atticus.rvmat"
         };
     };

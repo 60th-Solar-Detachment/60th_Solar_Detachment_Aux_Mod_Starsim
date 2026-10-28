@@ -83,6 +83,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] ARC Vest";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\ARCVestTop.rvmat", "\z\solar_60th\addons\uniform\data\thermal\ARCVestBottom.rvmat"};
         VEST_INFO(LEVEL_3);
     };
     // Level 2 - ARF
@@ -91,6 +93,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] ARF Vest";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\ARFVest.rvmat"};
         VEST_INFO(LEVEL_2);
     };
     // Level 2 - Modular (ARF)
@@ -99,6 +103,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Modular Vest";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\MWVest.rvmat"};
         VEST_INFO(LEVEL_2);
     };
     // Level 1 - Tank Crew
@@ -107,6 +113,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Tank Crew Vest";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\TankCrewVest.rvmat"};
         VEST_INFO(LEVEL_1);
     };
     // Level 1 - Squad Lead (Airborne)
@@ -115,6 +123,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Squad Lead Vest";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\TeamLeadVest.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Kama.rvmat"};
         VEST_INFO(LEVEL_1);
     };
     // Level 1 - Airborne
@@ -123,6 +133,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Airborne Vest 1";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\AirborneVest.rvmat"};
         VEST_INFO(LEVEL_1);
     };
     class solar_60th_Vest_Airborne2: wps_vests_vest_AirB2 {
@@ -130,6 +142,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Airborne Vest 2";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\AirborneVest.rvmat"};
         VEST_INFO(LEVEL_1);
     };
     class solar_60th_Vest_Airborne3: wps_vests_vest_AirB3 {
@@ -137,6 +151,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Airborne Vest 3";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\AirborneVest3.rvmat"};
         VEST_INFO(LEVEL_1);
     };
 };
