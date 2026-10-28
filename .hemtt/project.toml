@@ -6,7 +6,7 @@ mainprefix = "z"
 [version]
 major = 1
 minor = 6
-patch = 2
+patch = 6
 build = 0
 git_hash = 0
 
@@ -20,8 +20,6 @@ workshop = [
     "2939850574", # Indecisive Armoury - Star Wars (IDA:SW)
     "2522638637", # ACE3 Arsenal Extended - Core
     "1940589429", # Just Like The Simulations - The Great War (JLTS)
-    "2853198944", # SOB Armoury
-    "2853193856", # SOB Core
     "2447965207", # CZA
     "1779063631", # ZE
     "2387297579", # ZA
@@ -34,6 +32,15 @@ workshop = [
     "3020930712", # StarForge Armory
     "3804661268", # ACE Loadout Organizer
     "2791403093", # Better Inventory
+    "3820531993", # Rowdy Rodent Industries - Core (BPR backpack rocket)
+    "3827764330", # Rowdy Rodent Industries - Armoury (BPR AT rocket item)
+]
+
+# Default mods plus House Kandosii, for testing KND compatibility (hemtt launch knd)
+[hemtt.launch.knd]
+extends = "default"
+workshop = [
+    "2743998048", # House Kandosii Aux Mod
 ]
 
 [files]

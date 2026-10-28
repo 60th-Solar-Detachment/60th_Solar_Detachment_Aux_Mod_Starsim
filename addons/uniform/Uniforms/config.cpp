@@ -14,7 +14,7 @@ class XtdGearModels {
         class solar_60th_Uniforms {
             label = "Uniforms";
             author = "Caleb";
-            options[] = { "ARC", "Airborne", "Reservist", "Customs" };
+            options[] = { "ARC", "Airborne", "Reservist", "Customs", "Droids" };
 
             class ARC {
                 label = "ARC";
@@ -48,12 +48,23 @@ class XtdGearModels {
             // Members' custom armour (Customs folder). Dawn's sits under Airborne
             class Customs {
                 label = "Customs";
-                values[] = { "Violet", "Waffle", "Nik" };
+                values[] = { "Violet", "Waffle", "Nik", "Atticus", "Vash", "Caleb" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Violet { label = "Violet"; description = "Violet's Armour"; };
                 class Waffle { label = "Waffle"; description = "Waffle's Armour"; };
                 class Nik { label = "Nik"; description = "Nik's Armour"; };
+                class Atticus { label = "Atticus"; description = "Atticus's Armour"; };
+                class Vash { label = "Vash"; description = "Vash's Armour"; };
+                class Caleb { label = "Caleb"; description = "Caleb's Armour (Airborne)"; };
+            };
+            // Members' custom droid outfits (Customs folder)
+            class Droids {
+                label = "Droids";
+                values[] = { "B1_Rodeo" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class B1_Rodeo { label = "B1 (Rodeo)"; description = "Rodeo's B1 Battle Droid"; };
             };
         };
     };

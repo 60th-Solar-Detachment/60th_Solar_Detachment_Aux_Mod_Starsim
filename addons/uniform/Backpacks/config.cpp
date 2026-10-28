@@ -19,6 +19,8 @@ class CfgPatches {
 // Jenna's Jetpacks flight model, every Jenna value set.
 // FUEL = tank size, HEAT = heat per key per second (overheat is at 40).
 // The WPS jetpack models have no exhaust points, so Jenna puts its sparks and smoke on the trooper's back instead
+// knd_isHeavyJetpack: House Kandosii Aux Mod blocks jetpacks while carrying a launcher whose magazines hold more than
+// one shot (the PLX-1) unless the pack is a heavy one. Does nothing without KND
 #define JEN_JETPACK(FUEL,HEAT) \
     jen_jetpacks_core_isJetpack = 1; \
     jen_jetpacks_core_fuelCapacity = FUEL; \
@@ -29,7 +31,8 @@ class CfgPatches {
     jen_jetpacks_core_drag = 3; \
     jen_jetpacks_core_ascensionCoef = 0.9; \
     jen_jetpacks_core_jumpCoef = 1; \
-    jen_jetpacks_core_strafeCoef = 1
+    jen_jetpacks_core_strafeCoef = 1; \
+    knd_isHeavyJetpack = 1
 
 // 50 lb capacity (maximumLoad is in 0.1 lb units)
 #define LOAD_50LB maximumLoad = 500
@@ -153,10 +156,11 @@ class XtdGearModels {
             };
             class Misc {
                 label = "Misc";
-                values[] = { "Engineer" };
+                values[] = { "Engineer", "Engineer_Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Engineer { label = "Engineer"; description = "Engineer Backpack"; };
+                class Engineer_Atticus { label = "Engineer (Atticus)"; description = "Atticus's Engineer Backpack"; };
             };
         };
     };

@@ -3,20 +3,20 @@ class CfgPatches {
         units[] = {};
         weapons[] = {"solar_60th_DC15A", "solar_60th_DC15A_GL"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"3AS_Weapons_Republic_DC15A", "mti_armoury_weapons_dc15a"};
+        requiredAddons[] = {"3AS_Weapons_Republic_DC15A", "rri_armoury_weapons_dc15a"};
     };
 };
 
 class CfgWeapons {
-    // 3AS (GL) and MokTech Industries Armoury (rifle)
-    class mti_armoury_weapon_DC15A;
+    // 3AS (GL) and Rowdy Rodent Industries Armoury (rifle)
+    class rri_armoury_weapon_DC15A;
     class 3AS_DC15A_Base_F;
     class 3AS_DC15A_GL: 3AS_DC15A_Base_F {
         class GL_3GL_F;
     };
 
-    // MokTech's DC-15A: its own 60 round cells, single and burst, and a stun muzzle
-    class solar_60th_DC15A: mti_armoury_weapon_DC15A {
+    // RRI's DC-15A: its own 60 round cells, single and burst, and a stun muzzle
+    class solar_60th_DC15A: rri_armoury_weapon_DC15A {
         scope = 2;
         scopeArsenal = 2;
         baseWeapon = "solar_60th_DC15A";

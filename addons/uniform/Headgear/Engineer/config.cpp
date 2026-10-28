@@ -18,6 +18,8 @@ class CfgWeapons {
         author = "Caleb";
         displayName = "[60th] Clone Engineer Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every Engineer helmet inherits it
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Engineer.rvmat", "\z\solar_60th\addons\uniform\data\thermal\EngineerLight.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
     };
 
     // WPS texture until ours come in

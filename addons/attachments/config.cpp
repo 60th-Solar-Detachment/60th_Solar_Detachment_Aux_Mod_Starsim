@@ -20,41 +20,41 @@ class CfgPatches {
             "solar_60th_weapons_DC_15X",
             "3AS_Weapons_ACC",
             "3AS_Weapons_Imperial",
-            "mti_armoury_weapons_core",
-            "mti_armoury_weapons_dc15a",
-            "mti_armoury_weapons_dc15le",
+            "rri_armoury_weapons_core",
+            "rri_armoury_weapons_dc15a",
+            "rri_armoury_weapons_dc15le",
             "solar_60th_weapons_DC_15LE"
         };
     };
 };
 
 // Optics (CowsSlot), per weapon. The Firepuncher, Scattergun and Z-6 take none
-// SOB (MokTech) Holo-MRCO, Holo-MRD and Holo-RCO, each in blue, green and red
-#define OPTICS_SOB mti_armoury_weapons_core_HMRCO_Blue = 1; \
-    mti_armoury_weapons_core_HMRCO_Green = 1; \
-    mti_armoury_weapons_core_HMRCO_Red = 1; \
-    mti_armoury_weapons_core_HMRD_Blue = 1; \
-    mti_armoury_weapons_core_HMRD_Green = 1; \
-    mti_armoury_weapons_core_HMRD_Red = 1; \
-    mti_armoury_weapons_core_HRCO_Blue = 1; \
-    mti_armoury_weapons_core_HRCO_Green = 1; \
-    mti_armoury_weapons_core_HRCO_Red = 1
+// SOB (RRI) Holo-MRCO, Holo-MRD and Holo-RCO, each in blue, green and red
+#define OPTICS_SOB rri_armoury_weapons_core_HMRCO_Blue = 1; \
+    rri_armoury_weapons_core_HMRCO_Green = 1; \
+    rri_armoury_weapons_core_HMRCO_Red = 1; \
+    rri_armoury_weapons_core_HMRD_Blue = 1; \
+    rri_armoury_weapons_core_HMRD_Green = 1; \
+    rri_armoury_weapons_core_HMRD_Red = 1; \
+    rri_armoury_weapons_core_HRCO_Blue = 1; \
+    rri_armoury_weapons_core_HRCO_Green = 1; \
+    rri_armoury_weapons_core_HRCO_Red = 1
 
-// SOB (MokTech) Holosight, blue, green and red
-#define OPTICS_SOB_HOLOSIGHT mti_armoury_weapons_core_Holo_Blue = 1; \
-    mti_armoury_weapons_core_Holo_Green = 1; \
-    mti_armoury_weapons_core_Holo_Red = 1
+// SOB (RRI) Holosight, blue, green and red
+#define OPTICS_SOB_HOLOSIGHT rri_armoury_weapons_core_Holo_Blue = 1; \
+    rri_armoury_weapons_core_Holo_Green = 1; \
+    rri_armoury_weapons_core_Holo_Red = 1
 
-// SOB (MokTech) Holo-DMS, blue, green and red
-#define OPTICS_SOB_HDMS mti_armoury_weapons_core_HDMS_Blue = 1; \
-    mti_armoury_weapons_core_HDMS_Green = 1; \
-    mti_armoury_weapons_core_HDMS_Red = 1
+// SOB (RRI) Holo-DMS, blue, green and red
+#define OPTICS_SOB_HDMS rri_armoury_weapons_core_HDMS_Blue = 1; \
+    rri_armoury_weapons_core_HDMS_Green = 1; \
+    rri_armoury_weapons_core_HDMS_Red = 1
 
 // DC-15S, DP-23: SOB scopes only
 #define OPTICS_DC15S OPTICS_SOB
 #define OPTICS_DP23 OPTICS_SOB
 
-// DC-15A (MokTech's): its own SOB sights plus the DC-15L scope
+// DC-15A (RRI's): its own SOB sights plus the DC-15L scope
 #define OPTICS_DC15A OPTICS_SOB; \
     OPTICS_SOB_HOLOSIGHT; \
     3AS_optic_DC15L_F = 1
@@ -88,7 +88,7 @@ class CfgPatches {
     3AS_optic_DC15X_F = 1; \
     OPTICS_SOB_HDMS
 
-// DC-15X: Imperial Marksman, VK38X and DC-15X scopes plus the SOB Holo-DMS. The DC-15LE keeps MokTech's own list
+// DC-15X: Imperial Marksman, VK38X and DC-15X scopes plus the SOB Holo-DMS. The DC-15LE keeps RRI's own list
 #define OPTICS_DC15X 3AS_Imp_Optic_4 = 1; \
     3AS_optic_VK38X_F = 1; \
     3AS_optic_DC15X_F = 1; \
@@ -101,8 +101,8 @@ class CfgPatches {
 // Firepuncher and DC-15L don't get the DC17S muzzle
 #define MUZZLES_NO_DC17S 3AS_muzzle_DC15LE_F = 1
 
-// DC-15LE (MokTech's): the two muzzles it came with plus the DC17S suppressor
-#define MUZZLES_DC15LE mti_armoury_weapons_dc15le_DC15LE_muzzle = 1; \
+// DC-15LE (RRI's): the two muzzles it came with plus the DC17S suppressor
+#define MUZZLES_DC15LE rri_armoury_weapons_dc15le_DC15LE_muzzle = 1; \
     3AS_muzzle_DC15LE_F = 1; \
     solar_60th_muzzle_DC17S_Suppressor = 1
 
@@ -120,7 +120,7 @@ class CfgPatches {
 
 // Every mode each rifle lists in modes[], AI ranged modes included
 #define QUIET_DC15A QUIET(Single); QUIET(single_medium_optics1); QUIET(single_far_optics2)
-#define QUIET_MTI_DC15A QUIET(Single); QUIET(Burst)
+#define QUIET_RRI_DC15A QUIET(Single); QUIET(Burst)
 #define QUIET_DC15S QUIET(FullAuto); QUIET(Single); QUIET(single_medium_optics1); QUIET(single_far_optics2)
 #define QUIET_WESTAR QUIET(Single); QUIET(Burst); QUIET(FullAuto)
 #define QUIET_DP23 QUIET(Single); QUIET(Single_close); QUIET(Single_far)
@@ -130,7 +130,7 @@ class CfgPatches {
 
 // Forward declarations of each rifle's slots and modes
 #define DECL_DC15A class WeaponSlotsInfo; class Single; class single_medium_optics1; class single_far_optics2
-#define DECL_MTI_DC15A class WeaponSlotsInfo; class Single; class Burst
+#define DECL_RRI_DC15A class WeaponSlotsInfo; class Single; class Burst
 #define DECL_DC15S class WeaponSlotsInfo; class FullAuto; class Single; class single_medium_optics1; class single_far_optics2
 #define DECL_WESTAR class WeaponSlotsInfo; class Single; class Burst; class FullAuto
 #define DECL_DP23 class WeaponSlotsInfo; class Single; class Single_close; class Single_far
@@ -242,7 +242,7 @@ class CfgWeapons {
     // 3AS
     class 3AS_muzzle_DC17S_F: ItemCore { class ItemInfo; };
     class 3AS_DC15A_Base_F;
-    class 3AS_DC15A_F: 3AS_DC15A_Base_F {}; // MokTech's DC-15A builds on it
+    class 3AS_DC15A_F: 3AS_DC15A_Base_F {}; // RRI's DC-15A builds on it
     class 3AS_DC15A_GL: 3AS_DC15A_Base_F { DECL_DC15A; };
     class 3AS_DC15S_Base_F;
     class 3AS_DC15S_F: 3AS_DC15S_Base_F { DECL_DC15S; };
@@ -288,16 +288,16 @@ class CfgWeapons {
     // Legion Studios
     class ls_weapon_firepuncher_base;
     class ls_weapon_firepuncher: ls_weapon_firepuncher_base { class WeaponSlotsInfo; };
-    // MokTech Industries Armoury
-    class mti_armoury_weapon_DC15A: 3AS_DC15A_F { DECL_MTI_DC15A; };
-    class mti_armoury_weapon_DC15LE: 3AS_DC15A_F { class WeaponSlotsInfo; class Single; };
+    // Rowdy Rodent Industries Armoury
+    class rri_armoury_weapon_DC15A: 3AS_DC15A_F { DECL_RRI_DC15A; };
+    class rri_armoury_weapon_DC15LE: 3AS_DC15A_F { class WeaponSlotsInfo; class Single; };
     // Indecisive Armoury
     class IDA_Z6: arifle_MX_Base_F { class WeaponSlotsInfo; };
 
     // Base
-    class solar_60th_DC15A: mti_armoury_weapon_DC15A {
+    class solar_60th_DC15A: rri_armoury_weapon_DC15A {
         SLOTS(OPTICS_DC15A,MUZZLES,BIPODS);
-        QUIET_MTI_DC15A;
+        QUIET_RRI_DC15A;
     };
     class solar_60th_DC15S: 3AS_DC15S_F {
         SLOTS(OPTICS_DC15S,MUZZLES,BIPODS);
@@ -361,8 +361,8 @@ class CfgWeapons {
         SLOTS(OPTICS_DC15L,MUZZLES_NO_DC17S,BIPODS);
         QUIET_DC15L;
     };
-    // Marksman (MokTech's DC-15LE): its own scopes, the DC17S suppressor added to its muzzles
-    class solar_60th_DC15LE: mti_armoury_weapon_DC15LE {
+    // Marksman (RRI's DC-15LE): its own scopes, the DC17S suppressor added to its muzzles
+    class solar_60th_DC15LE: rri_armoury_weapon_DC15LE {
         class WeaponSlotsInfo: WeaponSlotsInfo {
             class MuzzleSlot: MuzzleSlot {
                 class compatibleItems {

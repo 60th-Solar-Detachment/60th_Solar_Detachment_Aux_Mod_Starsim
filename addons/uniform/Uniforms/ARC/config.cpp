@@ -28,6 +28,8 @@ class CfgVehicles {
         scopeCurator = 1;
         author = "Caleb";
         displayName = "[60th] Clone (ARC)";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUpper.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorLower.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat"};
     };
     class solar_60th_Unit_ARC_Base: solar_60th_Unit_ARC {
         uniformClass = "solar_60th_Uniform_ARC_Base";

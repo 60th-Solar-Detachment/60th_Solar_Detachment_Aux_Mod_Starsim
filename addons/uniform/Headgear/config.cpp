@@ -14,7 +14,7 @@ class XtdGearModels {
         class solar_60th_Helmets {
             label = "Helmets";
             author = "Caleb";
-            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Customs" };
+            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Customs", "Droids" };
 
             class ARC {
                 label = "ARC";
@@ -56,7 +56,7 @@ class XtdGearModels {
             // Members' custom helmets (Customs folder). Dawn's sits under Airborne, Atlas's under ARC
             class Customs {
                 label = "Customs";
-                values[] = { "Cake", "Violet", "Waffle", "Nik", "Atticus" };
+                values[] = { "Cake", "Violet", "Waffle", "Nik", "Atticus", "Vash" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Cake { label = "Cake"; description = "Airborne Helmet (Cake)"; };
@@ -64,6 +64,15 @@ class XtdGearModels {
                 class Waffle { label = "Waffle"; description = "ARC Helmet (Waffle)"; };
                 class Nik { label = "Nik"; description = "ARC Helmet (Nik)"; };
                 class Atticus { label = "Atticus"; description = "ARC Helmet (Atticus)"; };
+                class Vash { label = "Vash"; description = "ARC Helmet (Vash)"; };
+            };
+            // Members' custom droid heads (Customs folder)
+            class Droids {
+                label = "Droids";
+                values[] = { "B1_Rodeo" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class B1_Rodeo { label = "B1 (Rodeo)"; description = "Rodeo's B1 Droid Head"; };
             };
         };
 

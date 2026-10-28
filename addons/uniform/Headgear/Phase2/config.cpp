@@ -18,6 +18,8 @@ class CfgWeapons {
         author = "Caleb";
         displayName = "[60th] Clone Phase 2 Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every Phase 2 helmet inherits it
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
     };
 
     // WPS texture until ours come in
