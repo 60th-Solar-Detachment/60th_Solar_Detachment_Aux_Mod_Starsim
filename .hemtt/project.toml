@@ -36,6 +36,13 @@ workshop = [
     "2791403093", # Better Inventory
 ]
 
+# Default mods plus House Kandosii, for testing KND compatibility (hemtt launch knd)
+[hemtt.launch.knd]
+extends = "default"
+workshop = [
+    "2743998048", # House Kandosii Aux Mod
+]
+
 [files]
 include = [
     "mod.cpp",
