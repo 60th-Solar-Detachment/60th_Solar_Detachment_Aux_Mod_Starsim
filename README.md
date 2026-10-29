@@ -72,7 +72,7 @@ All built on Wolfpack Studios' models, in our own textures.
 | Sidearms | DC-17S, DC-17S Dual, DC-15SA, Clone Knife, Vibro Knife |
 | Launchers | RPS-6 Disposable (Basic), PLX-1 (2 per platoon), HH-12, RPS-6 Reloadable and RPS-6 HP (Anti-Tank qualified) |
 
-Attachments are restricted on purpose. For example, most rifles take the MokTech Holo scopes, the marksman rifles take the Holo-DMS, and the Z-6 takes nothing at all.
+Attachments are restricted on purpose. For example, most rifles take the RRI Holo scopes, the marksman rifles take the Holo-DMS, and the Z-6 takes nothing at all.
 
 **ARC wrist rocket**
 - Built into the **ARC Vest**. Put it on and you've got one rocket loaded.
@@ -106,8 +106,8 @@ Subscribe to all of these, or the mod won't load:
 - [Improved Melee System](https://steamcommunity.com/sharedfiles/filedetails/?id=2291129343)
 - [Wolfpack Studios Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
 - [Jenna's Jetpacks](https://steamcommunity.com/sharedfiles/filedetails/?id=3327438842)
-- [MokTech Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2853193856)
-- [MokTech Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=2853198944)
+- [Rowdy Rodent Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3820531993)
+- [Rowdy Rodent Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=3827764330)
 - [StarForge Armory](https://steamcommunity.com/sharedfiles/filedetails/?id=3020930712)
 
 TFAR is optional. You only need it for the backpack radios.
@@ -137,7 +137,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **MokTech Industries**, **StarForge Armory** and **JLTS**. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory** and **JLTS**. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 
