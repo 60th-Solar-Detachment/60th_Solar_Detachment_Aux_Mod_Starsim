@@ -50,7 +50,7 @@ if (!hasInterface) exitWith {};
 
         // Let the key through to other binds when the wrist rocket isn't usable
         if !([_unit] call solar_60th_fnc_hasWristRocket) exitWith {false};
-        if (!alive _unit || {_unit getVariable ["ACE_isUnconscious", false]}) exitWith {false};
+        if (!alive _unit || {!isNull objectParent _unit} || {_unit getVariable ["ACE_isUnconscious", false]}) exitWith {false};
 
         [_unit] call solar_60th_fnc_wristRocketReload;
         true

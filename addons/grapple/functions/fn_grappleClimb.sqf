@@ -64,6 +64,9 @@ private _ropeBottom = ropeCreate [_device, [-0.15, 0, 0], (_total - _topLength) 
 _ropeTop allowDamage false;
 _ropeBottom allowDamage false;
 
+// So the server can take it all down if this machine disconnects mid-climb (fn_grappleInit)
+_unit setVariable ["solar_60th_grapple_rig", [_device, _rappelAnchor, _anchor], true];
+
 // The grapple's own hanging rope comes down while someone is on it (this rope replaces it)
 if (_hasAnchor) then {[_anchor] remoteExecCall ["solar_60th_fnc_grappleSetHanging", 2]};
 
@@ -99,15 +102,17 @@ private _animHandler = _unit addEventHandler ["AnimChanged", {
 }];
 _unit setVariable ["solar_60th_grapple_fncAnim", _fnc_anim];
 
-// Sounds and the animation everyone else sees
-[_unit, _device, _rappelAnchor] remoteExec ["solar_60th_fnc_grappleRopeRemote", 0];
+// Sounds and the animation everyone else sees, including anyone joining while the unit is on the rope (the JIP entry
+// is cleared when the climb ends)
+private _jipId = format ["solar_60th_grapple_%1", netId _unit];
+[_unit, _device, _rappelAnchor] remoteExec ["solar_60th_fnc_grappleRopeRemote", 0, _jipId];
 
 ["On the rope<br/>W climb, S rappel, A/D walk the wall<br/>Hold Sprint to push off, V let go"] call ace_common_fnc_displayTextStructured;
 
 private _state = createHashMapFromArray [
     ["unit", _unit], ["anchor", _anchor], ["hasAnchor", _hasAnchor], ["ledge", _ledge], ["edge", _edge], ["total", _total],
     ["rappelAnchor", _rappelAnchor], ["device", _device], ["ropeTop", _ropeTop], ["ropeBottom", _ropeBottom],
-    ["animHandler", _animHandler], ["lastTime", diag_tickTime], ["lastPos", _start], ["velocity", [0, 0, 0]],
+    ["animHandler", _animHandler], ["jipId", _jipId], ["lastTime", diag_tickTime], ["lastPos", _start], ["velocity", [0, 0, 0]],
     ["wallForce", [0, 0, 0]], ["sprintStart", 0]
 ];
 
@@ -128,6 +133,8 @@ private _state = createHashMapFromArray [
         _unit removeEventHandler ["AnimChanged", _state get "animHandler"];
         _unit setVariable ["solar_60th_grapple_climbing", objNull, true];
         _unit setVariable ["solar_60th_grapple_anim", nil, true];
+        _unit setVariable ["solar_60th_grapple_rig", nil, true];
+        remoteExec ["", _state get "jipId"];
         ropeDestroy _ropeTop;
         ropeDestroy _ropeBottom;
         deleteVehicle (_state get "rappelAnchor");
