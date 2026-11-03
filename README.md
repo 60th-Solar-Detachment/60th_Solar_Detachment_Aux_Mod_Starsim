@@ -23,11 +23,13 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - Branded 60th Solar Detachment background and logo
 - One-click connection button for the unit's Arma 3 server
 
-**Database arsenal**
+**Arsenal**
 - Placeable `[60th] Arsenal` crate under *[60th] Solar Detachment - Supplies > Crates*
 - ACE interaction menus for ARC, Airborne, ARF, Combat Engineer, Medic, Marksman and CQC kits
 - Engineer, medic, pilot and reset permission actions
-- Server-provided item whitelist and kits with an unrestricted offline fallback
+- Item whitelist and kits maintained entirely in the aux mod
+- The same restricted item list applies in singleplayer, hosted multiplayer and on dedicated servers
+- Edit items directly in `addons/arsenal/functions/fn_getArsenalItems.sqf` and kits in the corresponding `fn_get*DefaultLoadout.sqf` files
 
 **Zeus**
 

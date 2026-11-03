@@ -2,7 +2,7 @@ class CfgPatches
 {
     class solar_60th_arsenal
     {
-        name = "60th Solar Detachment - Database Arsenal";
+        name = "60th Solar Detachment - Arsenal";
         author = "NiklasKy";
         requiredVersion = 2.18;
         requiredAddons[] =
@@ -37,31 +37,17 @@ class CfgFunctions
             class getAbnDefaultLoadout {};
             class getArcDefaultLoadout {};
             class getArfDefaultLoadout {};
+            class getArsenalItems {};
             class getCombatEngineerDefaultLoadout {};
             class getCqcDefaultLoadout {};
-            class getEmbeddedSnapshot {};
+            class getKits {};
             class getMarksmanDefaultLoadout {};
             class getMedicDefaultLoadout {};
-            class initClient {postInit = 1;};
-            class receiveSnapshot {};
             class resetPerms {};
             class setEngineerPerms {};
             class setMedicAdvancedPerms {};
             class setMedicBasicPerms {};
             class setPilotPerms {};
-            class validateSnapshot {};
-        };
-    };
-};
-
-class CfgRemoteExec
-{
-    class Functions
-    {
-        class solar_60th_fnc_receiveSnapshot
-        {
-            allowedTargets = 1;
-            jip = 1;
         };
     };
 };

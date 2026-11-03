@@ -1,4 +1,4 @@
-/* Adds the local 60th ACE actions and registers the box for snapshot updates. */
+/* Adds the local 60th ACE actions and initializes the mod-maintained arsenal. */
 
 params [["_target", objNull, [objNull]]];
 
@@ -16,10 +16,6 @@ if (!isNil "ace_dragging_fnc_setCarryable") then
     [_target, false] call ace_dragging_fnc_setCarryable;
 };
 
-private _registeredBoxes = missionNamespace getVariable ["solar_60th_arsenal_registeredBoxes", []];
-_registeredBoxes pushBackUnique _target;
-missionNamespace setVariable ["solar_60th_arsenal_registeredBoxes", _registeredBoxes];
-
 [_target] call solar_60th_fnc_configureArsenalBox;
 
 if (_target getVariable ["solar_60th_arsenalActionsAdded", false]) exitWith {true};
@@ -35,8 +31,7 @@ private _kitChildren =
 {
     params ["_target", "_player", "_actionParams"];
 
-    private _snapshot = missionNamespace getVariable ["solar_60th_arsenal_activeSnapshot", call solar_60th_fnc_getEmbeddedSnapshot];
-    private _kits = (_snapshot get "arsenal") get "kits";
+    private _kits = call solar_60th_fnc_getKits;
     private _children = [];
 
     {
