@@ -355,5 +355,15 @@
     "solar_60th_Uniform_ARC_Vash",
     "solar_60th_Vest_ARC_Atticus",
     "solar_60th_Backpack_Engineer_Atticus",
-    "solar_60th_Backpack_ARC_NoLR"
+    "solar_60th_Backpack_ARC_NoLR",
+    "solar_60th_Jetpack_JT12_CEN",
+    "solar_60th_Jetpack_JT12_CEN_BPR",
+    "solar_60th_Jetpack_Dawn_CEN",
+    "solar_60th_BPR_AT",
+    "solar_60th_Bacta_Bandage",
+    "solar_60th_Bacta_IV",
+    "solar_60th_Bacta_IV_250",
+    "solar_60th_Bacta_IV_500",
+    "solar_60th_WristGrapple_Ammo",
+    "solar_60th_1Rnd_Grapple_shell"
 ]
