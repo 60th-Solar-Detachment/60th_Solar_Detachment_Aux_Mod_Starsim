@@ -1,4 +1,4 @@
-/* Applies one kit from the active mission snapshot to a local unit. */
+/* Applies one mod-maintained kit to a local unit. */
 
 params
 [
@@ -8,8 +8,7 @@ params
 
 if (isNull _unit || {!local _unit}) exitWith {false};
 
-private _snapshot = missionNamespace getVariable ["solar_60th_arsenal_activeSnapshot", call solar_60th_fnc_getEmbeddedSnapshot];
-private _kits = (_snapshot get "arsenal") get "kits";
+private _kits = call solar_60th_fnc_getKits;
 private _kitIndex = _kits findIf {(_x getOrDefault ["id", ""]) isEqualTo _kitId};
 
 if (_kitIndex < 0) exitWith
@@ -52,10 +51,9 @@ else
 hint format ["%1 applied.", _kitName];
 diag_log format
 [
-    "[60th Arsenal] %1 applied to %2 (%3) from '%4'.",
+    "[60th Arsenal] %1 applied to %2 (%3) from the aux mod.",
     _kitName,
     name _unit,
-    getPlayerUID _unit,
-    missionNamespace getVariable ["solar_60th_arsenal_snapshotSource", "embedded"]
+    getPlayerUID _unit
 ];
 true
