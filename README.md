@@ -7,7 +7,7 @@
 The unit's own kit, all in one place.
 
 ![Arma 3](https://img.shields.io/badge/Arma%203-Aux%20Mod-2b2b2b?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.6.6-4c7cc4?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.6.8-4c7cc4?style=flat-square)
 ![Built with HEMTT](https://img.shields.io/badge/built%20with-HEMTT-e0772d?style=flat-square)
 ![License](https://img.shields.io/badge/license-APL--SA-5a9e5a?style=flat-square)
 
@@ -56,7 +56,7 @@ All built on Wolfpack Studios' models, in our own textures.
 **Gear**
 - **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
 - **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, JT-12 Jetpack (Billeted and Cadet) and Dawn's Jetpack. All carry 50 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
-- **No fall damage with a jetpack:** wearing a jetpack (or any JLTS jumppack) means you never take damage from landing or falling. You can still be shot on the way down.
+- **No fall damage with a jetpack:** wearing the JT-12 (Billeted or Cadet) or Dawn's Jetpack means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
 - **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
 
@@ -74,7 +74,7 @@ All built on Wolfpack Studios' models, in our own textures.
 | Sidearms | DC-17S, DC-17S Dual, DC-15SA, Clone Knife, Vibro Knife |
 | Launchers | RPS-6 Disposable (Basic), PLX-1 (2 per platoon), HH-12, RPS-6 Reloadable and RPS-6 HP (Anti-Tank qualified) |
 
-Attachments are restricted on purpose. For example, most rifles take the MokTech Holo scopes, the marksman rifles take the Holo-DMS, and the Z-6 takes nothing at all.
+Attachments are restricted on purpose. For example, most rifles take the RRI Holo scopes, the marksman rifles take the Holo-DMS, and the Z-6 takes nothing at all.
 
 **ARC wrist rocket**
 - Built into the **ARC Vest**. Put it on and you've got one rocket loaded.
@@ -108,11 +108,12 @@ Subscribe to all of these, or the mod won't load:
 - [Improved Melee System](https://steamcommunity.com/sharedfiles/filedetails/?id=2291129343)
 - [Wolfpack Studios Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
 - [Jenna's Jetpacks](https://steamcommunity.com/sharedfiles/filedetails/?id=3327438842)
-- [MokTech Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2853193856)
-- [MokTech Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=2853198944)
+- [Rowdy Rodent Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3820531993)
+- [Rowdy Rodent Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=3827764330)
 - [StarForge Armory](https://steamcommunity.com/sharedfiles/filedetails/?id=3020930712)
+- [WebKnight Droids](https://steamcommunity.com/sharedfiles/filedetails/?id=2567352444)
 
-TFAR is optional. You only need it for the backpack radios.
+TFAR is optional. You only need it for the backpack radios. [Centurios Jetpack System](https://steamcommunity.com/sharedfiles/filedetails/?id=3831587277) is only needed to fly the Developer jetpacks.
 
 ## Building it yourself
 
@@ -139,7 +140,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **MokTech Industries**, **StarForge Armory** and **JLTS**. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **JLTS**, **WebKnight** and **Jenna's Jetpacks**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 

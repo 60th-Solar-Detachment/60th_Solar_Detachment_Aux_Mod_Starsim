@@ -31,6 +31,10 @@ class CfgFunctions {
             class hudInit { postInit = 1; };
             class hudCreate {};
             class hudUpdate {};
+            class hudRadar {};
+            class hudNotify {};
+            class hudWeapon {};
+            class hudCamFeed {};
             class hudFrame {};
             class hudHasCam {};
             class hudCanUse {};

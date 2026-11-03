@@ -25,9 +25,10 @@
 	],
 	{
 		if (commandingMenu isNotEqualTo "") exitWith {};
-		if (!(GVAR(launchers)) && ((secondaryWeapon player) isNotEqualTo "")) exitWith {};
-		private _delay = [0.7, 0.1] select (currentWeapon player isEqualTo ""); // time for the holster animation before the swap
-		[_delay] call FUNC(switchPrimaryHandler)
+		private _unit = call CBA_fnc_currentUnit;
+		if (!(GVAR(launchers)) && ((secondaryWeapon _unit) isNotEqualTo "")) exitWith {};
+		private _delay = [0.7, 0.1] select (currentWeapon _unit isEqualTo ""); // time for the holster animation before the swap
+		[_delay, _unit] call FUNC(switchPrimaryHandler)
 	},
 	{
     	//Keyup

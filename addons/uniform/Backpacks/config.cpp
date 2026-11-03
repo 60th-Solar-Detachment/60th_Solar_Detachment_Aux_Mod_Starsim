@@ -8,7 +8,10 @@ class CfgPatches {
             "solar_60th_Backpack_ARC_NoLR",
             "solar_60th_Jetpack_JT12",
             "solar_60th_Jetpack_JT12_Cadet",
-            "solar_60th_Jetpack_Dawn"
+            "solar_60th_Jetpack_Dawn",
+            "solar_60th_Jetpack_JT12_CEN",
+            "solar_60th_Jetpack_JT12_CEN_BPR",
+            "solar_60th_Jetpack_Dawn_CEN"
         };
         weapons[] = {};
         requiredVersion = 2.0;
@@ -97,7 +100,7 @@ class CfgVehicles {
         model = "\z\wps\addons\backpacks\Jetpack_Mandalorian.p3d";
         picture = "\z\wps\addons\backpacks\icons\IconMandalorianJumppack_co.paa";
         hiddenSelections[] = {"Camo1"};
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_backpack_abn_base_co.paa"};
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\Backpacks\data\60th_backpack_abn_base_co.paa"};
         hiddenSelectionsMaterials[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_mandalorian.rvmat"};
         LOAD_50LB;
         TFAR_LR;
@@ -118,6 +121,42 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_cody_co.paa"};
         hiddenSelectionsMaterials[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_cody.rvmat"};
     };
+
+    // Developer: Centurios Jetpack System instead of Jenna's, on the plain backpack so Jenna doesn't pick them up too.
+    // Flight, fuel and heat come from the Centurios CBA settings until each pack gets its own CJETPACK_* values
+    class solar_60th_Jetpack_JT12_CEN: B_Kitbag_rgr {
+        scope = 2;
+        author = "Caleb";
+        displayName = "[60th] JT12 (CEN)";
+        model = "\z\wps\addons\backpacks\Jetpack_Mandalorian.p3d";
+        picture = "\z\wps\addons\backpacks\icons\IconMandalorianJumppack_co.paa";
+        hiddenSelections[] = {"Camo1"};
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\Backpacks\data\60th_backpack_abn_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_mandalorian.rvmat"};
+        LOAD_50LB;
+        TFAR_LR;
+        CJETPACK_isJetpack = 1;
+        // Flames lined up in game with the Centurios Tune setting
+        CJETPACK_nozzleCount = 2;
+        CJETPACK_nozzleOffsetLeft[] = {0, -0.04, 0.05};
+        CJETPACK_nozzleOffsetRight[] = {0, -0.02, 0.05};
+        CJETPACK_flameScale = 1;
+    };
+    // Same pack with RRI's BPR backpack rocket
+    class solar_60th_Jetpack_JT12_CEN_BPR: solar_60th_Jetpack_JT12_CEN {
+        displayName = "[60th] JT12 (CEN BPR)";
+        rri_bpr_hasBPR = 1;
+    };
+    class solar_60th_Jetpack_Dawn_CEN: solar_60th_Jetpack_JT12_CEN {
+        displayName = "[60th] Dawn (CEN)";
+        model = "\z\wps\addons\backpacks\Jetpack_Cody.p3d";
+        picture = "\z\wps\addons\backpacks\icons\IconCodyJumppack_co.paa";
+        hiddenSelectionsTextures[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_cody_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_cody.rvmat"};
+        // One centre nozzle on the Cody pack
+        CJETPACK_nozzleCount = 1;
+        CJETPACK_nozzleOffsetLeft[] = {0.005, -0.02, 0.07};
+    };
 };
 
 
@@ -127,7 +166,7 @@ class XtdGearModels {
         class solar_60th_Backpacks {
             label = "Clone Backpacks";
             author = "Caleb";
-            options[] = { "Jetpacks", "ARC", "ARF", "Misc" };
+            options[] = { "Jetpacks", "ARC", "ARF", "Misc", "Developer" };
 
             class Jetpacks {
                 label = "Jetpacks";
@@ -162,6 +201,15 @@ class XtdGearModels {
                 class Engineer { label = "Engineer"; description = "Engineer Backpack"; };
                 class Engineer_Atticus { label = "Engineer (Atticus)"; description = "Atticus's Engineer Backpack"; };
             };
+            class Developer {
+                label = "Developer";
+                values[] = { "JT12_CEN", "JT12_CEN_BPR", "Dawn_CEN" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class JT12_CEN { label = "JT12 (CEN)"; description = "Jetpack, Centurios Jetpack System"; };
+                class JT12_CEN_BPR { label = "JT12 (CEN BPR)"; description = "Jetpack, Centurios Jetpack System, BPR rocket"; };
+                class Dawn_CEN { label = "Dawn (CEN)"; description = "Dawn's Jetpack, Centurios Jetpack System"; };
+            };
         };
     };
 };
@@ -171,6 +219,9 @@ class XtdGearInfos {
         class solar_60th_Jetpack_JT12       { model = "solar_60th_Backpacks"; Jetpacks = "JT12"; };
         class solar_60th_Jetpack_JT12_Cadet { model = "solar_60th_Backpacks"; Jetpacks = "JT12_Cadet"; };
         class solar_60th_Jetpack_Dawn       { model = "solar_60th_Backpacks"; Jetpacks = "Dawn"; };
+        class solar_60th_Jetpack_JT12_CEN     { model = "solar_60th_Backpacks"; Developer = "JT12_CEN"; };
+        class solar_60th_Jetpack_JT12_CEN_BPR { model = "solar_60th_Backpacks"; Developer = "JT12_CEN_BPR"; };
+        class solar_60th_Jetpack_Dawn_CEN     { model = "solar_60th_Backpacks"; Developer = "Dawn_CEN"; };
         class solar_60th_Backpack_ARC       { model = "solar_60th_Backpacks"; ARC = "ARC_LR"; };
         class solar_60th_Backpack_ARC_NoLR  { model = "solar_60th_Backpacks"; ARC = "ARC"; };
         class solar_60th_Backpack_MiniLR    { model = "solar_60th_Backpacks"; ARF = "MiniLR"; };

@@ -19,7 +19,10 @@ class CfgWeapons {
         displayName = "[60th] Clone Airborne Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every Airborne helmet inherits it
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2Airborne.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2Airborne.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
         solar_60th_hud_notify[] = {"airborne"}; // HUD Notifications panel rows: airborne condition set on the Squad Lead Panel
     };
 
@@ -27,21 +30,30 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Airborne Helmet (Base)";
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_abn_base_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Airborne\data\60th_helmet_abn_base_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_Airborne_Medic: solar_60th_Helmet_Airborne {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Airborne Helmet (Medic)";
         solar_60th_medScanner = 1; // Med Scanner squad medical HUD (equipment\Medical\Scanner)
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_abn_medic_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Airborne\data\60th_helmet_abn_medic_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_Airborne_Engineer: solar_60th_Helmet_Airborne {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Airborne Helmet (Engineer)";
         solar_60th_mineDetector = 1; // Mine Detector HUD (equipment\Engineering\Detector)
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_abn_engineer_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Airborne\data\60th_helmet_abn_engineer_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
 };
 

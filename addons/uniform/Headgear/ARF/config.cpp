@@ -21,7 +21,10 @@ class CfgWeapons {
         displayName = "[60th] Clone ARF Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARF helmet inherits it
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\ARF.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\ARF.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
 
     // The same helmet under its old name, kept for saved loadouts and the ARF unit. Out of the arsenal so it doesn't

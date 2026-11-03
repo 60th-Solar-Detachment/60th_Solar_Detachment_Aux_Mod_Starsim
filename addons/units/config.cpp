@@ -5,11 +5,11 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"cba_xeh", "solar_60th_vehicles"};
+        requiredAddons[] = {"cba_xeh", "solar_60th_main"};
     };
 };
 
-// Soldiers sit under BLUFOR > [60th] Solar Detachment (faction defined in the vehicles addon),
+// Soldiers sit under BLUFOR > [60th] Solar Detachment (faction in data\config.cpp),
 // one subcategory per role folder
 class CfgEditorSubcategories {
     class solar_60th_edSubcat_ARC {

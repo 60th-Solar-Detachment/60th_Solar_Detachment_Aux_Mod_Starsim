@@ -18,12 +18,17 @@ private _actions = [_player] call ace_fortify_fnc_addActions;
 private _relabel = {
     {
         _x params ["_action", "_children"];
-        private _label = (solar_60th_fortify_objects getOrDefault [toLower (_action select 0), []]) param [1, ""];
+        private _id = toLower (_action select 0);
+        private _label = (solar_60th_fortify_objects getOrDefault [_id, []]) param [1, ""];
         if (_label != "") then {
             if (!_infiniteBudget) then {
                 _label = format ["$%1 - %2", [_side, _action select 0] call ace_fortify_fnc_getCost, _label];
             };
             _action set [1, _label];
+        } else {
+            // A category: ACE lower-cases its name, so back to how objects.hpp writes it
+            private _category = solar_60th_fortify_categories getOrDefault [_id, ""];
+            if (_category != "") then {_action set [1, _category]};
         };
         _children call _relabel;
     } forEach _this;

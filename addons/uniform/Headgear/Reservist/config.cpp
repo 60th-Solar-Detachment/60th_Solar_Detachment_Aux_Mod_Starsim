@@ -16,27 +16,39 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Reservist Helmet (Base)";
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_res_base_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Reservist\data\60th_helmet_res_base_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_Reservist_Medic: solar_60th_Helmet_Phase2 {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Reservist Helmet (Medic)";
         solar_60th_medScanner = 1; // Med Scanner squad medical HUD (equipment\Medical\Scanner)
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_res_medic_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Reservist\data\60th_helmet_res_medic_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_Reservist_Engineer: solar_60th_Helmet_Phase2 {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Reservist Helmet (Engineer)";
         solar_60th_mineDetector = 1; // Mine Detector HUD (equipment\Engineering\Detector)
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_res_engineer_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Reservist\data\60th_helmet_res_engineer_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_Reservist_NCO: solar_60th_Helmet_Phase2 {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Reservist Helmet (NCO)";
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_res_nco_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\Reservist\data\60th_helmet_res_nco_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
 };
 

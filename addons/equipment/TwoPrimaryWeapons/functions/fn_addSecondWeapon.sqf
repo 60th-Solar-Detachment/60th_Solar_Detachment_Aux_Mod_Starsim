@@ -5,8 +5,8 @@
  *  private _weaponInfo = ((weaponsItems player) select {_x#0 isEqualTo _weapon})#0;
  * 
  *  Arguments:
- *  0: Objects <ARRAY>
- *  1: All <BOOL>
+ *  0: Weapon info, as weaponsItems gives it <ARRAY>
+ *  1: Unit <OBJECT> (default: the unit you control)
  * 
  *  Return Value:
  *  None
@@ -17,14 +17,14 @@
  *  Public: Yes
  */
 
-params ["_weaponInfo"];
+params ["_weaponInfo", ["_unit", call CBA_fnc_currentUnit]];
 
-private _secondPrimaryEquipped = player getVariable [QGVAR(secondPrimaryEquipped),false];
+private _secondPrimaryEquipped = _unit getVariable [QGVAR(secondPrimaryEquipped),false];
 
 if (_secondPrimaryEquipped) then {
-    player setVariable [QGVAR(primaryPrimaryInfo),_weaponInfo,true];
+    _unit setVariable [QGVAR(primaryPrimaryInfo),_weaponInfo,true];
 } else {
-    player setVariable [QGVAR(secondPrimaryInfo),_weaponInfo,true];
+    _unit setVariable [QGVAR(secondPrimaryInfo),_weaponInfo,true];
 };
 
-call FUNC(updateShownWeapon);
+[_unit] call FUNC(updateShownWeapon);

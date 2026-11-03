@@ -5,21 +5,12 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {};
+        requiredAddons[] = {"solar_60th_main"};
     };
 };
 
-// Every 60th vehicle sits under BLUFOR > [60th] Solar Detachment in Eden and Zeus,
+// Every 60th vehicle sits under BLUFOR > [60th] Solar Detachment in Eden and Zeus (faction in data\config.cpp),
 // split into these subcategories (Air/ and Ground/ subfolders)
-class CfgFactionClasses {
-    class solar_60th_faction {
-        displayName = "[60th] Solar Detachment";
-        priority = 1;
-        side = 1;
-        icon = "\z\solar_60th\addons\data\60th_sd_logo_ca.paa";
-    };
-};
-
 class CfgEditorSubcategories {
     class solar_60th_edSubcat_Helicopters {
         displayName = "Helicopters";

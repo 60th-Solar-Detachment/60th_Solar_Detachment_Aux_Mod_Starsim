@@ -1,3 +1,5 @@
+#include "..\script_units.hpp"
+
 class CfgPatches {
     class solar_60th_units_ARC {
         units[] = {"solar_60th_Soldier_ARC"};
@@ -7,6 +9,11 @@ class CfgPatches {
     };
 };
 
+// Westar-M5, 15 spare plasma cells, ARC Vest and helmet, Rangefinder
+#define ARC_WEAPONS ROLE_WEAPONS("solar_60th_WestarM5")
+#define ARC_MAGAZINES ROLE_MAGAZINES("3AS_60Rnd_EC50_Mag"), X15("3AS_60Rnd_EM50_RedPlasma")
+#define ARC_LINKED ROLE_LINKED("solar_60th_Vest_ARC","solar_60th_Helmet_ARC_Base","solar_60th_NVG_Rangefinder")
+
 class CfgVehicles {
     // 60th
     class solar_60th_Unit_ARC_Base;
@@ -15,156 +22,14 @@ class CfgVehicles {
     // Pre-filled backpack for this role (scope 1, only used by the soldier below)
     class solar_60th_Backpack_ARC_ARCLoadout: solar_60th_Backpack_ARC {
         scope = 1;
-        class TransportItems {
-            class _xx_solar_60th_WristRocket_Ammo {
-                name = "solar_60th_WristRocket_Ammo";
-                count = 10;
-            };
-            class _xx_ACE_elasticBandage {
-                name = "ACE_elasticBandage";
-                count = 20;
-            };
-            class _xx_ACE_packingBandage {
-                name = "ACE_packingBandage";
-                count = 15;
-            };
-            class _xx_ACE_splint {
-                name = "ACE_splint";
-                count = 8;
-            };
-            class _xx_ACE_tourniquet {
-                name = "ACE_tourniquet";
-                count = 8;
-            };
-            class _xx_ItemAndroid {
-                name = "ItemAndroid";
-                count = 1;
-            };
-        };
-        class TransportMagazines {
-            class _xx_kat_Painkiller {
-                magazine = "kat_Painkiller";
-                count = 1;
-            };
-        };
+        ROLE_BACKPACK_CONTENTS;
     };
 
     class solar_60th_Soldier_ARC: solar_60th_Unit_ARC_Base {
-        author = "Caleb";
-        scope = 2;
-        scopeCurator = 2;
-        side = 1;
-        // One look every time: ls_head_clone only holds LS's clone face, and NoGlasses keeps Arma from handing out
-        // random facewear
-        identityTypes[] = {"LanguageENG_F", "ls_head_clone", "NoGlasses"};
-        faction = "solar_60th_faction";
+        ROLE_IDENTITY;
         editorSubcategory = "solar_60th_edSubcat_ARC";
         displayName = "ARC Trooper";
         backpack = "solar_60th_Backpack_ARC_ARCLoadout";
-        weapons[] = {
-            "solar_60th_WestarM5",
-            "solar_60th_DC17S",
-            "solar_60th_Electrobinoculars",
-            "Throw",
-            "Put"
-        };
-        respawnWeapons[] = {
-            "solar_60th_WestarM5",
-            "solar_60th_DC17S",
-            "solar_60th_Electrobinoculars",
-            "Throw",
-            "Put"
-        };
-        // the first magazine of each weapon's type is loaded into it; the rest are spread over uniform and vest
-        magazines[] = {
-            "solar_60th_3Rnd_DC17S_Flare_Purple", // loads into the DC-17S flare muzzle
-            "3AS_60Rnd_EC50_Mag",
-            "3AS_16Rnd_EC20_Mag",
-            "Laserbatteries",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma"
-        };
-        respawnMagazines[] = {
-            "solar_60th_3Rnd_DC17S_Flare_Purple", // loads into the DC-17S flare muzzle
-            "3AS_60Rnd_EC50_Mag",
-            "3AS_16Rnd_EC20_Mag",
-            "Laserbatteries",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma",
-            "3AS_60Rnd_EM50_RedPlasma"
-        };
-        items[] = {
-            "ACE_EntrenchingTool",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "ACE_Flashlight_XL50",
-            "ACE_CableTie",
-            "ACE_CableTie",
-            "ACE_CableTie",
-            "ACE_CableTie",
-            "ACE_CableTie"
-        };
-        respawnItems[] = {
-            "ACE_EntrenchingTool",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "solar_60th_WristRocket_Ammo",
-            "ACE_Flashlight_XL50",
-            "ACE_CableTie",
-            "ACE_CableTie",
-            "ACE_CableTie",
-            "ACE_CableTie",
-            "ACE_CableTie"
-        };
-        linkedItems[] = {
-            "solar_60th_Vest_ARC",
-            "solar_60th_Helmet_ARC_Base",
-            "ItemMap",
-            "B_UavTerminal",
-            "solar_60th_Radio_CWP8",
-            "ItemCompass",
-            "ACE_Altimeter",
-            "solar_60th_NVG_Rangefinder"
-        };
-        respawnLinkedItems[] = {
-            "solar_60th_Vest_ARC",
-            "solar_60th_Helmet_ARC_Base",
-            "ItemMap",
-            "B_UavTerminal",
-            "solar_60th_Radio_CWP8",
-            "ItemCompass",
-            "ACE_Altimeter",
-            "solar_60th_NVG_Rangefinder"
-        };
+        LOADOUT(ARC_WEAPONS,ARC_MAGAZINES,ROLE_ITEMS,ARC_LINKED);
     };
 };
