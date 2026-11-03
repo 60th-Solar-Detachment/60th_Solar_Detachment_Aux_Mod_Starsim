@@ -19,28 +19,44 @@ class CfgWeapons {
         displayName = "[60th] Clone ARC Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARC helmet inherits it
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat", "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
 
     class solar_60th_Helmet_ARC_Base: solar_60th_Helmet_ARC {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Base)";
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_base_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\ARC\data\60th_helmet_arc_base_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_ARC_Medic: solar_60th_Helmet_ARC {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Medic)";
         solar_60th_medScanner = 1; // Med Scanner squad medical HUD (equipment\Medical\Scanner)
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_medic_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\ARC\data\60th_helmet_arc_medic_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
     class solar_60th_Helmet_ARC_Engineer: solar_60th_Helmet_ARC {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARC Helmet (Engineer)";
         solar_60th_mineDetector = 1; // Mine Detector HUD (equipment\Engineering\Detector)
-        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\data\60_helmet_arc_engineer_co.paa", "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", "\z\wps\addons\helmets\data\visor\visor_co.paa"};
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\ARC\data\60th_helmet_arc_engineer_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
 };
 

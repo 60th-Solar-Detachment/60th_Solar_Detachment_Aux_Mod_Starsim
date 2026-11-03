@@ -2,56 +2,26 @@
 /*
  *  Author: Jenna
  *
- *  Updates shown weapon based on unit's currently equipped primary.
+ *  Clears a unit's stored primaries that the whitelist / blacklist settings don't allow. Run when a loadout is set.
  *
  *  Arguments:
- *  None
+ *  0: Unit <OBJECT>
  *
  *  Return Value:
  *  None
  *
  *  Example:
- *  call solar_60th_twoPrimary_fnc_updateShownWeapon
+ *  [_unit] call solar_60th_twoPrimary_fnc_validateWeapons
  *
  *  Public: No
  */
 
 params ["_unit"];
 
-private _primaryPrimaryWeapon = (_unit getVariable [QGVAR(primaryPrimaryInfo),[]]) select 0;
-private _secondPrimaryWeapon = (_unit getVariable [QGVAR(secondPrimaryInfo),[]]) select 0;
-
-
-private _primaryIsValid = true;
-private _secondaryIsValid = true;
-if (!(isNil {_primaryPrimaryWeapon})) then {
-	private _weaponLowered = toLowerANSI _primaryPrimaryWeapon;
-	private _whitelist = (parseSimpleArray GVAR(whitelistedClasses) apply {toLowerANSI _x});
-	private _blacklist = (parseSimpleArray GVAR(blacklistedClasses) apply {toLowerANSI _x});
-	private _whitelistHasValues = _whitelist isNotEqualTo [];
-
-	private _matchesWhitelist = (!_whitelistHasValues) || (_weaponLowered in _whitelist);
-	private _matchesBlacklist = _weaponLowered in _blacklist;
-
-	_primaryIsValid = (!_matchesBlacklist) && _matchesWhitelist;
-};
-
-if (!(isNil {_secondPrimaryWeapon})) then {
-	private _weaponLowered = toLowerANSI _secondPrimaryWeapon;
-	private _whitelist = (parseSimpleArray GVAR(whitelistedClasses) apply {toLowerANSI _x});
-	private _blacklist = (parseSimpleArray GVAR(blacklistedClasses) apply {toLowerANSI _x});
-	private _whitelistHasValues = _whitelist isNotEqualTo [];
-
-	private _matchesWhitelist = (!_whitelistHasValues) || (_weaponLowered in _whitelist);
-	private _matchesBlacklist = _weaponLowered in _blacklist;
-
-	_secondaryIsValid = (!_matchesBlacklist) && _matchesWhitelist;
-};
-
-if !_primaryIsValid then {
-	_unit setVariable [QGVAR(primaryPrimaryInfo),nil]
-};
-
-if !_secondaryIsValid then {
-	_unit setVariable [QGVAR(secondPrimaryInfo),nil]
-};
+// Drop a stored weapon the whitelist / blacklist settings don't allow. Shared like the rest of the stored info
+{
+	private _weapon = (_unit getVariable [_x, []]) param [0, ""];
+	if (_weapon isNotEqualTo "" && {!([_weapon] call FUNC(weaponAllowed))}) then {
+		_unit setVariable [_x, nil, true];
+	};
+} forEach [QGVAR(primaryPrimaryInfo), QGVAR(secondPrimaryInfo)];

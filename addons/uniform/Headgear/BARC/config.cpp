@@ -19,7 +19,10 @@ class CfgWeapons {
         displayName = "[60th] Clone BARC Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every BARC helmet inherits it
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2BARC.rvmat", "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2BARC.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
 
     // WPS texture until ours come in

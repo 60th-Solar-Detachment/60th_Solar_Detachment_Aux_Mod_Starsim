@@ -15,49 +15,44 @@
  */
 
 
+// The unit you control (CBA player events follow Zeus remote control)
 [
 	"loadout",
 	{
-		private _secondPrimaryEquipped = player getVariable [QGVAR(secondPrimaryEquipped),false];
-		private _weapon = primaryWeapon player;
-		if (_secondPrimaryEquipped) then {
-			//If player has second primary weapon equipped, update second primary weapon info variable.
-			private _secondPrimaryInfo = ((weaponsItems player) select {_x#0 isEqualTo _weapon})#0;
-			player setVariable [QGVAR(secondPrimaryInfo),_secondPrimaryInfo,true];
-		} else {
-			//If player has primary primary weapon equipped, update primary primary weapon info variable.
-			private _primaryPrimaryInfo = ((weaponsItems player) select {_x#0 isEqualTo _weapon})#0;
-			player setVariable [QGVAR(primaryPrimaryInfo),_primaryPrimaryInfo,true];
-		};
+		params ["_unit"];
+		private _secondPrimaryEquipped = _unit getVariable [QGVAR(secondPrimaryEquipped),false];
+		private _weapon = primaryWeapon _unit;
+		//Keep the stored info of whichever primary is in hand up to date.
+		private _weaponInfo = ((weaponsItems _unit) select {_x#0 isEqualTo _weapon})#0;
+		_unit setVariable [[QGVAR(primaryPrimaryInfo), QGVAR(secondPrimaryInfo)] select _secondPrimaryEquipped, _weaponInfo, true];
 	}
 ] call CBA_fnc_addPlayerEventHandler;
 
-player addEventHandler ["Killed", {
-	params ["_unit", "_killer", "_instigator", "_useEffects"];
-	if (_unit isNotEqualTo player) exitWith {};
-	private _secondPrimaryEquipped = player getVariable [QGVAR(secondPrimaryEquipped),false];
-	private _weaponInfo = if (_secondPrimaryEquipped) then {
-		player getVariable [QGVAR(primaryPrimaryInfo),[]];
-	} else {
-		player getVariable [QGVAR(secondPrimaryInfo),[]];
-	};
-	player setVariable [QGVAR(secondPrimaryInfo),[],true];
-	player setVariable [QGVAR(primaryPrimaryInfo),[],true];
-	player setVariable [QGVAR(secondPrimaryEquipped),false];
-	private _objects = player getVariable [QGVAR(currentWeaponObjects),[]];
+// Class handlers, so they follow respawns and remote-controlled units. Only units that carry a stowed weapon do anything
+["CAManBase", "Killed", {
+	params ["_unit"];
+	if (!local _unit) exitWith {};
+	if (isNil {_unit getVariable QGVAR(primaryPrimaryInfo)} && {isNil {_unit getVariable QGVAR(secondPrimaryInfo)}}) exitWith {};
+	private _objects = _unit getVariable [QGVAR(currentWeaponObjects),[]];
+	private _secondPrimaryEquipped = _unit getVariable [QGVAR(secondPrimaryEquipped),false];
+	private _weaponInfo = _unit getVariable [[QGVAR(secondPrimaryInfo), QGVAR(primaryPrimaryInfo)] select _secondPrimaryEquipped, []];
+	_unit setVariable [QGVAR(secondPrimaryInfo),[],true];
+	_unit setVariable [QGVAR(primaryPrimaryInfo),[],true];
+	_unit setVariable [QGVAR(secondPrimaryEquipped),false];
 	if (_objects isEqualTo []) exitWith {}; // No other guns.
 	{
 		if (GVAR(addACEweight)) then {
 			private _weaponMass = _x getVariable [QGVAR(mass), 0];
-			[player, player, -_weaponMass] call ace_movement_fnc_addLoadToUnitContainer;
+			[_unit, _unit, -_weaponMass] call ace_movement_fnc_addLoadToUnitContainer;
 		};
 		deleteVehicle _x;
 	} forEach _objects;
-	player setVariable [QGVAR(currentWeaponObjects),[]];
+	_unit setVariable [QGVAR(currentWeaponObjects),[]];
+	if (_weaponInfo isEqualTo []) exitWith {};
 	private _holder = createVehicle ["WeaponHolderSimulated",[0,0,0]];
 	_holder addWeaponWithAttachmentsCargoGlobal [_weaponInfo, 1];
 	_holder setPosASL (getPosASL _unit);
-}];
+}] call CBA_fnc_addClassEventHandler;
 
 ["CBA_loadoutSet", {
 	if (is3DEN) exitWith {};
@@ -69,7 +64,7 @@ player addEventHandler ["Killed", {
 	_unit setVariable [QGVAR(primaryPrimaryInfo), _primaryPrimaryInfo,true];
 	_unit setVariable [QGVAR(secondPrimaryEquipped), _secondPrimaryEquipped,true];
 	[_unit] call FUNC(validateWeapons);
-	call FUNC(updateShownWeapon);
+	[_unit] call FUNC(updateShownWeapon);
 }] call CBA_fnc_addEventHandler;
 
 ["CBA_loadoutGet", {
@@ -83,22 +78,23 @@ player addEventHandler ["Killed", {
 	_extradata set [QGVAR(secondPrimaryEquipped), _secondPrimaryEquipped];
 }] call CBA_fnc_addEventHandler;
 
-player addEventHandler ["GetInMan", {
-	params ["_unit", "_role", "_vehicle", "_turret"];
-	private _currentWeaponObjects = player getVariable [QGVAR(currentWeaponObjects),[]];
+["CAManBase", "GetInMan", {
+	params ["_unit"];
+	if (!local _unit) exitWith {};
 	{
 		if (GVAR(addACEweight)) then {
 			private _weaponMass = _x getVariable [QGVAR(mass), 0];
-			[player, player, -_weaponMass] call ace_movement_fnc_addLoadToUnitContainer;
+			[_unit, _unit, -_weaponMass] call ace_movement_fnc_addLoadToUnitContainer;
 		};
 		deleteVehicle _x;
-	} forEach _currentWeaponObjects;
-}];
+	} forEach (_unit getVariable [QGVAR(currentWeaponObjects),[]]);
+}] call CBA_fnc_addClassEventHandler;
 
-player addEventHandler ["GetOutMan", {
-	params ["_unit", "_role", "_vehicle", "_turret"];
-	call FUNC(updateShownWeapon);
-}];
+["CAManBase", "GetOutMan", {
+	params ["_unit"];
+	if (!local _unit || {isNil {_unit getVariable QGVAR(primaryPrimaryInfo)} && {isNil {_unit getVariable QGVAR(secondPrimaryInfo)}}}) exitWith {};
+	[_unit] call FUNC(updateShownWeapon);
+}] call CBA_fnc_addClassEventHandler;
 
 if (isServer) then {
 	addMissionEventHandler ["HandleDisconnect", {

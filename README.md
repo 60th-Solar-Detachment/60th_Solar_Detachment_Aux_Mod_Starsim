@@ -54,7 +54,7 @@ All built on Wolfpack Studios' models, in our own textures.
 **Gear**
 - **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
 - **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, JT-12 Jetpack (Billeted and Cadet) and Dawn's Jetpack. All carry 50 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
-- **No fall damage with a jetpack:** wearing a jetpack (or any JLTS jumppack) means you never take damage from landing or falling. You can still be shot on the way down.
+- **No fall damage with a jetpack:** wearing the JT-12 (Billeted or Cadet) or Dawn's Jetpack means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
 - **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
 
@@ -109,8 +109,9 @@ Subscribe to all of these, or the mod won't load:
 - [Rowdy Rodent Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3820531993)
 - [Rowdy Rodent Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=3827764330)
 - [StarForge Armory](https://steamcommunity.com/sharedfiles/filedetails/?id=3020930712)
+- [WebKnight Droids](https://steamcommunity.com/sharedfiles/filedetails/?id=2567352444)
 
-TFAR is optional. You only need it for the backpack radios.
+TFAR is optional. You only need it for the backpack radios. [Centurios Jetpack System](https://steamcommunity.com/sharedfiles/filedetails/?id=3831587277) is only needed to fly the Developer jetpacks.
 
 ## Building it yourself
 
@@ -137,7 +138,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory** and **JLTS**. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **JLTS**, **WebKnight** and **Jenna's Jetpacks**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 

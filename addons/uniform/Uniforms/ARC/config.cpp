@@ -29,13 +29,17 @@ class CfgVehicles {
         author = "Caleb";
         displayName = "[60th] Clone (ARC)";
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUpper.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorLower.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUpper.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorLower.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_ARC_Base: solar_60th_Unit_ARC {
         uniformClass = "solar_60th_Uniform_ARC_Base";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_base_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_base_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_upper_arc_base_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_lower_arc_base_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -43,8 +47,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (ARC Medic)";
         uniformClass = "solar_60th_Uniform_ARC_Medic";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_medic_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_medic_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_upper_arc_medic_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_lower_arc_medic_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -52,8 +56,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (ARC Engineer)";
         uniformClass = "solar_60th_Uniform_ARC_Engineer";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_arc_engineer_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_arc_engineer_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_upper_arc_engineer_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_lower_arc_engineer_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
     };

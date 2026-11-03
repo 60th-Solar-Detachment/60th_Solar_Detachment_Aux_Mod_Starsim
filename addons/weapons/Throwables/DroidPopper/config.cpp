@@ -3,7 +3,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         magazines[] = {"solar_60th_DroidPopper"};
-        requiredVersion = 2.0;
+        requiredVersion = 2.10; // setDamage with a killer
         requiredAddons[] = {"cba_xeh", "JLTS_weapons_Grenades"};
     };
 };

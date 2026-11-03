@@ -22,7 +22,8 @@ if (count _detectable > 0) then {
         if ((typeOf _x) in _detectable && {!(_x in _found)} && {((getModelInfo _x) select 0) != "empty.p3d"}) then {
             _found pushBack _x;
         };
-    } forEach (nearestObjects [_unit, [], _range]);
+    // Only ACE's detectable classes (and their children, filtered back out above), not every object in range
+    } forEach (nearestObjects [_unit, keys _detectable, _range]);
 };
 
 _found

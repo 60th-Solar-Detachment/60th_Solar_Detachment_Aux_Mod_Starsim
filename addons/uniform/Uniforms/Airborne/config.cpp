@@ -29,13 +29,17 @@ class CfgVehicles {
         author = "Caleb";
         displayName = "[60th] Clone (Airborne)";
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_Airborne_Base: solar_60th_Unit_Airborne {
         uniformClass = "solar_60th_Uniform_Airborne_Base";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_abn_base_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_abn_base_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_upper_abn_base_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_lower_abn_base_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -43,8 +47,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (Airborne Medic)";
         uniformClass = "solar_60th_Uniform_Airborne_Medic";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_abn_medic_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_abn_medic_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_upper_abn_medic_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_lower_abn_medic_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -52,8 +56,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (Airborne Engineer)";
         uniformClass = "solar_60th_Uniform_Airborne_Engineer";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_abn_engineer_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_abn_engineer_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_upper_abn_engineer_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_lower_abn_engineer_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };

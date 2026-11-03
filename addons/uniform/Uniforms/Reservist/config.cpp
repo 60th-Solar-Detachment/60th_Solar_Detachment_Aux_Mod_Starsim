@@ -30,13 +30,17 @@ class CfgVehicles {
         author = "Caleb";
         displayName = "[60th] Clone (Reservist)";
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat"};
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_P2_Base: solar_60th_Unit_P2 {
         uniformClass = "solar_60th_Uniform_P2_Base";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_res_base_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_res_base_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_upper_res_base_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_lower_res_base_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -44,8 +48,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (Reservist Medic)";
         uniformClass = "solar_60th_Uniform_P2_Medic";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_res_medic_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_res_medic_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_upper_res_medic_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_lower_res_medic_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -53,8 +57,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (Reservist Engineer)";
         uniformClass = "solar_60th_Uniform_P2_Engineer";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_res_engineer_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_res_engineer_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_upper_res_engineer_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_lower_res_engineer_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };
@@ -62,8 +66,8 @@ class CfgVehicles {
         displayName = "[60th] Clone (Reservist NCO)";
         uniformClass = "solar_60th_Uniform_P2_NCO";
         hiddenSelectionsTextures[] = {
-            "\z\solar_60th\addons\uniform\data\60_uniform_upper_res_nco_co.paa", // Upper
-            "\z\solar_60th\addons\uniform\data\60_uniform_lower_res_nco_co.paa", // Lower
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_upper_res_nco_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Uniforms\Reservist\data\60th_uniform_lower_res_nco_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
     };

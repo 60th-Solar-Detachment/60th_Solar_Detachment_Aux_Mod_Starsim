@@ -22,6 +22,7 @@ class CfgFunctions {
             class updateShownWeapon {};
             class addSecondWeapon {};
             class validateWeapons {};
+            class weaponAllowed {};
         };
     };
 };
