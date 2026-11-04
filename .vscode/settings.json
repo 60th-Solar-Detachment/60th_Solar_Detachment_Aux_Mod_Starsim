@@ -1,7 +1,0 @@
-{
-    // Every .cpp here is an Arma config, not C++. HEMTT's extension only claims config.cpp by default,
-    // so without this the C/C++ extension parses mod.cpp and reports false errors.
-    "files.associations": {
-        "*.cpp": "arma-config"
-    }
-}
