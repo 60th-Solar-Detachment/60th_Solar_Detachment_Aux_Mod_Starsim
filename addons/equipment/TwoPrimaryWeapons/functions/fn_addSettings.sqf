@@ -88,7 +88,7 @@ private _componentBeautified = ["60th Solar Detachment", "Two Primary Weapons"];
 		0
 	], //Setting properties. Varies based on type
 	0, //1: all clients share the same setting, 2: setting can’t be overwritten
-	{call FUNC(updateShownWeapon)}, //Code to execute upon setting change
+	{[] call FUNC(updateShownWeapon)}, //Code to execute upon setting change. Empty args: CBA passes the setting value as _this
 	false //Requires restart?
 ] call CBA_fnc_addSetting;
 
@@ -106,6 +106,6 @@ private _componentBeautified = ["60th Solar Detachment", "Two Primary Weapons"];
 		0
 	], //Setting properties. Varies based on type
 	0, //1: all clients share the same setting, 2: setting can’t be overwritten
-	{call FUNC(updateShownWeapon)}, //Code to execute upon setting change
+	{[] call FUNC(updateShownWeapon)}, //Code to execute upon setting change. Empty args: CBA passes the setting value as _this
 	false //Requires restart?
 ] call CBA_fnc_addSetting;
