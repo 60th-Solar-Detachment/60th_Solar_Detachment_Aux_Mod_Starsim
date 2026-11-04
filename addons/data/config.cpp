@@ -15,7 +15,7 @@ class CfgPatches {
             "IDA_Republic",             // IDA Republic weapons
             "JLTS_core"                 // JLTS
         };
-        version = "1.6.8.0";
+        version = "1.7.0.0";
     };
 };
 
