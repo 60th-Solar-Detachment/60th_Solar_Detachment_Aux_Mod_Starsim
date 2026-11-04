@@ -1,9 +1,11 @@
 // WPS's Phase2Airborne.rvmat without its StageTI. That stage made our armour, helmets and vests invisible on thermal
-ambient[] = {0.5, 0.5, 0.5, 1};
-diffuse[] = {0.7, 0.7, 0.7, 1};
+// Toned down to match the Phase 2 armour. The armour's _as map shadows most of its plates, so it takes far less ambient light
+// than this helmet (its _as is nearly all white). Its _smdi is also low gloss, so the sheen spreads over the whole helmet
+ambient[] = {0.36, 0.36, 0.36, 1};
+diffuse[] = {0.66, 0.66, 0.66, 1};
 forcedDiffuse[] = {0, 0, 0, 0};
 emmisive[] = {0, 0, 0, 1};
-specular[] = {0.3, 0.3, 0.3, 0.1};
+specular[] = {0.2, 0.2, 0.2, 0.1};
 specularPower = 50;
 PixelShaderID = "Super";
 VertexShaderID = "Super";
@@ -58,22 +60,10 @@ class Stage5 {
     };
 };
 class Stage6 {
-    texture = "#(ai,64,64,1)fresnel(3.5,1.5)";
-    uvSource = "tex";
-    class uvTransform {
-        aside[] = {1, 0, 0};
-        up[] = {0, 1, 0};
-        dir[] = {0, 0, 1};
-        pos[] = {0, 0, 0};
-    };
+    texture = "#(ai,64,64,1)fresnel(1,1)";
+    uvSource = "none";
 };
 class Stage7 {
-    texture = "a3\data_f\env_land_co.paa";
-    uvSource = "tex";
-    class uvTransform {
-        aside[] = {1, 0, 0};
-        up[] = {0, 1, 0};
-        dir[] = {0, 0, 1};
-        pos[] = {0, 0, 0};
-    };
+    texture = "a3\data_f\env_co.paa";
+    uvSource = "none";
 };
