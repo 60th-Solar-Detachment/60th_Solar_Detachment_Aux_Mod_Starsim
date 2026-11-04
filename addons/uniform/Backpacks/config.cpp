@@ -40,6 +40,9 @@ class CfgPatches {
 // 50 lb capacity (maximumLoad is in 0.1 lb units)
 #define LOAD_50LB maximumLoad = 500
 
+// RRI emergency beacon (ACE self-interaction). Ignored without RRI
+#define RRI_BEACON rri_katarnOS_hasBeacon = 1
+
 // TFAR long-range radio, same settings as the WPS long-range packs
 #define TFAR_LR \
     tf_hasLRradio = 1; \
@@ -62,6 +65,7 @@ class CfgVehicles {
     class solar_60th_Backpack_Engineer: wps_backpacks_backpack_engineer {
         scope = 2;
         author = "Caleb";
+        RRI_BEACON;
         displayName = "[60th] Engineer Backpack";
         maximumLoad = 2000; // 200 lb capacity
         TFAR_LR;
@@ -70,12 +74,14 @@ class CfgVehicles {
     class solar_60th_Backpack_MiniLR: wps_backpacks_backpack_mini_lr {
         scope = 2;
         author = "Caleb";
+        RRI_BEACON;
         displayName = "[60th] Mini-LR";
         LOAD_50LB;
     };
     class solar_60th_Backpack_DemoLR: wps_backpacks_backpack_backpackattch1lr {
         scope = 2;
         author = "Caleb";
+        RRI_BEACON;
         displayName = "[60th] Demolitions LR";
         LOAD_50LB;
     };
@@ -83,6 +89,7 @@ class CfgVehicles {
     class solar_60th_Backpack_ARC: wps_backpacks_backpack_arc {
         scope = 2;
         author = "Caleb";
+        RRI_BEACON;
         displayName = "[60th] ARC LR";
         LOAD_50LB;
     };
@@ -96,6 +103,7 @@ class CfgVehicles {
     class solar_60th_Jetpack_JT12: B_Kitbag_rgr {
         scope = 2;
         author = "Caleb";
+        RRI_BEACON;
         displayName = "[60th] JT-12 Jetpack (Billeted)";
         model = "\z\wps\addons\backpacks\Jetpack_Mandalorian.p3d";
         picture = "\z\wps\addons\backpacks\icons\IconMandalorianJumppack_co.paa";
@@ -127,6 +135,7 @@ class CfgVehicles {
     class solar_60th_Jetpack_JT12_CEN: B_Kitbag_rgr {
         scope = 2;
         author = "Caleb";
+        RRI_BEACON;
         displayName = "[60th] JT12 (CEN)";
         model = "\z\wps\addons\backpacks\Jetpack_Mandalorian.p3d";
         picture = "\z\wps\addons\backpacks\icons\IconMandalorianJumppack_co.paa";
