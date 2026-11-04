@@ -14,7 +14,8 @@
  *  Public: No
  */
 
-params [["_unit", call CBA_fnc_currentUnit]];
+params [["_unit", call CBA_fnc_currentUnit, [objNull]]];
+if (isNull _unit) exitWith {};
 
 if (!isNull objectParent _unit) exitWith {}; //Unit is in vehicle.
 

@@ -9,7 +9,10 @@ class CfgPatches {
 
 class CfgWeapons {
     // Wolfpack Studios
-    class wps_helmets_helmet_airborne;
+    class H_HelmetO_ViperSP_hex_F;
+    class wps_helmets_helmet_airborne: H_HelmetO_ViperSP_hex_F {
+        class ItemInfo;
+    };
 
     // Texture variants go below, inheriting solar_60th_Helmet_Airborne. Dawn's is in Customs
     class solar_60th_Helmet_Airborne: wps_helmets_helmet_airborne {
@@ -24,6 +27,16 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
         };
         solar_60th_hud_notify[] = {"airborne"}; // HUD Notifications panel rows: airborne condition set on the Squad Lead Panel
+        // Head armour 9 (WPS has 6), WPS's passThrough
+        class ItemInfo: ItemInfo {
+            class HitpointsProtectionInfo {
+                class Head {
+                    hitpointName = "HitHead";
+                    armor = 9;
+                    passThrough = 0.5;
+                };
+            };
+        };
     };
 
     class solar_60th_Helmet_Airborne_Base: solar_60th_Helmet_Airborne {

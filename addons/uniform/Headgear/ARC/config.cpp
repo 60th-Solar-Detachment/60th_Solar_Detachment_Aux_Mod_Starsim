@@ -9,7 +9,10 @@ class CfgPatches {
 
 class CfgWeapons {
     // Wolfpack Studios
-    class wps_helmets_helmet_arc;
+    class H_HelmetO_ViperSP_hex_F;
+    class wps_helmets_helmet_arc: H_HelmetO_ViperSP_hex_F {
+        class ItemInfo;
+    };
 
     // Texture variants go below, inheriting solar_60th_Helmet_ARC. Custom ARC helmets are in Customs
     class solar_60th_Helmet_ARC: wps_helmets_helmet_arc {
@@ -23,6 +26,16 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
             "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
+        // Head armour 9 (WPS has 6), WPS's passThrough
+        class ItemInfo: ItemInfo {
+            class HitpointsProtectionInfo {
+                class Head {
+                    hitpointName = "HitHead";
+                    armor = 9;
+                    passThrough = 0.5;
+                };
+            };
         };
     };
 

@@ -9,7 +9,10 @@ class CfgPatches {
 
 class CfgWeapons {
     // Wolfpack Studios
-    class wps_helmets_helmet_arf;
+    class H_HelmetO_ViperSP_hex_F;
+    class wps_helmets_helmet_arf: H_HelmetO_ViperSP_hex_F {
+        class ItemInfo;
+    };
 
     // Texture variants go below, inheriting solar_60th_Helmet_ARF.
     // Unlike the other helmet folders this one is in the arsenal itself: the arsenal's ARF kit and item list hand out
@@ -24,6 +27,16 @@ class CfgWeapons {
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\ARF.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
+        // Head armour 9 (WPS has 6), WPS's passThrough
+        class ItemInfo: ItemInfo {
+            class HitpointsProtectionInfo {
+                class Head {
+                    hitpointName = "HitHead";
+                    armor = 9;
+                    passThrough = 0.5;
+                };
+            };
         };
     };
 

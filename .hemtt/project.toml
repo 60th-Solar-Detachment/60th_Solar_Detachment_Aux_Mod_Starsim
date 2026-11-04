@@ -34,6 +34,7 @@ workshop = [
     "2791403093", # Better Inventory
     "3820531993", # Rowdy Rodent Industries - Core (BPR backpack rocket)
     "3827764330", # Rowdy Rodent Industries - Armoury (BPR AT rocket item)
+    "3499977893", # Advanced Dev Console
 ]
 
 # Default mods plus House Kandosii, for testing KND compatibility (hemtt launch knd)
