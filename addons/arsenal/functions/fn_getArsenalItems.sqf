@@ -365,5 +365,18 @@
     "solar_60th_Bacta_IV_250",
     "solar_60th_Bacta_IV_500",
     "solar_60th_WristGrapple_Ammo",
-    "solar_60th_1Rnd_Grapple_shell"
+    "solar_60th_1Rnd_Grapple_shell",
+    "solar_60th_DC15M_SMG",
+    "solar_60th_DC15M_Sniper",
+    "solar_60th_DC15M_GL",
+    "solar_60th_DC19",
+    "rri_armoury_mag_dc15m_smg",
+    "rri_armoury_mag_dc15m_antimat",
+    "rri_armoury_mag_dc15m_sniper",
+    "rri_armoury_mag_dc15m_Latheniol",
+    "rri_armoury_mag_dc15m_tracking",
+    "rri_armoury_mag_dc15m_ion",
+    "ShdwCmpny_45Rnd_EC30_mag_Subsonic",
+    "ShdwCmpny_10Rnd_EC30_mag_Tracerless",
+    "ShadwCmpany_Suppresor_Module_DC19"
 ]
