@@ -20,6 +20,10 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\Customs\Cake\data\60th_helmet_abn_cake_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_airborne.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
 };
 
