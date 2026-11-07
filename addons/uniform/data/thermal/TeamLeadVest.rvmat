@@ -48,7 +48,7 @@ class Stage4 {
     };
 };
 class Stage5 {
-    texture = "WPS\WPS_Vests\data\TeamLeadVest_smdi.paa";
+    texture = "Z\wps\addons\vests\data\TeamLeadVest_smdi.paa";
     uvSource = "tex";
     class uvTransform {
         aside[] = {1, 0, 0};
