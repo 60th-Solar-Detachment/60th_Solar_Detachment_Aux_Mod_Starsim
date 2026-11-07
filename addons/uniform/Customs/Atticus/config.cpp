@@ -23,6 +23,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_uniform_lower_atticus_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_arc.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_arc.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat" // Undersuit
+        };
     };
 
     // The Engineer Backpack (same capacity and radio) in Atticus's textures
@@ -55,7 +60,7 @@ class CfgWeapons {
             "#(argb,8,8,3)color(0.20784314,0.023529412,0.011764706,1,co)"
         };
         hiddenSelectionsMaterials[] = {
-            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat",
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arc.rvmat",
             "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat",
             "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_visor_red_atticus.rvmat"
         };
@@ -72,6 +77,10 @@ class CfgWeapons {
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_arc_attachment_2_atticus_co.paa", // Top
             "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_arc_attachment_1_atticus_co.paa" // Bottom
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_vest_arc_top.rvmat", // Top
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_vest_arc_bottom.rvmat" // Bottom
         };
     };
 };

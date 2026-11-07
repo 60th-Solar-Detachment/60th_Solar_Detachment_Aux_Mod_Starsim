@@ -7,7 +7,7 @@
 The unit's own kit, all in one place.
 
 ![Arma 3](https://img.shields.io/badge/Arma%203-Aux%20Mod-2b2b2b?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.7.0-4c7cc4?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.7.1-4c7cc4?style=flat-square)
 ![Built with HEMTT](https://img.shields.io/badge/built%20with-HEMTT-e0772d?style=flat-square)
 ![License](https://img.shields.io/badge/license-APL--SA-5a9e5a?style=flat-square)
 
@@ -111,6 +111,7 @@ Subscribe to all of these, or the mod won't load:
 - [Rowdy Rodent Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3820531993)
 - [Rowdy Rodent Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=3827764330)
 - [StarForge Armory](https://steamcommunity.com/sharedfiles/filedetails/?id=3020930712)
+- [Shadow Legion Armory - Starwars](https://steamcommunity.com/sharedfiles/filedetails/?id=2975351834)
 - [WebKnight Droids](https://steamcommunity.com/sharedfiles/filedetails/?id=2567352444)
 
 TFAR is optional. You only need it for the backpack radios. [Centurios Jetpack System](https://steamcommunity.com/sharedfiles/filedetails/?id=3831587277) is only needed to fly the Developer jetpacks.
@@ -140,7 +141,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **JLTS**, **WebKnight** and **Jenna's Jetpacks**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **Shadow Legion Armory**, **JLTS**, **WebKnight** and **Jenna's Jetpacks**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 

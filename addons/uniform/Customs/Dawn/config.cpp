@@ -22,6 +22,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Customs\Dawn\data\60th_uniform_lower_dawn_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_phase2.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_phase2.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat" // Undersuit
+        };
     };
 };
 
@@ -43,6 +48,10 @@ class CfgWeapons {
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\Customs\Dawn\data\60th_helmet_phase2_dawn_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_phase2.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
         };
     };
     class solar_60th_Uniform_Airborne_Dawn: solar_60th_Uniform_Airborne {
