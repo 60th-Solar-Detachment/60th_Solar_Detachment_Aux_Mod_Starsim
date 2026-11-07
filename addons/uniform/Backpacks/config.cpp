@@ -6,11 +6,14 @@ class CfgPatches {
             "solar_60th_Backpack_DemoLR",
             "solar_60th_Backpack_ARC",
             "solar_60th_Backpack_ARC_NoLR",
+            "solar_60th_Backpack_Trooper",
+            "solar_60th_Backpack_TrooperLR",
             "solar_60th_Jetpack_JT12",
             "solar_60th_Jetpack_JT12_Cadet",
             "solar_60th_Jetpack_Dawn",
             "solar_60th_Jetpack_JT12_CEN",
             "solar_60th_Jetpack_JT12_CEN_BPR",
+            "solar_60th_Jetpack_JT12_CEN_Engineer",
             "solar_60th_Jetpack_Dawn_CEN"
         };
         weapons[] = {};
@@ -58,6 +61,8 @@ class CfgVehicles {
     class wps_backpacks_backpack_mini_lr;
     class wps_backpacks_backpack_backpackattch1lr;
     class wps_backpacks_backpack_arc;
+    class wps_backpacks_backpack_trooper;
+    class wps_backpacks_backpack_trooper_lr;
     // The WPS jetpacks carry WPS's own jumppack (any class with WPC_jumppack in it, inherited or not), which would
     // fight Jenna's. So ours copy their model and texture onto the plain backpack they're built on instead
     class B_Kitbag_rgr;
@@ -97,6 +102,21 @@ class CfgVehicles {
     class solar_60th_Backpack_ARC_NoLR: solar_60th_Backpack_ARC {
         displayName = "[60th] ARC";
         tf_hasLRradio = 0;
+    };
+    // Trooper Backpack (no radio) and Trooper LR (keeps WPS's long-range radio)
+    class solar_60th_Backpack_Trooper: wps_backpacks_backpack_trooper {
+        scope = 2;
+        author = "Caleb";
+        RRI_BEACON;
+        displayName = "[60th] Trooper Backpack";
+        LOAD_50LB;
+    };
+    class solar_60th_Backpack_TrooperLR: wps_backpacks_backpack_trooper_lr {
+        scope = 2;
+        author = "Caleb";
+        RRI_BEACON;
+        displayName = "[60th] Trooper LR";
+        LOAD_50LB;
     };
 
     // Billeted: JT-12 (WPS Mandalorian jetpack model), 300 fuel, heat 1.5 (overheats after ~34 s on one key, ~15 s on two)
@@ -145,6 +165,13 @@ class CfgVehicles {
         LOAD_50LB;
         TFAR_LR;
         CJETPACK_isJetpack = 1;
+        // Top (boost) speed 195 km/h, Centurios default 150. Every CEN pack below inherits it. Centurios caps all
+        // flight at 55 m/s (~198 km/h) in its own code, so anything higher only shows on the HUD
+        CJETPACK_boostMax = 195;
+        // Tank 1000 (the Centurios maximum), 90 s of use before overheating and 90 s to cool (default 60 and 60)
+        CJETPACK_fuelCapacity = 1000;
+        CJETPACK_heatTime = 90;
+        CJETPACK_coolTime = 90;
         // Flames lined up in game with the Centurios Tune setting
         CJETPACK_nozzleCount = 2;
         CJETPACK_nozzleOffsetLeft[] = {0, -0.04, 0.05};
@@ -155,6 +182,11 @@ class CfgVehicles {
     class solar_60th_Jetpack_JT12_CEN_BPR: solar_60th_Jetpack_JT12_CEN {
         displayName = "[60th] JT12 (CEN BPR)";
         rri_bpr_hasBPR = 1;
+    };
+    // Engineer: same pack with 200 lb capacity, like the Engineer Backpack
+    class solar_60th_Jetpack_JT12_CEN_Engineer: solar_60th_Jetpack_JT12_CEN {
+        displayName = "[60th] JT12 (CEN Engineer)";
+        maximumLoad = 2000; // 200 lb capacity
     };
     class solar_60th_Jetpack_Dawn_CEN: solar_60th_Jetpack_JT12_CEN {
         displayName = "[60th] Dawn (CEN)";
@@ -196,27 +228,30 @@ class XtdGearModels {
             };
             class ARF {
                 label = "ARF";
-                values[] = { "MiniLR", "DemoLR" };
+                values[] = { "DemoLR" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class MiniLR { label = "Mini-LR"; description = "Long-range radio"; };
                 class DemoLR { label = "Demo LR"; description = "Demolitions, long-range radio"; };
             };
             class Misc {
                 label = "Misc";
-                values[] = { "Engineer", "Engineer_Atticus" };
+                values[] = { "Engineer", "Engineer_Atticus", "Trooper", "TrooperLR", "MiniLR" };
                 changeingame = 0;
                 alwaysSelectable = 1;
+                class Trooper { label = "Trooper"; description = "Trooper Backpack"; };
+                class TrooperLR { label = "Trooper LR"; description = "Trooper Backpack, long-range radio"; };
+                class MiniLR { label = "Mini-LR"; description = "Long-range radio"; };
                 class Engineer { label = "Engineer"; description = "Engineer Backpack"; };
                 class Engineer_Atticus { label = "Engineer (Atticus)"; description = "Atticus's Engineer Backpack"; };
             };
             class Developer {
                 label = "Developer";
-                values[] = { "JT12_CEN", "JT12_CEN_BPR", "Dawn_CEN" };
+                values[] = { "JT12_CEN", "JT12_CEN_BPR", "JT12_CEN_Engineer", "Dawn_CEN" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class JT12_CEN { label = "JT12 (CEN)"; description = "Jetpack, Centurios Jetpack System"; };
                 class JT12_CEN_BPR { label = "JT12 (CEN BPR)"; description = "Jetpack, Centurios Jetpack System, BPR rocket"; };
+                class JT12_CEN_Engineer { label = "JT12 (CEN Engineer)"; description = "Jetpack, Centurios Jetpack System, 200 lb capacity"; };
                 class Dawn_CEN { label = "Dawn (CEN)"; description = "Dawn's Jetpack, Centurios Jetpack System"; };
             };
         };
@@ -230,10 +265,13 @@ class XtdGearInfos {
         class solar_60th_Jetpack_Dawn       { model = "solar_60th_Backpacks"; Jetpacks = "Dawn"; };
         class solar_60th_Jetpack_JT12_CEN     { model = "solar_60th_Backpacks"; Developer = "JT12_CEN"; };
         class solar_60th_Jetpack_JT12_CEN_BPR { model = "solar_60th_Backpacks"; Developer = "JT12_CEN_BPR"; };
+        class solar_60th_Jetpack_JT12_CEN_Engineer { model = "solar_60th_Backpacks"; Developer = "JT12_CEN_Engineer"; };
         class solar_60th_Jetpack_Dawn_CEN     { model = "solar_60th_Backpacks"; Developer = "Dawn_CEN"; };
         class solar_60th_Backpack_ARC       { model = "solar_60th_Backpacks"; ARC = "ARC_LR"; };
         class solar_60th_Backpack_ARC_NoLR  { model = "solar_60th_Backpacks"; ARC = "ARC"; };
-        class solar_60th_Backpack_MiniLR    { model = "solar_60th_Backpacks"; ARF = "MiniLR"; };
+        class solar_60th_Backpack_MiniLR    { model = "solar_60th_Backpacks"; Misc = "MiniLR"; };
+        class solar_60th_Backpack_Trooper   { model = "solar_60th_Backpacks"; Misc = "Trooper"; };
+        class solar_60th_Backpack_TrooperLR { model = "solar_60th_Backpacks"; Misc = "TrooperLR"; };
         class solar_60th_Backpack_DemoLR    { model = "solar_60th_Backpacks"; ARF = "DemoLR"; };
         class solar_60th_Backpack_Engineer  { model = "solar_60th_Backpacks"; Misc = "Engineer"; };
     };

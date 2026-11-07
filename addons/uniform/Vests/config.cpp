@@ -9,7 +9,10 @@ class CfgPatches {
             "solar_60th_Vest_SquadLead",
             "solar_60th_Vest_Airborne1",
             "solar_60th_Vest_Airborne2",
-            "solar_60th_Vest_Airborne3"
+            "solar_60th_Vest_Airborne3",
+            "solar_60th_Vest_Command",
+            "solar_60th_Vest_PlatoonLead",
+            "solar_60th_Vest_Kama"
         };
         requiredVersion = 2.0;
         requiredAddons[] = {"wps_vests"};
@@ -74,6 +77,15 @@ class CfgWeapons {
         class ItemInfo;
     };
     class wps_vests_vest_AirB3: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_Cmd2: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_Pl2: wps_vests_vest_Base {
+        class ItemInfo;
+    };
+    class wps_vests_vest_Kama2: wps_vests_vest_Base {
         class ItemInfo;
     };
 
@@ -161,6 +173,40 @@ class CfgWeapons {
         hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\AirborneVest3.rvmat"};
         VEST_INFO(LEVEL_1);
     };
+    // Level 2 - Command: Command Pauldron, Platoon Lead Pauldron and Kama
+    class solar_60th_Vest_Command: wps_vests_vest_Cmd2 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Command Pauldron";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\PlatoonVest.rvmat", // Pauldron
+            "\z\solar_60th\addons\uniform\data\thermal\Kama.rvmat" // Kama
+        };
+        VEST_INFO(LEVEL_2);
+    };
+    class solar_60th_Vest_PlatoonLead: wps_vests_vest_Pl2 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Platoon Lead Pauldron";
+        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\PlatoonVest.rvmat", // Pauldron
+            "\z\solar_60th\addons\uniform\data\thermal\Kama.rvmat" // Kama
+        };
+        VEST_INFO(LEVEL_2);
+    };
+    class solar_60th_Vest_Kama: wps_vests_vest_Kama2 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Kama";
+        // WPS's material without its thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Kama.rvmat"};
+        VEST_INFO(LEVEL_2);
+    };
 };
 
 
@@ -170,7 +216,7 @@ class XtdGearModels {
         class solar_60th_Vests {
             label = "Vests";
             author = "Caleb";
-            options[] = { "ARF", "ARC", "Airborne", "Misc" };
+            options[] = { "ARF", "ARC", "Airborne", "Command", "Misc" };
 
             class ARF {
                 label = "ARF";
@@ -198,6 +244,15 @@ class XtdGearModels {
                 class Vest2     { label = "Vest 2";     description = "Airborne Vest 2, level 1"; };
                 class Vest3     { label = "Vest 3";     description = "Airborne Vest 3, level 1"; };
             };
+            class Command {
+                label = "Command";
+                values[] = { "Command", "PlatoonLead", "Kama" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Command     { label = "Command";     description = "Command Pauldron with Kama, level 2"; };
+                class PlatoonLead { label = "Platoon Lead"; description = "Platoon Lead Pauldron with Kama, level 2"; };
+                class Kama        { label = "Kama";        description = "Kama, level 2"; };
+            };
             class Misc {
                 label = "Misc";
                 values[] = { "Tanker" };
@@ -219,5 +274,8 @@ class XtdGearInfos {
         class solar_60th_Vest_Airborne2 { model = "solar_60th_Vests"; Airborne = "Vest2"; };
         class solar_60th_Vest_Airborne3 { model = "solar_60th_Vests"; Airborne = "Vest3"; };
         class solar_60th_Vest_Tanker    { model = "solar_60th_Vests"; Misc = "Tanker"; };
+        class solar_60th_Vest_Command     { model = "solar_60th_Vests"; Command = "Command"; };
+        class solar_60th_Vest_PlatoonLead { model = "solar_60th_Vests"; Command = "PlatoonLead"; };
+        class solar_60th_Vest_Kama        { model = "solar_60th_Vests"; Command = "Kama"; };
     };
 };
