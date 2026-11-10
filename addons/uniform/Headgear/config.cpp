@@ -57,15 +57,12 @@ class XtdGearModels {
             // Members' custom helmets (Customs folder). Dawn's sits under Airborne, Atlas's under ARC, Caleb's under ARF
             class Customs {
                 label = "Customs";
-                values[] = { "Cake", "Violet", "Waffle", "Nik", "Atticus", "Vash" };
+                values[] = { "Cake", "Violet", "Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Cake { label = "Cake"; description = "Airborne Helmet (Cake)"; };
                 class Violet { label = "Violet"; description = "ARC Helmet (Violet)"; };
-                class Waffle { label = "Waffle"; description = "ARC Helmet (Waffle)"; };
-                class Nik { label = "Nik"; description = "ARC Helmet (Nik)"; };
                 class Atticus { label = "Atticus"; description = "ARC Helmet (Atticus)"; };
-                class Vash { label = "Vash"; description = "ARC Helmet (Vash)"; };
             };
             // Members' custom droid heads (Customs folder)
             class Droids {

@@ -3,12 +3,12 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.02;
-        requiredAddons[] = {"cba_main", "ace_medical_engine", "jen_jetpacks_core"};
+        requiredAddons[] = {"cba_main", "ace_medical_engine", "cjetpack_main"};
     };
 };
 
-// No fall damage while wearing a jetpack (any backpack with jen_jetpacks_core_isJetpack = 1, so all three Airborne packs).
-// Jenna's Jetpacks only protects landings it controls, not someone dropping from height with the pack on.
+// No fall damage while wearing a jetpack (any backpack with CJETPACK_isJetpack = 1, so every 60th jetpack).
+// Covers someone dropping from height with the pack on, not just landings the jetpack system controls.
 // This checks every frame and scales with fall speed.
 class CfgFunctions {
     class solar_60th {

@@ -42,6 +42,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_lower_arc_base_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_arc.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_arc.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_ARC_Medic: solar_60th_Unit_ARC {
         displayName = "[60th] Clone (ARC Medic)";
@@ -51,6 +56,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_lower_arc_medic_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_arc.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_arc.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_ARC_Engineer: solar_60th_Unit_ARC {
         displayName = "[60th] Clone (ARC Engineer)";
@@ -59,6 +69,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_upper_arc_engineer_co.paa", // Upper
             "\z\solar_60th\addons\uniform\Uniforms\ARC\data\60th_uniform_lower_arc_engineer_co.paa", // Lower
             "\z\wps\addons\uniforms\data\arc\Phase2ARCArmorUndersuit_co.paa" // Undersuit
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_arc.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_arc.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUndersuit.rvmat" // Undersuit
         };
     };
 

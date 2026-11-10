@@ -48,6 +48,11 @@ class CfgWeapons {
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arc.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
     class solar_60th_Helmet_ARC_Medic: solar_60th_Helmet_ARC {
         scope = 2;
@@ -59,6 +64,11 @@ class CfgWeapons {
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arc.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
     class solar_60th_Helmet_ARC_Engineer: solar_60th_Helmet_ARC {
         scope = 2;
@@ -69,6 +79,11 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\Headgear\ARC\data\60th_helmet_arc_engineer_co.paa", // Helmet
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arc.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
         };
     };
 };

@@ -5,8 +5,8 @@ mainprefix = "z"
 
 [version]
 major = 1
-minor = 7
-patch = 2
+minor = 8
+patch = 0
 build = 0
 git_hash = 0
 
@@ -25,8 +25,7 @@ workshop = [
     "2387297579", # ZA
     "894678801", # TFAR (Task Force Arrowhead Radio 1.0)
     "2020940806", # KAT - Advanced Medical
-    "3327438842", # Jenna's Jetpacks
-    "3831587277", # Centurios Jetpack System (Developer jetpacks)
+    "3831587277", # Centurios Jetpack System
     "2291129343", # Improved Melee System (IDA knives)
     "2567352444", # WebKnight Droids
     "3388121219", # Wolfpack

@@ -55,8 +55,8 @@ All built on Wolfpack Studios' models, in our own textures.
 
 **Gear**
 - **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
-- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, JT-12 Jetpack (Billeted and Cadet) and Dawn's Jetpack. All carry 50 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
-- **No fall damage with a jetpack:** wearing the JT-12 (Billeted or Cadet) or Dawn's Jetpack means you never take damage from landing or falling. You can still be shot on the way down.
+- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, JT-12 Jetpack (Billeted, Cadet, BPR and Engineer) and Dawn's Jetpack, all flying on the Centurios Jetpack System. All carry 50 lb, except the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
+- **No fall damage with a jetpack:** wearing any 60th jetpack means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
 - **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
 
@@ -107,14 +107,14 @@ Subscribe to all of these, or the mod won't load:
 - [Just Like The Simulations - The Great War](https://steamcommunity.com/sharedfiles/filedetails/?id=1940589429)
 - [Improved Melee System](https://steamcommunity.com/sharedfiles/filedetails/?id=2291129343)
 - [Wolfpack Studios Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3388121219)
-- [Jenna's Jetpacks](https://steamcommunity.com/sharedfiles/filedetails/?id=3327438842)
+- [Centurios Jetpack System](https://steamcommunity.com/sharedfiles/filedetails/?id=3831587277)
 - [Rowdy Rodent Industries - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3820531993)
 - [Rowdy Rodent Industries - Armoury](https://steamcommunity.com/sharedfiles/filedetails/?id=3827764330)
 - [StarForge Armory](https://steamcommunity.com/sharedfiles/filedetails/?id=3020930712)
 - [Shadow Legion Armory - Starwars](https://steamcommunity.com/sharedfiles/filedetails/?id=2975351834)
 - [WebKnight Droids](https://steamcommunity.com/sharedfiles/filedetails/?id=2567352444)
 
-TFAR is optional. You only need it for the backpack radios. [Centurios Jetpack System](https://steamcommunity.com/sharedfiles/filedetails/?id=3831587277) is only needed to fly the Developer jetpacks.
+TFAR is optional. You only need it for the backpack radios.
 
 ## Building it yourself
 
@@ -141,7 +141,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **Shadow Legion Armory**, **JLTS**, **WebKnight** and **Jenna's Jetpacks**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **Shadow Legion Armory**, **JLTS**, **WebKnight** and **Centurios Jetpack System**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 
