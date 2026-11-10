@@ -28,10 +28,11 @@ class XtdGearModels {
             };
             class ARF {
                 label = "ARF";
-                values[] = { "ARF" };
+                values[] = { "ARF", "ARF_Caleb" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class ARF { label = "ARF"; description = "ARF Helmet"; };
+                class ARF_Caleb { label = "Caleb"; description = "ARF Helmet (Caleb)"; };
             };
             class Airborne {
                 label = "Airborne";
@@ -53,7 +54,7 @@ class XtdGearModels {
                 class RES_Engineer { label = "Engineer"; description = "Reservist Helmet (Engineer)"; };
                 class RES_NCO { label = "NCO"; description = "Reservist Helmet (NCO)"; };
             };
-            // Members' custom helmets (Customs folder). Dawn's sits under Airborne, Atlas's under ARC
+            // Members' custom helmets (Customs folder). Dawn's sits under Airborne, Atlas's under ARC, Caleb's under ARF
             class Customs {
                 label = "Customs";
                 values[] = { "Cake", "Violet", "Waffle", "Nik", "Atticus", "Vash" };
