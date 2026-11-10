@@ -25,7 +25,7 @@ class XtdGearModels {
                 class ARC_Medic { label = "Medic"; description = "ARC Armour (Medic)"; };
                 class ARC_Engineer { label = "Engineer"; description = "ARC Armour (Engineer)"; };
             };
-            // Caleb's is in Customs
+            // Caleb's (config in the Customs folder)
             class ARF {
                 label = "ARF";
                 values[] = { "ARF_Caleb" };
