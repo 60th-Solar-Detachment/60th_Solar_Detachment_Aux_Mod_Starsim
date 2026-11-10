@@ -11,7 +11,7 @@ class CfgPatches {
 
 // Firepuncher, 5 spare DC-17S cells and 10 spare Firepuncher magazines, ARF Vest and helmet, NVG Chip
 #define ARF_WEAPONS ROLE_WEAPONS("solar_60th_Firepuncher")
-#define ARF_MAGAZINES ROLE_MAGAZINES("ls_magazine_firepuncher"), X5("3AS_16Rnd_EC20_Mag"), X10("ls_magazine_firepuncher")
+#define ARF_MAGAZINES ROLE_MAGAZINES("solar_60th_773_mag"), X5("3AS_16Rnd_EC20_Mag"), X10("solar_60th_773_mag")
 #define ARF_LINKED ROLE_LINKED("solar_60th_Vest_ARF","solar_60th_Helmet_ARF_Base","solar_60th_NVG_Chip")
 
 class CfgVehicles {
