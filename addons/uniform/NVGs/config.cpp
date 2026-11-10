@@ -45,6 +45,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] P2 NVG Visor";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_nvg_base_co.paa", "\z\wps\addons\attachments\data\nvg\NVGGogglesLight_co.paa"}; // Visor, Light
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_nvg_p1.rvmat", "\z\wps\addons\attachments\data\nvg\NVGGogglesLight.rvmat"};
         NO_OVERLAY;
         NVG_THERMAL;
     };
@@ -53,6 +55,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Rangefinder";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_rangefinder_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_facewear_rangefinder.rvmat"};
         NO_OVERLAY;
         NVG_THERMAL;
     };
@@ -61,6 +65,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Heavy Visor 1";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_visor1_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_facewear_cc_visor1.rvmat"};
         NO_OVERLAY;
         NVG_THERMAL;
     };
@@ -69,6 +75,8 @@ class CfgWeapons {
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Heavy Visor 2";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_visor2_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_facewear_cc_visor2.rvmat"};
         NO_OVERLAY;
         NVG_THERMAL;
     };
@@ -91,10 +99,11 @@ class XtdGearModels {
             };
             class ARC {
                 label = "ARC";
-                values[] = { "Rangefinder" };
+                values[] = { "Rangefinder", "Heavy3_Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Rangefinder { label = "Rangefinder"; description = "Rangefinder"; };
+                class Heavy3_Atticus { label = "Heavy Visor 3 (Atticus)"; description = "Atticus's Heavy Visor 3"; };
             };
             class Misc {
                 label = "Misc";

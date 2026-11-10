@@ -12,6 +12,7 @@ class CfgPatches {
             "solar_60th_Jetpack_JT12_Cadet",
             "solar_60th_Jetpack_JT12_BPR",
             "solar_60th_Jetpack_JT12_Engineer",
+            "solar_60th_Jetpack_JT12_ARF",
             "solar_60th_Jetpack_Dawn"
         };
         weapons[] = {};
@@ -70,7 +71,7 @@ class CfgVehicles {
         displayName = "[60th] Demolitions LR";
         hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\Backpacks\data\60th_backpack_arf_co.paa"};
         hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_backpack_demolr.rvmat"};
-        LOAD_50LB;
+        maximumLoad = 1500; // 150 lb capacity, keeps WPS's long-range radio
     };
     // ARC LR keeps the old class name, so saved loadouts, the arsenal kits and the ARC unit keep their radio
     class solar_60th_Backpack_ARC: wps_backpacks_backpack_arc {
@@ -151,6 +152,11 @@ class CfgVehicles {
         displayName = "[60th] JT-12 Jetpack (Engineer)";
         maximumLoad = 2000; // 200 lb capacity
     };
+    // ARF: same pack (Billeted texture, long-range radio) with 150 lb capacity, like the Demolitions LR
+    class solar_60th_Jetpack_JT12_ARF: solar_60th_Jetpack_JT12 {
+        displayName = "[60th] JT-12 Jetpack (ARF)";
+        maximumLoad = 1500; // 150 lb capacity
+    };
     // Dawn: WPS Cody jetpack model, same flight as Billeted
     class solar_60th_Jetpack_Dawn: solar_60th_Jetpack_JT12 {
         displayName = "[60th] Dawn's Jetpack";
@@ -194,10 +200,11 @@ class XtdGearModels {
             };
             class ARF {
                 label = "ARF";
-                values[] = { "DemoLR" };
+                values[] = { "DemoLR", "JT12_ARF" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class DemoLR { label = "Demo LR"; description = "Demolitions, long-range radio"; };
+                class DemoLR { label = "Demo LR"; description = "Demolitions, long-range radio, 150 lb capacity"; };
+                class JT12_ARF { label = "JT-12 (ARF)"; description = "Jetpack, long-range radio, 150 lb capacity"; };
             };
             class Misc {
                 label = "Misc";
@@ -227,6 +234,7 @@ class XtdGearInfos {
         class solar_60th_Backpack_Trooper   { model = "solar_60th_Backpacks"; Misc = "Trooper"; };
         class solar_60th_Backpack_TrooperLR { model = "solar_60th_Backpacks"; Misc = "TrooperLR"; };
         class solar_60th_Backpack_DemoLR    { model = "solar_60th_Backpacks"; ARF = "DemoLR"; };
+        class solar_60th_Jetpack_JT12_ARF   { model = "solar_60th_Backpacks"; ARF = "JT12_ARF"; };
         class solar_60th_Backpack_Engineer  { model = "solar_60th_Backpacks"; Misc = "Engineer"; };
     };
 };

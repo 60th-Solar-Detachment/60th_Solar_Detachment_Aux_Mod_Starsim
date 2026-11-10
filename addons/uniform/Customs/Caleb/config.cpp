@@ -48,6 +48,11 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\Customs\Caleb\data\60th_helmet_arf_caleb_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
+        // Keeps the thermal material it had before the base ARF helmet moved to plastoid
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\data\thermal\ARF.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
 };
 

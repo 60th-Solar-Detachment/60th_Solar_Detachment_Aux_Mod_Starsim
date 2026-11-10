@@ -25,12 +25,13 @@ class XtdGearModels {
                 class ARC_Medic { label = "Medic"; description = "ARC Armour (Medic)"; };
                 class ARC_Engineer { label = "Engineer"; description = "ARC Armour (Engineer)"; };
             };
-            // Caleb's (config in the Customs folder)
+            // Base (Uniforms\ARF) and Caleb's (config in the Customs folder)
             class ARF {
                 label = "ARF";
-                values[] = { "ARF_Caleb" };
+                values[] = { "ARF_Base", "ARF_Caleb" };
                 changeingame = 0;
                 alwaysSelectable = 1;
+                class ARF_Base { label = "Base"; description = "ARF Armour (Base)"; };
                 class ARF_Caleb { label = "Caleb"; description = "ARF Armour (Caleb)"; };
             };
             class Airborne {
