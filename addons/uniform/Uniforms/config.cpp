@@ -14,7 +14,7 @@ class XtdGearModels {
         class solar_60th_Uniforms {
             label = "Uniforms";
             author = "Caleb";
-            options[] = { "ARC", "Airborne", "Reservist", "Customs", "Droids" };
+            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Customs", "Droids" };
 
             class ARC {
                 label = "ARC";
@@ -24,6 +24,14 @@ class XtdGearModels {
                 class ARC_Base { label = "Base"; description = "ARC Armour (Base)"; };
                 class ARC_Medic { label = "Medic"; description = "ARC Armour (Medic)"; };
                 class ARC_Engineer { label = "Engineer"; description = "ARC Armour (Engineer)"; };
+            };
+            // Caleb's is in Customs
+            class ARF {
+                label = "ARF";
+                values[] = { "ARF_Caleb" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class ARF_Caleb { label = "Caleb"; description = "ARF Armour (Caleb)"; };
             };
             class Airborne {
                 label = "Airborne";
@@ -45,10 +53,10 @@ class XtdGearModels {
                 class RES_Engineer { label = "Engineer"; description = "Reservist Armour (Engineer)"; };
                 class RES_NCO { label = "NCO"; description = "Reservist Armour (NCO)"; };
             };
-            // Members' custom armour (Customs folder). Dawn's sits under Airborne
+            // Members' custom armour (Customs folder). Dawn's sits under Airborne, Caleb's under ARF
             class Customs {
                 label = "Customs";
-                values[] = { "Violet", "Waffle", "Nik", "Atticus", "Vash", "Caleb" };
+                values[] = { "Violet", "Waffle", "Nik", "Atticus", "Vash" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Violet { label = "Violet"; description = "Violet's Armour"; };
@@ -56,7 +64,6 @@ class XtdGearModels {
                 class Nik { label = "Nik"; description = "Nik's Armour"; };
                 class Atticus { label = "Atticus"; description = "Atticus's Armour"; };
                 class Vash { label = "Vash"; description = "Vash's Armour"; };
-                class Caleb { label = "Caleb"; description = "Caleb's Armour (Airborne)"; };
             };
             // Members' custom droid outfits (Customs folder)
             class Droids {

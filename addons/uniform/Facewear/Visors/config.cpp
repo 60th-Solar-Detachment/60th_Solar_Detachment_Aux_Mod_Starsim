@@ -44,14 +44,14 @@ class CfgGlasses {
     };
 };
 
-// ACE Arsenal Extended: every facewear in one "Facewear" entry, one category per role (the ARF Flap is in
-// Facewear\ARF and points at Misc here)
+// ACE Arsenal Extended: every facewear in one "Facewear" entry, one category per role (the ARF Flaps are in
+// Facewear\ARF and Customs, and point at ARF here)
 class XtdGearModels {
     class CfgGlasses {
         class solar_60th_Facewear_Visors {
             label = "Facewear";
             author = "Caleb";
-            options[] = { "ARC", "Misc" };
+            options[] = { "ARC", "ARF", "Misc" };
 
             class ARC {
                 label = "ARC";
@@ -62,14 +62,21 @@ class XtdGearModels {
                 class CC2 { label = "Commander 2"; description = "Commander Visor 2"; };
                 class Rangefinder { label = "Rangefinder"; description = "Rangefinder, look only"; };
             };
+            class ARF {
+                label = "ARF";
+                values[] = { "ARF_Flap", "ARF_Caleb" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class ARF_Flap { label = "ARF Flap"; description = "ARF Flap"; };
+                class ARF_Caleb { label = "Caleb"; description = "ARF Flap (Caleb)"; };
+            };
             class Misc {
                 label = "Misc";
-                values[] = { "P1", "P1_Flipped", "ARF_Flap" };
+                values[] = { "P1", "P1_Flipped" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class P1 { label = "P1 Visor"; description = "P1 Visor, down"; };
                 class P1_Flipped { label = "P1 Visor (Flipped)"; description = "P1 Visor, flipped up"; };
-                class ARF_Flap { label = "ARF Flap"; description = "ARF Flap"; };
             };
         };
     };
