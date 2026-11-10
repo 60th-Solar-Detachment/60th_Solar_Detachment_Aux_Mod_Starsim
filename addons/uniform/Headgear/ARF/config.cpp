@@ -23,9 +23,13 @@ class CfgWeapons {
         author = "Caleb";
         displayName = "[60th] Clone ARF Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARF helmet inherits it
-        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        // 60th ARF Base texture on the plastoid material (no thermal stage, so it still shows on thermal)
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Headgear\ARF\data\60th_helmet_arf_base_co.paa", // Helmet
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
         hiddenSelectionsMaterials[] = {
-            "\z\solar_60th\addons\uniform\data\thermal\ARF.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arf.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
         };
         // Head armour 9 (WPS has 6), WPS's passThrough
@@ -41,7 +45,7 @@ class CfgWeapons {
     };
 
     // The same helmet under its old name, kept for saved loadouts and the ARF unit. Out of the arsenal so it doesn't
-    // show twice. WPS texture until ours come in
+    // show twice
     class solar_60th_Helmet_ARF_Base: solar_60th_Helmet_ARF {
         scope = 2;
         scopeArsenal = 0;

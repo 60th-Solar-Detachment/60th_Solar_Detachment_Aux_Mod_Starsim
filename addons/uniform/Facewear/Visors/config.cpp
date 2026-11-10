@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// Look-only versions of the helmet attachments, for the facewear slot. The working ones (night vision, thermal)
+// Look-only versions of the helmet attachments, for the facewear slot, in the 60th textures from NVGs\data. The working ones (night vision, thermal)
 // are in NVGs\config.cpp
 class CfgGlasses {
     // Wolfpack Studios
@@ -21,26 +21,38 @@ class CfgGlasses {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] Commander Visor 1";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_visor1_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_facewear_cc_visor1.rvmat"};
     };
     class solar_60th_Facewear_CC_Visor2: wps_attachments_facewear_cc_phase2_visor_2 {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] Commander Visor 2";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_visor2_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_facewear_cc_visor2.rvmat"};
     };
     class solar_60th_Facewear_Rangefinder: wps_attachments_facewear_cc_rangefinder_arc {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] Rangefinder (Facewear)";
+        hiddenSelections[] = {"camo"};
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_rangefinder_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_facewear_rangefinder.rvmat"};
     };
     class solar_60th_Facewear_P1_Visor_Flipped: wps_attachments_facewear_cc_nvg_p1_off {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] P1 Visor (Flipped)";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_nvg_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_nvg_p1.rvmat"};
     };
     class solar_60th_Facewear_P1_Visor: wps_attachments_facewear_cc_nvg_p1_on {
         scope = 2;
         author = "Caleb";
         displayName = "[60th] P1 Visor";
+        hiddenSelections[] = {"Camo"};
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\NVGs\data\60th_nvg_base_co.paa"};
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_nvg_p1.rvmat"};
     };
 };
 

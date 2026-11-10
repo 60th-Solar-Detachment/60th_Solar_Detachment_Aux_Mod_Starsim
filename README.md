@@ -55,7 +55,7 @@ All built on Wolfpack Studios' models, in our own textures.
 
 **Gear**
 - **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
-- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, JT-12 Jetpack (Billeted, Cadet, BPR and Engineer) and Dawn's Jetpack, all flying on the Centurios Jetpack System. All carry 50 lb, except the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
+- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, and the JT-12 Jetpack (Billeted, Cadet, BPR, Engineer and ARF) and Dawn's Jetpack, which fly on the Centurios Jetpack System. All carry 50 lb, except the Demolitions LR and JT-12 (ARF) at 150 lb and the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
 - **No fall damage with a jetpack:** wearing any 60th jetpack means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
 - **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
