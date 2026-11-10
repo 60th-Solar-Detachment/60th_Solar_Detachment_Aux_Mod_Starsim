@@ -63,12 +63,12 @@ class CfgWeapons {
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_helmet_arc_atticus_co.paa",
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa",
-            "#(argb,8,8,3)color(0.20784314,0.023529412,0.011764706,1,co)"
+            "#(argb,8,8,3)color(0.09411765,0.08627451,0.1882353,1,co)"
         };
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arc.rvmat",
             "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat",
-            "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_visor_red_atticus.rvmat"
+            "\z\solar_60th\addons\uniform\Customs\Atticus\data\60th_visor_blue_atticus.rvmat"
         };
     };
     class solar_60th_Uniform_ARC_Atticus: solar_60th_Uniform_ARC {

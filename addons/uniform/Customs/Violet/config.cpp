@@ -46,12 +46,12 @@ class CfgWeapons {
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\Customs\Violet\data\60th_helmet_arc_violet_co.paa", // Helmet
             "\z\wps\addons\helmets\data\arc\ARCLight_co.paa", // Light
-            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+            "#(argb,8,8,3)color(0.25882354,0.074509807,0.44313726,1,co)" // Visor
         };
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_arc.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
-            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+            "\z\solar_60th\addons\uniform\Customs\Violet\data\60th_visor_purple_violet.rvmat" // Visor
         };
     };
     class solar_60th_Uniform_ARC_Violet: solar_60th_Uniform_ARC {
