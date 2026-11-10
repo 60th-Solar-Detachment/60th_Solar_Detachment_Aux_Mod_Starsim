@@ -47,6 +47,10 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\Headgear\Airborne\data\60th_helmet_abn_base_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_airborne.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
     class solar_60th_Helmet_Airborne_Medic: solar_60th_Helmet_Airborne {
         scope = 2;
@@ -57,6 +61,10 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\Headgear\Airborne\data\60th_helmet_abn_medic_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_airborne.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
+        };
     };
     class solar_60th_Helmet_Airborne_Engineer: solar_60th_Helmet_Airborne {
         scope = 2;
@@ -66,6 +74,10 @@ class CfgWeapons {
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\Headgear\Airborne\data\60th_helmet_abn_engineer_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_helmet_airborne.rvmat", // Helmet
+            "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
         };
     };
 };

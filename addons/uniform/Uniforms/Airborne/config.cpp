@@ -42,6 +42,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_lower_abn_base_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_phase2.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_phase2.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_Airborne_Medic: solar_60th_Unit_Airborne {
         displayName = "[60th] Clone (Airborne Medic)";
@@ -51,6 +56,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_lower_abn_medic_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
         };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_phase2.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_phase2.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat" // Undersuit
+        };
     };
     class solar_60th_Unit_Airborne_Engineer: solar_60th_Unit_Airborne {
         displayName = "[60th] Clone (Airborne Engineer)";
@@ -59,6 +69,11 @@ class CfgVehicles {
             "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_upper_abn_engineer_co.paa", // Upper
             "\z\solar_60th\addons\uniform\Uniforms\Airborne\data\60th_uniform_lower_abn_engineer_co.paa", // Lower
             "\z\wps\addons\uniforms\data\phase2\Phase2ArmorUndersuit_co.paa" // Undersuit
+        };
+        hiddenSelectionsMaterials[] = {
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_upper_phase2.rvmat", // Upper
+            "\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_uniform_lower_phase2.rvmat", // Lower
+            "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUndersuit.rvmat" // Undersuit
         };
     };
 };

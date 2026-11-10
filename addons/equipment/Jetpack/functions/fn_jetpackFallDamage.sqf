@@ -27,7 +27,7 @@ if (!isNull _protected) exitWith {
 };
 
 if (!alive _unit || {!isNull objectParent _unit} || {isTouchingGround _unit}) exitWith {};
-if (getNumber (configFile >> "CfgVehicles" >> backpack _unit >> "jen_jetpacks_core_isJetpack") != 1) exitWith {};
+if (getNumber (configFile >> "CfgVehicles" >> backpack _unit >> "CJETPACK_isJetpack") != 1) exitWith {};
 
 // Leave it alone if Zeus or the mission already made them invincible
 if !(_unit getVariable ["ace_medical_allowDamage", true]) exitWith {};

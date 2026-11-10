@@ -56,14 +56,12 @@ class XtdGearModels {
             // Members' custom armour (Customs folder). Dawn's sits under Airborne, Caleb's under ARF
             class Customs {
                 label = "Customs";
-                values[] = { "Violet", "Waffle", "Nik", "Atticus", "Vash" };
+                values[] = { "Cake", "Violet", "Atticus" };
                 changeingame = 0;
                 alwaysSelectable = 1;
+                class Cake { label = "Cake"; description = "Cake's Armour"; };
                 class Violet { label = "Violet"; description = "Violet's Armour"; };
-                class Waffle { label = "Waffle"; description = "Waffle's Armour"; };
-                class Nik { label = "Nik"; description = "Nik's Armour"; };
                 class Atticus { label = "Atticus"; description = "Atticus's Armour"; };
-                class Vash { label = "Vash"; description = "Vash's Armour"; };
             };
             // Members' custom droid outfits (Customs folder)
             class Droids {
