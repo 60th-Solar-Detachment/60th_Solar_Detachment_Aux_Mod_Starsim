@@ -44,13 +44,14 @@ class CfgPatches {
         HITPOINT(Arms,"HitArms",16,0.3); \
     }
 
-// Container, weight and protection level for a vest
-#define VEST_INFO(LEVEL) \
+// Container, weight and protection level for a vest. Supply150 = 15 lb, Supply300 = 30 lb
+#define VEST_INFO_LOAD(LEVEL,SUPPLY) \
     class ItemInfo: ItemInfo { \
-        containerClass = "Supply150"; \
+        containerClass = SUPPLY; \
         mass = 80; \
         LEVEL; \
     }
+#define VEST_INFO(LEVEL) VEST_INFO_LOAD(LEVEL,"Supply150")
 
 class CfgWeapons {
     // Wolfpack Studios
@@ -112,7 +113,7 @@ class CfgWeapons {
         hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\ARFVest.rvmat"};
         VEST_INFO(LEVEL_2);
     };
-    // Level 2 - Modular (ARF)
+    // Level 2 - Modular (ARF), 30 lb
     class solar_60th_Vest_Modular: wps_vests_vest_modular {
         scope = 2;
         scopeArsenal = 2;
@@ -120,7 +121,17 @@ class CfgWeapons {
         displayName = "[60th] Modular Vest";
         // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
         hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\MWVest.rvmat"};
-        VEST_INFO(LEVEL_2);
+        VEST_INFO_LOAD(LEVEL_2,"Supply300");
+    };
+    // Level 2 - Kama (ARF), 30 lb
+    class solar_60th_Vest_Kama: wps_vests_vest_Kama2 {
+        scope = 2;
+        scopeArsenal = 2;
+        author = "Caleb";
+        displayName = "[60th] Kama";
+        // WPS's material without its thermal stage, so it shows on thermal (uniform\data\thermal)
+        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Kama.rvmat"};
+        VEST_INFO_LOAD(LEVEL_2,"Supply300");
     };
     // Level 1 - Tank Crew
     class solar_60th_Vest_Tanker: wps_vests_vest_Tanker {
@@ -173,7 +184,7 @@ class CfgWeapons {
         hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\AirborneVest3.rvmat"};
         VEST_INFO(LEVEL_1);
     };
-    // Level 2 - Command: Command Pauldron, Platoon Lead Pauldron and Kama
+    // Level 2 - Command: Command Pauldron and Platoon Lead Pauldron
     class solar_60th_Vest_Command: wps_vests_vest_Cmd2 {
         scope = 2;
         scopeArsenal = 2;
@@ -198,15 +209,6 @@ class CfgWeapons {
         };
         VEST_INFO(LEVEL_2);
     };
-    class solar_60th_Vest_Kama: wps_vests_vest_Kama2 {
-        scope = 2;
-        scopeArsenal = 2;
-        author = "Caleb";
-        displayName = "[60th] Kama";
-        // WPS's material without its thermal stage, so it shows on thermal (uniform\data\thermal)
-        hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\data\thermal\Kama.rvmat"};
-        VEST_INFO(LEVEL_2);
-    };
 };
 
 
@@ -220,11 +222,12 @@ class XtdGearModels {
 
             class ARF {
                 label = "ARF";
-                values[] = { "Modular", "Pouches" };
+                values[] = { "Modular", "Pouches", "Kama" };
                 changeingame = 0;
                 alwaysSelectable = 1;
-                class Modular { label = "Modular"; description = "Modular Vest, level 2"; };
+                class Modular { label = "Modular"; description = "Modular Vest, level 2, 30 lb"; };
                 class Pouches { label = "Pouches"; description = "ARF Vest, level 2"; };
+                class Kama    { label = "Kama";    description = "Kama, level 2, 30 lb"; };
             };
             class ARC {
                 label = "ARC";
@@ -247,12 +250,11 @@ class XtdGearModels {
             };
             class Command {
                 label = "Command";
-                values[] = { "Command", "PlatoonLead", "Kama" };
+                values[] = { "Command", "PlatoonLead" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class Command     { label = "Command";     description = "Command Pauldron with Kama, level 2"; };
                 class PlatoonLead { label = "Platoon Lead"; description = "Platoon Lead Pauldron with Kama, level 2"; };
-                class Kama        { label = "Kama";        description = "Kama, level 2"; };
             };
             class Misc {
                 label = "Misc";
@@ -269,6 +271,7 @@ class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Vest_Modular   { model = "solar_60th_Vests"; ARF = "Modular"; };
         class solar_60th_Vest_ARF       { model = "solar_60th_Vests"; ARF = "Pouches"; };
+        class solar_60th_Vest_Kama      { model = "solar_60th_Vests"; ARF = "Kama"; };
         class solar_60th_Vest_ARC       { model = "solar_60th_Vests"; ARC = "Plating"; };
         class solar_60th_Vest_SquadLead { model = "solar_60th_Vests"; Airborne = "SquadLead"; };
         class solar_60th_Vest_Airborne1 { model = "solar_60th_Vests"; Airborne = "Vest1"; };
@@ -277,6 +280,5 @@ class XtdGearInfos {
         class solar_60th_Vest_Tanker    { model = "solar_60th_Vests"; Misc = "Tanker"; };
         class solar_60th_Vest_Command     { model = "solar_60th_Vests"; Command = "Command"; };
         class solar_60th_Vest_PlatoonLead { model = "solar_60th_Vests"; Command = "PlatoonLead"; };
-        class solar_60th_Vest_Kama        { model = "solar_60th_Vests"; Command = "Kama"; };
     };
 };
