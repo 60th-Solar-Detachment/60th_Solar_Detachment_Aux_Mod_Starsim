@@ -5,7 +5,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {"solar_60th_muzzle_DC17S_Suppressor"};
         requiredVersion = 2.0;
-        requiredAddons[] = {"3AS_Main", "3AS_Weapons_ACC"};
+        requiredAddons[] = {"3AS_Main", "3AS_Weapons_ACC", "ShadowLegion_Aux_Weapons"};
     };
 };
 
@@ -13,16 +13,13 @@ class CfgPatches {
 // shared lists in weapons\script_attachments.hpp
 
 class CfgSoundShaders {
-    // Muffled blaster: 3AS's DC-15S shot, quiet and short range
+    // Muffled blaster: Shadow Legion's DC-19 suppressor module shot, heard out to the same 300 m as on their DC-19
     class solar_60th_Blaster_Suppressed_SoundShader {
         samples[] = {
-            {"3AS\3AS_Main\Sounds\DC15S\DC15s_Shot_1.ogg", 1},
-            {"3AS\3AS_Main\Sounds\DC15S\DC15S_Shot_2.ogg", 1},
-            {"3AS\3AS_Main\Sounds\DC15S\DC15S_Shot_3.ogg", 1},
-            {"3AS\3AS_Main\Sounds\DC15S\DC15S_Shot_4.ogg", 1}
+            {"ShadowLegion_Weapons\data\DC19Surpressed.ogg", 1}
         };
-        volume = 0.35;
-        range = 150;
+        volume = 1;
+        range = 300;
     };
 };
 
