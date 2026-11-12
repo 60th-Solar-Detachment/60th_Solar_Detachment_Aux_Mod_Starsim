@@ -54,8 +54,9 @@ All built on Wolfpack Studios' models, in our own textures.
 - The HUD's Status panel shows your SR and LR radio channels, lights up TX while you transmit and RX when someone else is on your channel, and shows the airborne condition on Airborne helmets
 
 **Gear**
-- **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
-- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, and the JT-12 Jetpack (Billeted, Cadet, BPR, Engineer and ARF) and Dawn's Jetpack, which fly on the Centurios Jetpack System. All carry 50 lb, except the Demolitions LR and JT-12 (ARF) at 150 lb and the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
+- **Vests:** SL Vest, Suspenders, Vest 1 and Pouches (universal, level 2), Squad Bag (Airborne, level 1), ARC Vest (level 3), Command Pauldron (level 2), and the ARF Kama and Modular Vest (level 2, 30 lb)
+- **Backpacks:** Engineer Backpack, CT Backpack, CT LR Backpack and Base Backpack (universal), ARC Backpack, ARF Mini LR and ARF LR, and the JT-12 Jetpack (Billeted, Cadet, BPR, Engineer and ARF) and Dawn's Jetpack, which fly on the Centurios Jetpack System. All carry 50 lb, except the Mini LR, ARF LR and JT-12 (ARF) at 150 lb and the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Engineer Backpack, CT LR Backpack, ARC Backpack, Mini LR, ARF LR and jetpacks are long-range radios if you run TFAR.
+- **Members' customs** have their own "Custom ..." entry on each arsenal tab, sorted into ARF, ARC, Airborne and Droids
 - **No fall damage with a jetpack:** wearing any 60th jetpack means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
 - **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
