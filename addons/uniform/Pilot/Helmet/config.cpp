@@ -26,17 +26,22 @@ class CfgWeapons {
         };
     };
 
-    // WPS texture until ours come in
+    // Pilot helmets: our upper and lower, WPS's visor
     class solar_60th_Helmet_Pilot_Base: solar_60th_Helmet_Pilot {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone Pilot Helmet (Base)";
+        hiddenSelectionsTextures[] = {
+            "\z\solar_60th\addons\uniform\Pilot\Helmet\data\60th_helmet_upper_pilot_base_co.paa", // Upper
+            "\z\solar_60th\addons\uniform\Pilot\Helmet\data\60th_helmet_lower_pilot_base_co.paa", // Lower
+            "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
+        };
     };
 };
 
-// ACE Arsenal Extended: the "Misc Helmets" entry (Common\config.cpp)
+// ACE Arsenal Extended: one "Helmets" entry for every helmet (Common\config.cpp)
 class XtdGearInfos {
     class CfgWeapons {
-        class solar_60th_Helmet_Pilot_Base { model = "solar_60th_Helmets_Misc"; Helmet = "Pilot"; };
+        class solar_60th_Helmet_Pilot_Base { model = "solar_60th_Helmets"; Pilot = "PLT_Base"; };
     };
 };

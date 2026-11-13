@@ -17,7 +17,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.0;
-        requiredAddons[] = {"solar_60th_uniform_Universal_Vest", "solar_60th_uniform_Airborne_Vest", "solar_60th_uniform_ARC_Vest", "solar_60th_uniform_Command_Vest", "solar_60th_uniform_ARF_Vest"};
+        requiredAddons[] = {"solar_60th_uniform_Universal_Vest", "solar_60th_uniform_Airborne_Vest", "solar_60th_uniform_ARC_Vest", "solar_60th_uniform_Command_Vest", "solar_60th_uniform_ARF_Vest", "solar_60th_uniform_Pilot_Vest"};
     };
     class solar_60th_uniform_Backpacks {
         units[] = {};
@@ -47,7 +47,7 @@ class XtdGearModels {
         class solar_60th_Helmets {
             label = "Helmets";
             author = "Caleb";
-            options[] = { "ARC", "ARF", "Airborne", "Reservist" };
+            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Pilot" };
 
             class ARC {
                 label = "ARC";
@@ -84,9 +84,16 @@ class XtdGearModels {
                 class RES_Engineer { label = "Engineer"; description = "Reservist Helmet (Engineer)"; };
                 class RES_NCO { label = "NCO"; description = "Reservist Helmet (NCO)"; };
             };
+            class Pilot {
+                label = "Pilot";
+                values[] = { "PLT_Base" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class PLT_Base { label = "Base"; description = "Pilot Helmet (Base)"; };
+            };
         };
 
-        // The other helmets (BARC, Engineer, Pilot, Tanker, Phase 1, Phase 2) in their own "Misc Helmets" entry
+        // The other helmets (BARC, Engineer, Tanker, Phase 1, Phase 2) in their own "Misc Helmets" entry
         class solar_60th_Helmets_Misc {
             label = "Misc Helmets";
             author = "Caleb";
@@ -94,12 +101,11 @@ class XtdGearModels {
 
             class Helmet {
                 label = "Helmet";
-                values[] = { "BARC", "Engineer", "Pilot", "Tanker", "Phase1", "Phase2" };
+                values[] = { "BARC", "Engineer", "Tanker", "Phase1", "Phase2" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class BARC { label = "BARC"; description = "BARC Helmet"; };
                 class Engineer { label = "Engineer"; description = "Engineer Helmet"; };
-                class Pilot { label = "Pilot"; description = "Pilot Helmet"; };
                 class Tanker { label = "Tanker"; description = "Tanker Helmet"; };
                 class Phase1 { label = "Phase 1"; description = "Phase 1 Helmet"; };
                 class Phase2 { label = "Phase 2"; description = "Phase 2 Helmet"; };
@@ -109,7 +115,7 @@ class XtdGearModels {
         class solar_60th_Uniforms {
             label = "Uniforms";
             author = "Caleb";
-            options[] = { "ARC", "ARF", "Airborne", "Reservist" };
+            options[] = { "ARC", "ARF", "Airborne", "Reservist", "Pilot" };
 
             class ARC {
                 label = "ARC";
@@ -146,12 +152,19 @@ class XtdGearModels {
                 class RES_Engineer { label = "Engineer"; description = "Reservist Armour (Engineer)"; };
                 class RES_NCO { label = "NCO"; description = "Reservist Armour (NCO)"; };
             };
+            class Pilot {
+                label = "Pilot";
+                values[] = { "PLT_Base" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class PLT_Base { label = "Base"; description = "Pilot Armour (Base)"; };
+            };
         };
 
         class solar_60th_Vests {
             label = "Vests";
             author = "Caleb";
-            options[] = { "Universal", "Airborne", "ARC", "Command", "ARF" };
+            options[] = { "Universal", "Airborne", "ARC", "Command", "ARF", "Pilot" };
 
             class Universal {
                 label = "Universal";
@@ -191,6 +204,13 @@ class XtdGearModels {
                 alwaysSelectable = 1;
                 class Kama    { label = "Kama";    description = "Kama, level 2, 30 lb"; };
                 class Modular { label = "Modular"; description = "Modular Vest, level 2, 30 lb"; };
+            };
+            class Pilot {
+                label = "Pilot";
+                values[] = { "Harness" };
+                changeingame = 0;
+                alwaysSelectable = 1;
+                class Harness { label = "Pilot Harness"; description = "Pilot Harness, level 2"; };
             };
         };
 
