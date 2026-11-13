@@ -4,7 +4,7 @@ class CfgPatches {
         author = "60th Aux Team";
         units[] = {"solar_60th_arquitens"};
         weapons[] = {};
-        requiredVersion = 2.8;
+        requiredVersion = 2.0;
         requiredAddons[] = {"solar_60th_main", "A3_Structures_F"};
     };
 };
