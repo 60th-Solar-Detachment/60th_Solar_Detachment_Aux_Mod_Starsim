@@ -5,8 +5,8 @@ mainprefix = "z"
 
 [version]
 major = 1
-minor = 8
-patch = 2
+minor = 9
+patch = 0
 build = 0
 git_hash = 0
 

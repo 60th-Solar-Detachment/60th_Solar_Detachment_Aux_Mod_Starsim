@@ -39,14 +39,6 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - The empty supply category has a different display name from the BLUFOR faction so Zeus Enhanced's empty-tree decluttering keeps the arsenal visible
 - Requires the aux mod on the server; the server RPT reports `[60th Zeus] Enabled ... 60th addons ...`
 
-**Solar banner**
-
-- Flat, static 1 x 3 metre Solar banner with the unit's artwork on both sides
-- Placeable in Eden and Zeus under *[60th] Solar Detachment - Banners > Static Banners > [60th] Banner (Solar, 1 x 3 m)*
-- Class `sd60_banner_solar_1x3`; the `solar_60th_banner` patch is included in the existing Zeus addon registration
-- The editor thumbnail shows the flat artwork; the model has no pole, mounts or wind animation
-- Included directly in the AUX mod; load the AUX version instead of the standalone banner prototype
-
 **Armour and helmets**
 All built on Wolfpack Studios' models, in our own textures.
 - ARC, Airborne and Reservist armour (Base, Medic and Engineer, plus Reservist NCO and Dawn's custom), all in one **Uniforms** entry in the arsenal
@@ -54,8 +46,9 @@ All built on Wolfpack Studios' models, in our own textures.
 - The HUD's Status panel shows your SR and LR radio channels, lights up TX while you transmit and RX when someone else is on your channel, and shows the airborne condition on Airborne helmets
 
 **Gear**
-- **Vests:** Modular and Tank Crew (level 1), Squad Lead and ARF (level 2), and ARC (level 3)
-- **Backpacks:** Engineer Backpack, Mini-LR, Demolitions LR, ARC Pack, and the JT-12 Jetpack (Billeted, Cadet, BPR, Engineer and ARF) and Dawn's Jetpack, which fly on the Centurios Jetpack System. All carry 50 lb, except the Demolitions LR and JT-12 (ARF) at 150 lb and the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Mini-LR, Demolitions LR, ARC Pack and jetpacks are long-range radios if you run TFAR.
+- **Vests:** SL Vest, Suspenders, Vest 1 and Pouches (universal, level 2), Squad Bag (Airborne, level 1), ARC Vest (level 3), Command Pauldron (level 2), and the ARF Kama and Modular Vest (level 2, 30 lb)
+- **Backpacks:** Engineer Backpack, CT Backpack, CT LR Backpack and Base Backpack (universal), ARC Backpack, ARF Mini LR and ARF LR, and the JT-12 Jetpack (Billeted, Cadet, BPR, Engineer and ARF) and Dawn's Jetpack, which fly on the Centurios Jetpack System. All carry 50 lb, except the Mini LR, ARF LR and JT-12 (ARF) at 150 lb and the Engineer Backpack and JT-12 (Engineer) at 200 lb. The Engineer Backpack, CT LR Backpack, ARC Backpack, Mini LR, ARF LR and jetpacks are long-range radios if you run TFAR.
+- **Members' customs** have their own "Custom ..." entry on each arsenal tab, sorted into ARF, ARC, Airborne and Droids
 - **No fall damage with a jetpack:** wearing any 60th jetpack means you never take damage from landing or falling. You can still be shot on the way down.
 - **Facewear:** ARF Flap, Commander Visors 1 and 2, Rangefinder, and the P1 Visor up or down
 - **NVGs:** NVG Chip, P2 NVG Visor, Rangefinder and Heavy Visors 1 and 2, all with night vision and thermal
@@ -141,7 +134,7 @@ GitHub Actions builds the mod and attaches the zip to a new release. Every versi
 
 ## Credits
 
-The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **Shadow Legion Armory**, **JLTS**, **WebKnight** and **Centurios Jetpack System**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs, retextures and the unit's custom Solar banner model and artwork. Go give the original mod creators some love.
+The third-party models and base assets belong to their creators: **3AS**, **Legion Studios**, **Indecisive Armoury**, **Wolfpack Studios**, **Rowdy Rodent Industries**, **StarForge Armory**, **Shadow Legion Armory**, **JLTS**, **WebKnight** and **Centurios Jetpack System**. The Star Wars cTab is ported from **cTab Star Wars Edit** with its owner's permission, based on **cTab** by Gundy, Riouken and Raspu. The AUX mod adds our configs and retextures. Go give the original mod creators some love.
 
 Made by Caleb and NiklasKy for the 60th Solar Detachment.
 

@@ -29,3 +29,12 @@ class CfgFactionClasses {
         icon = "\z\solar_60th\addons\data\60th_sd_logo_ca.paa";
     };
 };
+
+// "60th Solar Detachment" in the Category list when saving a custom composition in Eden (right-click > Save as
+// Custom Composition). Eden lists every CfgEditorSubcategories class there, and saved compositions show under that
+// category in Compositions > Custom
+class CfgEditorSubcategories {
+    class solar_60th_compositions {
+        displayName = "60th Solar Detachment";
+    };
+};
