@@ -84,11 +84,6 @@ class CfgVehicles
         disableInventory = 1;
         ace_dragging_canDrag = 0;
         ace_dragging_canCarry = 0;
-        hiddenSelections[] = {"camo1"};
-        hiddenSelectionsTextures[] =
-        {
-            "z\solar_60th\addons\arsenal\data\solar_60th_arsenal_crate_co.paa"
-        };
     };
 };
 
