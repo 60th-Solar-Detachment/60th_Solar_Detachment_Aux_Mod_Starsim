@@ -46,6 +46,7 @@ class CfgVehicles {
         author = "Caleb";
         RRI_BEACON;
         displayName = "[60th] Base Backpack";
+        hiddenSelectionsTextures[] = {"\z\solar_60th\addons\uniform\Universal\Backpack\data\60th_backpack_base_co.paa"};
         LOAD_50LB;
     };
 };
