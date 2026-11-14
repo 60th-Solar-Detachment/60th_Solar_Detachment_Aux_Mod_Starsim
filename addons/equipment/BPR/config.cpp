@@ -25,8 +25,12 @@ class CfgWeapons {
 class CfgAmmo {
     class rri_armoury_ammo_bpr_AT;
 
-    // Same as RRI's for now (hit 1000, indirectHit 10, indirectHitRange 2)
+    // Harder hitting than RRI's (hit 1000, indirectHit 10, indirectHitRange 2, caliber 5)
     class solar_60th_ammo_BPR_AT: rri_armoury_ammo_bpr_AT {
         author = "Caleb";
+        hit = 3000;
+        indirectHit = 20;
+        indirectHitRange = 4;
+        caliber = 10;
     };
 };
