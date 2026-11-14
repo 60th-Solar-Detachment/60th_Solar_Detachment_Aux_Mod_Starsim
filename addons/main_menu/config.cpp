@@ -251,7 +251,7 @@ class RscDisplayMain: RscStandardDisplay
             w = 0.55;
             h = 0.1804;
             tooltip = "Connect to the 60th Solar Detachment Arma 3 server";
-            action = "connectToServer ['78.46.158.233', 2502, '60thxGRP9'];";
+            action = "connectToServer ['60thSolarDetachment.letmein.gg', 2302, '60thSD'];";
             onMouseEnter = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_join_button_active_ca.paa'";
             onMouseExit = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_join_button_ca.paa'";
             onMouseButtonDown = "(_this select 0) ctrlSetText '\z\solar_60th\addons\main_menu\data\solar_60th_join_button_ca.paa'";
