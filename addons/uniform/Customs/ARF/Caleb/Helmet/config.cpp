@@ -15,6 +15,7 @@ class CfgWeapons {
         scope = 2;
         scopeArsenal = 2;
         displayName = "[60th] Clone ARF Helmet (Caleb)";
+        solar_60th_medScanner = 1; // Med Scanner squad medical HUD (equipment\Medical\Scanner)
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\Customs\ARF\Caleb\Helmet\data\60th_helmet_arf_caleb_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
