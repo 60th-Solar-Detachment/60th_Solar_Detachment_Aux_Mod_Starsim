@@ -55,6 +55,22 @@ if (!isNil "TFAR_showTransmittingHint") then {
 
 // Helmet cam: runs while the feed is on the HUD or the Squad Cameras menu is open
 private _camTarget = missionNamespace getVariable ["solar_60th_hud_camTarget", objNull];
+// Follow the watched player through a respawn: their new body is a new unit, so find them again in your squad by
+// player ID. Feed Off clears the ID
+if (alive _camTarget) then {
+    private _uid = getPlayerUID _camTarget;
+    if (_uid != "") then {solar_60th_hud_camTargetUID = _uid};
+} else {
+    private _uid = missionNamespace getVariable ["solar_60th_hud_camTargetUID", ""];
+    if (_uid != "") then {
+        private _squad = units group _unit;
+        private _index = _squad findIf {alive _x && {getPlayerUID _x == _uid}};
+        if (_index != -1) then {
+            _camTarget = _squad select _index;
+            solar_60th_hud_camTarget = _camTarget;
+        };
+    };
+};
 private _watch = [objNull, _camTarget] select (_dialogOpen || _show);
 solar_60th_hud_camStatus = [_watch, solar_60th_hud_camViewMode] call solar_60th_fnc_hudCamera;
 

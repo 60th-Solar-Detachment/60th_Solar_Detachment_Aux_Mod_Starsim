@@ -179,7 +179,7 @@ class solar_60th_RscHudCamDialog {
         class FeedOff: solar_60th_hud_dlgButton {
             idc = 410;
             text = "FEED OFF";
-            onButtonClick = "solar_60th_hud_camTarget = objNull; solar_60th_hud_nextUpdate = 0; solar_60th_hud_camDialogNext = 0";
+            onButtonClick = "solar_60th_hud_camTarget = objNull; solar_60th_hud_camTargetUID = ''; solar_60th_hud_nextUpdate = 0; solar_60th_hud_camDialogNext = 0";
             x = QUOTE(PX(23.5)); y = QUOTE(PY(17.4)); w = QUOTE(PW(3.8)); h = QUOTE(PH(1.1));
         };
         class Close: solar_60th_hud_dlgButton {

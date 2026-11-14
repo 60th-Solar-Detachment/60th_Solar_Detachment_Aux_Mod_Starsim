@@ -39,11 +39,11 @@ if (_problem != "") exitWith {
     _problem
 };
 
-// Rebuild when the host changes or gets in or out of a vehicle
+// Rebuild when the host changes, gets in or out of a vehicle, or the camera has come loose from them
 private _current = missionNamespace getVariable ["solar_60th_hud_cam", []];
 if (_current isNotEqualTo []) then {
     _current params ["_cam", "", "_oldHost", "_oldInVehicle"];
-    if (isNull _cam || {_oldHost != _host} || {_oldInVehicle != _inVehicle}) then {
+    if (isNull _cam || {_oldHost != _host} || {_oldInVehicle != _inVehicle} || {isNull attachedTo _cam}) then {
         call _fnc_destroy;
         _current = [];
     };
@@ -67,6 +67,15 @@ if (_current isEqualTo []) then {
     _cam cameraEffect ["INTERNAL", "BACK", _renderTarget];
     solar_60th_hud_cam = [_cam, _target, _host, _inVehicle];
     solar_60th_hud_camMode = -1; // apply the view mode below
+    solar_60th_hud_camRehook = diag_tickTime + 1;
+};
+
+// Anything else that takes over a camera (cTab's tablet and helmet cams, ACE Arsenal, Zeus, the map) can unhook the
+// render camera and leave the feed black or frozen. Hook it back up, and its view mode, every second
+if (diag_tickTime >= (missionNamespace getVariable ["solar_60th_hud_camRehook", 0])) then {
+    solar_60th_hud_camRehook = diag_tickTime + 1;
+    (solar_60th_hud_cam select 0) cameraEffect ["INTERNAL", "BACK", _renderTarget];
+    solar_60th_hud_camMode = -1;
 };
 
 if (_mode != (missionNamespace getVariable ["solar_60th_hud_camMode", -1])) then {

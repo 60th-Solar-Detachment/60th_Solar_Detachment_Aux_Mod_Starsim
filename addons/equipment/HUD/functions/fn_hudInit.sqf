@@ -8,6 +8,7 @@ solar_60th_hud_hidden = false;
 solar_60th_hud_nextUpdate = 0;
 solar_60th_hud_frame = createHashMap;
 solar_60th_hud_camTarget = objNull;
+solar_60th_hud_camTargetUID = ""; // the watched player's ID, to find them again after they respawn
 solar_60th_hud_camViewMode = 0;
 solar_60th_hud_camStatus = "NO FEED";
 solar_60th_hud_cam = [];
