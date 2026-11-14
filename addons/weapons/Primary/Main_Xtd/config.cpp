@@ -17,14 +17,13 @@ class XtdGearModels {
 
             class Basic {
                 label = "Basic";
-                values[] = { "DC_15S", "DC_15A", "DC_15C", "DC_15M_SMG", "DC_15M_GL" };
+                values[] = { "DC_15S", "DC_15A", "DC_15C", "DC_19" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class DC_15S { label = "DC-15S"; description = "Clone Carbine"; };
                 class DC_15A { label = "DC-15A"; description = "Clone Rifle"; };
                 class DC_15C { label = "DC-15C"; description = "Clone Carbine"; };
-                class DC_15M_SMG { label = "DC-15M SMG"; description = "Clone SMG"; };
-                class DC_15M_GL { label = "DC-15M GL"; description = "Clone SMG + Anti-Material Launcher"; };
+                class DC_19 { label = "DC-19"; description = "Stealth Carbine"; };
             };
             class ARC {
                 label = "ARC";
@@ -54,12 +53,13 @@ class XtdGearModels {
             };
             class CQC {
                 label = "CQC";
-                values[] = { "DP_23", "Scattergun", "DC_19" };
+                values[] = { "DP_23", "Scattergun", "DC_15M_SMG", "DC_15M_GL" };
                 changeingame = 0;
                 alwaysSelectable = 1;
                 class DP_23 { label = "DP-23"; description = "Scatterblaster"; };
                 class Scattergun { label = "Scattergun"; description = "Scatter Blaster"; };
-                class DC_19 { label = "DC-19"; description = "Stealth Carbine"; };
+                class DC_15M_SMG { label = "DC-15M SMG"; description = "Clone SMG"; };
+                class DC_15M_GL { label = "DC-15M GL"; description = "Clone SMG + Anti-Material Launcher"; };
             };
             class Marksman {
                 label = "Marksman";
@@ -89,8 +89,8 @@ class XtdGearInfos {
         class solar_60th_DC15S       { model = "solar_60th_Weapons_Primary"; Basic = "DC_15S"; };
         class solar_60th_DC15A       { model = "solar_60th_Weapons_Primary"; Basic = "DC_15A"; };
         class solar_60th_DC15C       { model = "solar_60th_Weapons_Primary"; Basic = "DC_15C"; };
-        class solar_60th_DC15M_SMG   { model = "solar_60th_Weapons_Primary"; Basic = "DC_15M_SMG"; };
-        class solar_60th_DC15M_GL    { model = "solar_60th_Weapons_Primary"; Basic = "DC_15M_GL"; };
+        class solar_60th_DC15M_SMG   { model = "solar_60th_Weapons_Primary"; CQC = "DC_15M_SMG"; };
+        class solar_60th_DC15M_GL    { model = "solar_60th_Weapons_Primary"; CQC = "DC_15M_GL"; };
         class solar_60th_WestarM5    { model = "solar_60th_Weapons_Primary"; ARC = "Westar_M5"; };
         class solar_60th_Firepuncher { model = "solar_60th_Weapons_Primary"; ARF = "Firepuncher"; };
         class solar_60th_NT          { model = "solar_60th_Weapons_Primary"; ARF = "NT_242"; };
@@ -101,7 +101,7 @@ class XtdGearInfos {
         class solar_60th_DP23_GL     { model = "solar_60th_Weapons_Primary"; TL_SL = "DP_23_GL"; };
         class solar_60th_DP23        { model = "solar_60th_Weapons_Primary"; CQC = "DP_23"; };
         class solar_60th_Scattergun  { model = "solar_60th_Weapons_Primary"; CQC = "Scattergun"; };
-        class solar_60th_DC19        { model = "solar_60th_Weapons_Primary"; CQC = "DC_19"; };
+        class solar_60th_DC19        { model = "solar_60th_Weapons_Primary"; Basic = "DC_19"; };
         class solar_60th_Valken38X   { model = "solar_60th_Weapons_Primary"; Marksman = "Valken_38X"; };
         class solar_60th_DC15X       { model = "solar_60th_Weapons_Primary"; Marksman = "DC_15X"; };
         class solar_60th_DC15LE      { model = "solar_60th_Weapons_Primary"; Marksman = "DC_15LE"; };
