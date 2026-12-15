@@ -1,6 +1,5 @@
 /*
- * Where a grapple hook lands: if there's a ledge there, asks the server to hang the rope. Tells the shooter whether
- * it caught, and why not when it didn't.
+ * Hook landed. If there's a ledge ask the server for a rope, tell the shooter either way.
  *
  * Arguments:
  * 0: Shooter <OBJECT>
@@ -16,8 +15,7 @@ private _hitPos = _position;
 private _normal = _vector;
 
 if (!_known) then {
-    // The burst lands just short of the surface (or a little past). Look a metre either side along the flight path,
-    // then all round if the shell had stopped or that missed
+    // burst is a bit short/past the surface. check 1m either way along the flight path, then all round
     _normal = [];
     private _dirs = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1]];
     if (vectorMagnitude _vector > 0.1) then {_dirs = [vectorNormalized _vector] + _dirs};

@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// ACE Arsenal Extended: collapses every gun in Primary/ into one "Weapons" entry, one category per role
+// ACEAX: all primaries under "Weapons", category per role
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_Weapons_Primary {

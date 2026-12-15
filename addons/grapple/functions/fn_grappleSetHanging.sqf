@@ -1,7 +1,5 @@
 /*
- * Server: the grapple's hanging rope is down while anyone's climbing it (their own rope, from fn_grappleClimb, is
- * the one you see) and back up once no one is. Checked half a second later, so the climber's climbing variable has
- * arrived.
+ * Server. Hides the grapple rope while someone's climbing, shows it again after. 0.5s delay so the var has synced.
  *
  * Arguments:
  * 0: Anchor <OBJECT>

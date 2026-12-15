@@ -9,8 +9,7 @@ class CfgPatches {
     };
 };
 
-// Every 60th vehicle sits under BLUFOR > [60th] Solar Detachment in Eden and Zeus (faction in data\config.cpp),
-// split into these subcategories (Air/ and Ground/ subfolders)
+// BLUFOR > [60th] Solar Detachment, subcategories match the Air/Ground folders
 class CfgEditorSubcategories {
     class solar_60th_edSubcat_Helicopters {
         displayName = "Helicopters";

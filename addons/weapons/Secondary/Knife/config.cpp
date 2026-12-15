@@ -12,8 +12,7 @@ class CfgWeapons {
     class IDA_Clone_Knife;
     class IDA_VibroKnife;
 
-    // IMS's Rotate ability swaps to the reversed grip. Point it at ours so the knife stays a 60th one.
-    // The reversed grips copy IDA's reversed model, picture and execution from IDA_*_Knife_Reversed
+    // IMS Rotate swaps to the reversed grip, point it at ours. copies IDA_*_Knife_Reversed
     class solar_60th_Clone_Knife: IDA_Clone_Knife {
         scope = 2;
         scopeArsenal = 2;

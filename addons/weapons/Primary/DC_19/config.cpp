@@ -12,8 +12,7 @@ class CfgPatches {
 };
 
 class CfgWeapons {
-    // Shadow Legion Armory. Keeps its own muzzles (suppressor module, bayonet), rails and stun muzzle. Its fold
-    // keybind only knows Shadow Legion's own class names, so ours doesn't fold
+    // Shadow Legion. keeps its muzzles/rails/stun. their fold key only knows their own classes so ours can't fold
     class Rifle_Base_F;
     class ShdwCmpny_DC19_F: Rifle_Base_F { class WeaponSlotsInfo; };
 
@@ -22,7 +21,7 @@ class CfgWeapons {
         scopeArsenal = 2;
         baseWeapon = "solar_60th_DC19";
         displayName = "[60th] DC-19";
-        // Shadow Legion's scopes swapped for the SOB (RRI) scopes the 60th arsenal has
+        // SOB scopes instead of Shadow Legion's
         class WeaponSlotsInfo: WeaponSlotsInfo {
             class CowsSlot: CowsSlot {
                 compatibleItems[] = {

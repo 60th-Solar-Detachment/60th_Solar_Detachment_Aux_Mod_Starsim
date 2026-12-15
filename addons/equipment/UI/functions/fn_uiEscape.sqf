@@ -1,5 +1,5 @@
 /*
- * Escapes player text (names, callsigns, item names) so structured text doesn't read it as markup.
+ * Escapes text for structured text
  *
  * Arguments:
  * Text <STRING>

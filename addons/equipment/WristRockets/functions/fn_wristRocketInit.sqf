@@ -1,18 +1,15 @@
 /*
- * Registers the CBA keybinds for firing and reloading the wrist rocket and the auto-load check. Runs on postInit.
- * Default keys are Ctrl+R to fire and Ctrl+Shift+R to reload, players can rebind them under
- * Controls > Addon Options > 60th Solar Detachment.
+ * postInit. Keybinds (Ctrl+R fire, Ctrl+Shift+R reload) and the auto-load handlers.
  */
 if (!hasInterface) exitWith {};
 
-// Auto-load when the ARC vest goes on (also runs straight away for the starting loadout)
+// auto-load on vest equip, also fires for the starting loadout
 ["loadout", {
     params ["_unit"];
     [_unit] call solar_60th_fnc_wristRocketAutoLoad;
 }, true] call CBA_fnc_addPlayerEventHandler;
 
-// Arma carries a unit's variables over to its respawned body, so without this the free rocket was once per mission,
-// not once per life, and a rocket loaded when you died came back with you
+// vars carry over on respawn, reset them so the free rocket is per life not per mission
 ["CAManBase", "Respawn", {
     params ["_unit"];
     if (!local _unit) exitWith {};
@@ -29,7 +26,7 @@ if (!hasInterface) exitWith {};
     {
         private _unit = call CBA_fnc_currentUnit;
 
-        // Let the key through to other binds when the wrist rocket isn't usable
+        // return false so the key still works for other binds
         if !([_unit] call solar_60th_fnc_hasWristRocket) exitWith {false};
         if (!alive _unit || {!isNull objectParent _unit} || {_unit getVariable ["ACE_isUnconscious", false]}) exitWith {false};
 
@@ -40,7 +37,6 @@ if (!hasInterface) exitWith {};
     [0x13, [false, true, false]] // Ctrl+R
 ] call CBA_fnc_addKeybind;
 
-// Same as the ACE self-interaction > Equipment load actions (3 s bar), and swaps round type while loaded
 [
     "60th Solar Detachment",
     "solar_60th_wristRocket_reload",
@@ -48,7 +44,6 @@ if (!hasInterface) exitWith {};
     {
         private _unit = call CBA_fnc_currentUnit;
 
-        // Let the key through to other binds when the wrist rocket isn't usable
         if !([_unit] call solar_60th_fnc_hasWristRocket) exitWith {false};
         if (!alive _unit || {!isNull objectParent _unit} || {_unit getVariable ["ACE_isUnconscious", false]}) exitWith {false};
 

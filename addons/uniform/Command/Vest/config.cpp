@@ -9,7 +9,7 @@ class CfgPatches {
     };
 };
 
-// Every vest uses WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+// no thermal stage on any vest so they show on thermal
 class CfgWeapons {
     // Wolfpack Studios
     class wps_vests_vest_Base;
@@ -28,7 +28,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: the Command category of "Vests" (Common\config.cpp)
+// ACEAX: Command vests
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Vest_Command    { model = "solar_60th_Vests"; Command = "Command"; };

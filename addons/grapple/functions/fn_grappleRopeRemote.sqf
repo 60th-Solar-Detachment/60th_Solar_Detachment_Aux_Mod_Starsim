@@ -1,8 +1,6 @@
 /*
- * Runs on every machine when someone gets on a grapple rope: the rope sounds for anyone within 15 m, and on other
- * machines, keeps the climber in their rope animation. Based on Advanced Urban Rappelling (Seth Duda, MIT, see
- * LICENSE_AUR.txt): a remote climber falls back to standing unless their simulation is paused and the _No_Actions
- * animation is put back.
+ * Every machine when someone grabs a rope. Rope sounds within 15m and keeps remote climbers in the rope anim
+ * (from AUR, Seth Duda, MIT, see LICENSE_AUR.txt - remote units stand up unless sim is paused and _No_Actions reapplied)
  *
  * Arguments:
  * 0: Climber <OBJECT>
@@ -24,7 +22,7 @@ _this spawn {
         _device say3D "solar_60th_Rope_Loop";
     };
 
-    // Whirr of the rope running out, each time the climber has moved on down
+    // rope whirr when they go down
     [_unit, _device, _rappelAnchor, _fnc_climbing, _near] spawn {
         params ["_unit", "_device", "_rappelAnchor", "_fnc_climbing", "_near"];
         private _last = _device distance _rappelAnchor;

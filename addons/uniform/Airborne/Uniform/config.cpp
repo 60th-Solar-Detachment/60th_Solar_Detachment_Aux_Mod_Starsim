@@ -21,14 +21,13 @@ class CfgVehicles {
     // Wolfpack Studios
     class wps_uniforms_unit_P2;
 
-    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's undersuit.
-    // Dawn's is in Customs\Airborne\Dawn
+    // one unit per texture. our upper/lower, WPS undersuit. Dawn's in Customs\Airborne\Dawn
     class solar_60th_Unit_Airborne: wps_uniforms_unit_P2 {
         scope = 1;
         scopeCurator = 1;
         author = "Caleb";
         displayName = "[60th] Clone (Airborne)";
-        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        // no thermal stage so it shows on thermal
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", // Upper
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", // Lower
@@ -112,7 +111,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Uniforms" entry for every uniform (Common\config.cpp)
+// ACEAX uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_Airborne_Base     { model = "solar_60th_Uniforms"; Airborne = "ABN_Base"; };

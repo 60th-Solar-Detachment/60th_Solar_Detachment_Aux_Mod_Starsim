@@ -1,8 +1,6 @@
 /*
- * Runs the helmet cam render camera for the HUD feed and the Squad Cameras menu. Called by solar_60th_fnc_hudUpdate.
- * One camera renders to the solar60hudcam render target; the HUD feed and the menu preview both show that texture.
- * Mounted the same way cTab mounts its helmet cams: on the head on foot, behind the vehicle when mounted
- * (only if third person is allowed, like cTab).
+ * Helmet cam render camera, one camera to solar60hudcam for both the HUD feed and the menu preview.
+ * Mounted like cTab does it: head on foot, behind the vehicle when mounted (only if 3rd person is on).
  *
  * Arguments:
  * 0: Unit to watch, objNull for none <OBJECT>
@@ -39,7 +37,7 @@ if (_problem != "") exitWith {
     _problem
 };
 
-// Rebuild when the host changes, gets in or out of a vehicle, or the camera has come loose from them
+// rebuild if they get in/out of a vehicle or it comes loose
 private _current = missionNamespace getVariable ["solar_60th_hud_cam", []];
 if (_current isNotEqualTo []) then {
     _current params ["_cam", "", "_oldHost", "_oldInVehicle"];
@@ -70,8 +68,7 @@ if (_current isEqualTo []) then {
     solar_60th_hud_camRehook = diag_tickTime + 1;
 };
 
-// Anything else that takes over a camera (cTab's tablet and helmet cams, ACE Arsenal, Zeus, the map) can unhook the
-// render camera and leave the feed black or frozen. Hook it back up, and its view mode, every second
+// cTab, arsenal, zeus, the map etc can unhook the render target and leave it black. re-hook every second
 if (diag_tickTime >= (missionNamespace getVariable ["solar_60th_hud_camRehook", 0])) then {
     solar_60th_hud_camRehook = diag_tickTime + 1;
     (solar_60th_hud_cam select 0) cameraEffect ["INTERNAL", "BACK", _renderTarget];

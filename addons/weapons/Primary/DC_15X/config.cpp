@@ -13,13 +13,13 @@ class CfgPatches {
     };
 };
 
-// Imperial Marksman, VK38X and DC-15X scopes plus the SOB Holo-DMS
+// Imperial Marksman, VK38X, DC-15X scopes + SOB Holo-DMS
 #define OPTICS_DC15X 3AS_Imp_Optic_4 = 1; \
     3AS_optic_VK38X_F = 1; \
     3AS_optic_DC15X_F = 1; \
     OPTICS_SOB_HDMS
 
-// The bipod it already accepted, kept alongside the 60th ones
+// keep its old bipod too
 #define BIPODS_DC15X BIPODS; 3AS_bipod_DC15X_F = 1
 
 #define DECL_DC15X class WeaponSlotsInfo; class Single; class far_optic1; class medium_optic2; class far_optic2

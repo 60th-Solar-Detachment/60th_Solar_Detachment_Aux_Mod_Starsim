@@ -25,7 +25,7 @@ class CfgVehicles {
         author = "60th Aux Team";
         editorCategory = "solar_60th_ships";
         model = "\z\solar_60th\addons\arquitens\60th_Arquitens.p3d";
-        // camo1-5 selections (model.cfg), colour texture only (data\camoN)
+        // camo1-5 from model.cfg, colour only
         hiddenSelections[] = {"camo1", "camo2", "camo3", "camo4", "camo5"};
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\arquitens\data\camo1\camo1_co.paa",

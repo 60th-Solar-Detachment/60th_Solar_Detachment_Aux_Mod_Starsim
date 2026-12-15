@@ -1,6 +1,5 @@
 /*
- * Runs on the thrower's machine when a droid popper is thrown (CBA FiredBIS, filtered by muzzle).
- * When the grenade explodes, every B1 droid within the configured radius is destroyed.
+ * FiredBIS on the thrower's machine. Kills every B1 in range when it goes off
  */
 params ["_unit", "", "", "", "", "", "_projectile"];
 
@@ -17,6 +16,6 @@ _projectile addEventHandler ["Explode", {
 
     {
         if (alive _x) then { _x setDamage [1, true, _thrower, _thrower]; }; // kill credited to the thrower
-    // Explode gives ASL, nearEntities wants AGL (they only match where the ground is at sea level)
+    // Explode gives ASL, nearEntities wants AGL
     } forEach ((ASLToAGL _position) nearEntities [_targets, _radius]);
 }];

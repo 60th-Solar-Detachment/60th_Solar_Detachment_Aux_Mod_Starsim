@@ -1,6 +1,5 @@
 /*
- * CBA FiredBIS handler. For impact smoke rounds, spawns the round's smoke canister where the shell explodes.
- * Only UGL shots (weapon != muzzle) are looked at, and only on the shooter's machine so the smoke spawns once.
+ * FiredBIS. Spawns the canister where an impact smoke shell lands. UGL only, shooter's machine only.
  */
 params ["_unit", "_weapon", "_muzzle", "", "_ammo", "", "_projectile"];
 

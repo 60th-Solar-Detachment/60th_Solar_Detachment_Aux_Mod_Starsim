@@ -1,4 +1,4 @@
-/* Applies one mod-maintained kit to a local unit. */
+/* Applies a kit to a local unit */
 
 params
 [

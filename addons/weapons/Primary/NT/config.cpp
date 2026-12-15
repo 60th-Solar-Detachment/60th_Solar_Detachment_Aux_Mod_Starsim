@@ -17,7 +17,7 @@ class CfgWeapons {
         baseWeapon = "solar_60th_NT";
         displayName = "[60th] NT-242";
         descriptionShort = "Heavy anti-material sniper rifle.";
-        // AP and Precision only; the empty magwell stops the HE and EMP cells coming back in the arsenal
+        // AP + Precision only, empty magwell keeps HE/EMP out of the arsenal
         magazines[] = {
             "rri_armoury_mag_NT_AP",
             "rri_armoury_mag_NT_Precision"

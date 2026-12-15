@@ -1,5 +1,5 @@
 /*
- * Colour of a status light: green, yellow, red or black. Used by the HUD Notifications panel and the Squad Lead Panel.
+ * Status colour, used by the HUD and SL panel.
  *
  * Arguments:
  * 0: Status, 0 = green, 1 = yellow, 2 = red, 3 = black <NUMBER>

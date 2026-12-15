@@ -1,6 +1,5 @@
 /*
- * Loads a free rocket the first time the unit puts on the ARC vest.
- * Only once per life, so taking the vest off and on again doesn't give extra rockets. Respawning resets it.
+ * Free rocket the first time the ARC vest goes on. Once per life so you can't farm it by re-equipping.
  *
  * Arguments:
  * 0: Unit <OBJECT>

@@ -14,16 +14,15 @@ class CfgWeapons {
         class ItemInfo;
     };
 
-    // Texture variants go below, inheriting solar_60th_Helmet_ARF.
-    // Unlike the other helmet folders this one is in the arsenal itself: the arsenal's ARF kit and item list hand out
-    // solar_60th_Helmet_ARF, and a hidden (scope 1) helmet never shows in ACE Arsenal, so ARFs couldn't pick theirs
+    // variants below. this one's scope 2 unlike the others because the ARF kit gives solar_60th_Helmet_ARF and
+    // hidden helmets don't show in the arsenal
     class solar_60th_Helmet_ARF: wps_helmets_helmet_arf {
         scope = 2;
         scopeArsenal = 2;
         author = "Caleb";
         displayName = "[60th] Clone ARF Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARF helmet inherits it
-        // 60th ARF Base texture on the plastoid material (no thermal stage, so it still shows on thermal)
+        // plastoid, no thermal stage
         hiddenSelectionsTextures[] = {
             "\z\solar_60th\addons\uniform\ARF\Helmet\data\60th_helmet_arf_base_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
@@ -44,8 +43,7 @@ class CfgWeapons {
         };
     };
 
-    // The same helmet under its old name, kept for saved loadouts and the ARF unit. Out of the arsenal so it doesn't
-    // show twice
+    // old name, kept for saved loadouts + the ARF unit. hidden so it's not listed twice
     class solar_60th_Helmet_ARF_Base: solar_60th_Helmet_ARF {
         scope = 2;
         scopeArsenal = 0;
@@ -53,7 +51,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Helmets" entry for every helmet (Common\config.cpp)
+// ACEAX helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_ARF { model = "solar_60th_Helmets"; ARF = "ARF"; };

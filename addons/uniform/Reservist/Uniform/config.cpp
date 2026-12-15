@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// Reservist armour (Phase 2). Class names stay P2 so saved loadouts and units keep working
+// Reservist (P2) armour. class names still say P2 so old loadouts work
 
 // The uniform item for a unit class below
 #define P2_UNIFORM_INFO(UNIT) \
@@ -23,13 +23,13 @@ class CfgVehicles {
     // Wolfpack Studios
     class wps_uniforms_unit_P2;
 
-    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's undersuit
+    // one unit per texture. our upper/lower, WPS undersuit
     class solar_60th_Unit_P2: wps_uniforms_unit_P2 {
         scope = 1;
         scopeCurator = 1;
         author = "Caleb";
         displayName = "[60th] Clone (Reservist)";
-        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        // no thermal stage so it shows on thermal
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorUpper.rvmat", // Upper
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ArmorLower.rvmat", // Lower
@@ -113,7 +113,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Uniforms" entry for every uniform (Common\config.cpp)
+// ACEAX uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_P2_Base     { model = "solar_60th_Uniforms"; Reservist = "RES_Base"; };

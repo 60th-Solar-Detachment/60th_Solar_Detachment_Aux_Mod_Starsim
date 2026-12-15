@@ -1,5 +1,5 @@
 /*
- * Hides a control, or every control in an array (nested arrays too) or in a hashmap's values.
+ * Hides a control or every control in an array/hashmap (nested too).
  *
  * Arguments:
  * Control, array or hashmap of controls <CONTROL|ARRAY|HASHMAP>

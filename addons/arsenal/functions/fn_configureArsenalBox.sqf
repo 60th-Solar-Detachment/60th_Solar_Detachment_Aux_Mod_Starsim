@@ -1,4 +1,4 @@
-/* Applies only the item whitelist packaged in the aux mod to one local box. */
+/* Sets up a box with our whitelist only */
 
 params [["_target", objNull, [objNull]]];
 
@@ -6,10 +6,10 @@ if (!hasInterface || {isNull _target}) exitWith {false};
 
 private _allowedItems = call solar_60th_fnc_getArsenalItems;
 
-// Clear any existing local ACE content before installing the exact mod list.
+// clear whatever ACE already had
 [_target, false] call ace_arsenal_fnc_removeBox;
 
-// An empty or invalid list stays restricted; never fall back to a full arsenal.
+// bad/empty list = empty arsenal, never full
 [_target, _allowedItems, false] call ace_arsenal_fnc_initBox;
 
 diag_log format

@@ -7,15 +7,11 @@ class CfgPatches {
     };
 };
 
-// Med Scanner: medics and doctors wearing a helmet with solar_60th_medScanner = 1 (the Airborne, ARC and Reservist
-// medic helmets in uniform\Headgear; add it to any new medic helmet)
-// get a HUD panel with every squad member's medical status, distance and bearing, and injured squad members get a
-// marker in the world. Two tiers, by ACE medic permissions (solar_60th_fnc_medScannerTier):
-//   Basic (medic):     field HUD: status, blood, time down, bleeding, tourniquets, fractures
-//   Advanced (doctor): full HUD with vitals and KAT readings
-// Works with plain ACE, and reads KAT Advanced Medical too when it's loaded (airway, breathing, rhythm, temperature...).
-// Colours, position, size and features are in Addon Options > 60th Solar Detachment > Med Scanner;
-// the keys are under Controls > Addon Options.
+// Med Scanner. Medic helmets (solar_60th_medScanner = 1) get a panel with the squad's medical status, distance and
+// bearing, plus world markers on casualties. Add the flag to any new medic helmet.
+//   Basic (medic):     status, blood, time down, bleeding, TQs, fractures
+//   Advanced (doctor): everything + vitals and KAT stuff
+// Works with plain ACE, reads KAT too if it's loaded
 class Extended_PreInit_EventHandlers {
     class solar_60th_medScanner {
         init = "call compileScript ['\z\solar_60th\addons\equipment\Medical\Scanner\XEH_preInit.sqf']";
@@ -39,8 +35,7 @@ class CfgFunctions {
     };
 };
 
-// Layout editor (Options > Game > Layout): drag the panel and stretch it sideways for its width.
-// Read by solar_60th_fnc_hudLayout. The height only sizes the box in the editor, the panel fits its rows
+// layout editor box, only the width matters
 class CfgUIGrids {
     class solar_60th {
         displayName = "60th Solar Detachment";
@@ -68,7 +63,7 @@ class CfgUIGrids {
 class RscText;
 class RscStructuredText;
 
-// Building blocks the HUD creates at runtime (solar_60th_fnc_medScannerCreate)
+// base controls for medScannerCreate
 class solar_60th_medScanner_box: RscText {
     x = 0; y = 0; w = 0; h = 0;
     text = "";
@@ -96,8 +91,7 @@ class RscTitles {
         onLoad = "uiNamespace setVariable ['solar_60th_medScanner_display', _this select 0]";
         onUnload = "uiNamespace setVariable ['solar_60th_medScanner_display', displayNull]";
 
-        // Positions, sizes and colours are set by solar_60th_fnc_medScannerUpdate from the addon options.
-        // Header, rows and footer are created on top of these by solar_60th_fnc_medScannerCreate
+        // positions/colours set in medScannerUpdate, rest created in medScannerCreate
         class controls {
             class Background: RscText {
                 idc = 1;

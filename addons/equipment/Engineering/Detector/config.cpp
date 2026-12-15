@@ -7,12 +7,8 @@ class CfgPatches {
     };
 };
 
-// Mine Detector HUD, built into the engineer helmets: wearing a helmet with solar_60th_mineDetector = 1 (the ARC
-// Engineer and Engineer helmets, uniform\Headgear), the Toggle Mine Detector key turns on a sweep scope that picks up
-// mines and explosives in a cone in front of you. Contacts show on the scope and in a signal meter,
-// and stay remembered for a while after you sweep past them. Range, cone and memory are server settings;
-// position, size and colours are per player. All in Addon Options > 60th Solar Detachment > Mine Detector,
-// the key is under Controls > Addon Options.
+// Mine detector HUD, engineer helmets only (solar_60th_mineDetector = 1).
+// Toggle key turns on a sweep scope for mines/explosives in a cone in front of you. Contacts stay on it for a bit after
 
 class Extended_PreInit_EventHandlers {
     class solar_60th_mineDetector {
@@ -34,8 +30,7 @@ class CfgFunctions {
     };
 };
 
-// Layout editor (Options > Game > Layout): drag the panel and stretch it sideways for its width.
-// Read by solar_60th_fnc_hudLayout. The height only sizes the box in the editor, the panel fits its content
+// layout editor box, only the width matters, height fits the content
 class CfgUIGrids {
     class solar_60th {
         displayName = "60th Solar Detachment";
@@ -64,7 +59,7 @@ class RscText;
 class RscStructuredText;
 class RscPicture;
 
-// Building blocks the HUD creates at runtime (solar_60th_fnc_mineDetectorCreate)
+// base controls for mineDetectorCreate
 class solar_60th_mineDetector_box: RscText {
     x = 0; y = 0; w = 0; h = 0;
     text = "";
@@ -97,8 +92,7 @@ class RscTitles {
         onLoad = "uiNamespace setVariable ['solar_60th_mineDetector_display', _this select 0]";
         onUnload = "uiNamespace setVariable ['solar_60th_mineDetector_display', displayNull]";
 
-        // Positions, sizes and colours are set by solar_60th_fnc_mineDetectorUpdate from the addon options.
-        // The scope, meter and readout are created on top of these by solar_60th_fnc_mineDetectorCreate
+        // positions/colours get set in mineDetectorUpdate, the rest is created in mineDetectorCreate
         class controls {
             class Background: RscText {
                 idc = 1;

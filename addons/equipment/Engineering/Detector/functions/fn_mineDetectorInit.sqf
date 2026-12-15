@@ -1,6 +1,5 @@
 /*
- * Starts the Mine Detector HUD loop and registers the toggle keybind. Runs on postInit.
- * The keybind has no default key, players can bind it under Controls > Addon Options > 60th Solar Detachment.
+ * postInit. Starts the loop and adds the toggle keybind (unbound by default)
  */
 if (!hasInterface) exitWith {};
 
@@ -20,7 +19,7 @@ solar_60th_mineDetector_contacts = createHashMap;
     ""
 ] call CBA_fnc_addKeybind;
 
-// Checked every frame, refreshes 20 times a second while on (the scan inside runs twice a second)
+// 20Hz while on, scan is 2Hz
 [{
     if (!solar_60th_mineDetector_active && {isNull (uiNamespace getVariable ["solar_60th_mineDetector_display", displayNull])}) exitWith {};
     if (diag_tickTime < solar_60th_mineDetector_nextUpdate) exitWith {};

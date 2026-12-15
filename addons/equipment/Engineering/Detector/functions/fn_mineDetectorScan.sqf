@@ -1,9 +1,6 @@
 /*
- * Finds every mine and explosive within range of a unit, in any direction. The cone is applied every frame by
- * solar_60th_fnc_mineDetectorUpdate, so this only runs twice a second.
- *
- * Picks up placed mines (allMines, which includes ACE explosives) and anything ACE's mine detector counts
- * as detectable (ace_minedetector_detectable = 1, e.g. IEDs and pipe bombs), when ACE is loaded.
+ * Every mine/explosive in range, any direction (cone is done in mineDetectorUpdate). Runs twice a second.
+ * allMines (includes ACE explosives) + ACE's ace_minedetector_detectable stuff like IEDs.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -22,7 +19,7 @@ if (count _detectable > 0) then {
         if ((typeOf _x) in _detectable && {!(_x in _found)} && {((getModelInfo _x) select 0) != "empty.p3d"}) then {
             _found pushBack _x;
         };
-    // Only ACE's detectable classes (and their children, filtered back out above), not every object in range
+    // only ACE's detectable classes, not everything nearby
     } forEach (nearestObjects [_unit, keys _detectable, _range]);
 };
 

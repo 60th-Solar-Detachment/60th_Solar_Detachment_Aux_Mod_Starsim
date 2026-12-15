@@ -31,6 +31,14 @@ This is the aux mod we run for the **60th Solar Detachment**. It gives us our ow
 - The same restricted item list applies in singleplayer, hosted multiplayer and on dedicated servers
 - Edit items directly in `addons/arsenal/functions/fn_getArsenalItems.sqf` and kits in the corresponding `fn_get*DefaultLoadout.sqf` files
 
+**Vehicle spawners**
+- Placeable `[60th] Air Vehicle Spawner` and `[60th] Ground Vehicle Spawner` terminals under *[60th] Solar Detachment - Spawners > Terminals*, in Eden and Zeus
+- ACE interact > **Open Vehicle Spawner** lists every 60th vehicle of that kind, with a preview, crew, passengers, top speed and armament. New 60th vehicles show up by themselves.
+- Vehicles go on the first clear `[60th] Air/Ground Spawn Pad` synced to the terminal in Eden, or pads nearby if none are synced (Zeus), or in front of the terminal if there are no pads. Wrecks on a pad are cleared, anything alive blocks it.
+- Each pad has a **Pad Radius** attribute (Air 15 m, Ground 12 m by default) and only takes vehicles that fit. In Eden every pad draws its radius as a ring on the ground (blue Air, green Ground, red if it overlaps another pad) with an arrow for the way vehicles will face and how many vehicles fit, e.g. `AIR PAD 15 m fits 6/7`
+- **Despawn Mine** removes the last vehicle you spawned that nobody is in
+- Cooldown, vehicles per terminal and pad search radius are server settings in Configure Addons → 60th Solar Detachment → Vehicle Spawners
+
 **Zeus**
 
 - Activates only loaded 60th addons whose `CfgPatches` names start with `solar_60th_` and makes their Zeus-visible assets available to every Game Master

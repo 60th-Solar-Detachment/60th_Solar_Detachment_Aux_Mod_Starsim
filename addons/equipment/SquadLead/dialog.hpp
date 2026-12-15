@@ -1,10 +1,5 @@
-// Squad Lead Panel: sections down the left, the picked section on the right. Opened with solar_60th_fnc_slPanelOpen,
-// refreshed by solar_60th_fnc_slPanelUpdate. The squad rows and status lights are created on open.
-//
-// Clone helmet style, built from the Squad Cameras menu's pieces (HUD dialog.hpp): accent header tabs with a rule
-// running off them, and solar_60th_fnc_slPanelOpen puts accent corner brackets on the window and both columns.
-//
-// Laid out on the standard 40 x 25 GUI grid, using a 32 x 20 block in the middle of it.
+// Squad Lead Panel. Sections on the left, selected one on the right. Opened by slPanelOpen, refreshed by slPanelUpdate.
+// Squad rows and lights get created on open. Same pieces as the Squad Cameras menu
 
 #define QUOTE(P1) #P1
 #define GW (((safeZoneW / safeZoneH) min 1.2) / 40)
@@ -25,8 +20,7 @@
         x = QUOTE(PX(0.8)); y = QUOTE(PY(BY)); w = QUOTE(PW(6.4)); h = QUOTE(PH(1.4)); \
     }
 
-// Airborne condition: the button sets it, its description (filled by the update) sits beside it. The light left of the
-// button is made on open
+// airborne button + description, light gets made on open
 #define CONDITION_ROW(NAME,IDC,TEXT_IDC,CONDITION,LABEL,BY) \
     class NAME: solar_60th_hud_dlgButton { \
         idc = IDC; \
@@ -114,7 +108,7 @@ class solar_60th_RscSlPanel {
         NAV_BUTTON(NavSquad,201,0,"SQUAD STATUS",3.2);
         NAV_BUTTON(NavAirborne,202,1,"AIRBORNE STATUS",4.9);
 
-        // The picked section. Its tab's text is set by the update (SQD-STS / AB-COND)
+        // tab text set in the update
         class ContentLabel: solar_60th_hud_dlgTab {
             idc = 300;
             x = QUOTE(PX(8.3)); y = QUOTE(PY(1.9)); w = QUOTE(PW(4.5)); h = QUOTE(PH(0.9));

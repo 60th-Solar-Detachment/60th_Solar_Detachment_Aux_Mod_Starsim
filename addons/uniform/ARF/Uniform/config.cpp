@@ -21,8 +21,7 @@ class CfgVehicles {
     // 60th (Airborne\Uniform: the P2 armour base)
     class solar_60th_Unit_Airborne;
 
-    // ARF armour on the 60th P2 armour base. Our upper and lower on the plastoid material, WPS's undersuit.
-    // Caleb's is in Customs\ARF\Caleb
+    // on the P2 base, plastoid upper/lower + WPS undersuit. Caleb's is in Customs\ARF\Caleb
     class solar_60th_Unit_ARF_Base: solar_60th_Unit_Airborne {
         displayName = "[60th] Clone (ARF)";
         uniformClass = "solar_60th_Uniform_ARF_Base";
@@ -54,7 +53,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Uniforms" entry for every uniform (Common\config.cpp)
+// ACEAX uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_ARF_Base { model = "solar_60th_Uniforms"; ARF = "ARF_Base"; };

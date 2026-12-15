@@ -8,13 +8,12 @@ class CfgPatches {
 };
 
 class CfgWeapons {
-    // Rowdy Rodent Industries Armoury (SOB). Keeps RRI's own scopes, rails and magazines
+    // RRI (SOB), keeps its scopes/rails/mags
     class rri_armoury_weapon_dc15m_smg;
     class rri_armoury_weapon_dc15m_sniper;
     class rri_armoury_weapon_dc15m_gl;
 
-    // RRI lets every DC-15M convert into every other one (ACE self-interaction, rri_weapons_core). Ours only go
-    // between the SMG and GL, so the Sniper can't convert at all
+    // RRI lets every DC-15M convert to every other one, ours only swap SMG <-> GL. sniper can't convert
     class solar_60th_DC15M_SMG: rri_armoury_weapon_dc15m_smg {
         scope = 2;
         scopeArsenal = 2;

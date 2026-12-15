@@ -23,7 +23,7 @@ class CfgVehicles {
     };
 };
 
-// ACE Arsenal Extended: the ARC category of "Clone Backpacks" (Common\config.cpp)
+// ACEAX: ARC backpacks
 class XtdGearInfos {
     class CfgVehicles {
         class solar_60th_Backpack_ARC       { model = "solar_60th_Backpacks"; ARC = "ARC"; };

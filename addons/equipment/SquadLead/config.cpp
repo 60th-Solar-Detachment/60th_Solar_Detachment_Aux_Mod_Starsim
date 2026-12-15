@@ -3,18 +3,14 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.14;
-        // HUD: dialog building blocks and status colours. Med Scanner: squad list and medical status
+        // HUD for dialog bits/colours, Scanner for squad list/status
         requiredAddons[] = {"cba_main", "ls_common", "solar_60th_equipment_HUD", "solar_60th_equipment_Medical_Scanner"};
     };
 };
 
-// Squad Lead Panel: squad leads wearing a helmet with solar_60th_slPanel = 1 (Dawn's and Atlas's helmets,
-// uniform\Customs)
-// open it with the Squad Lead Panel key (Controls > Addon Options > 60th Solar Detachment). Sections on the left:
-//   Squad Status:    every squad member (SL / MED tagged) with a status light for their rifle mags, launcher and
-//                    medical state (from the Med Scanner)
-//   Airborne Status: set the airborne condition, Green / Yellow / Red / Black, for how freely jetpacks may be used.
-//                    Shared with everyone, and shown on the Notifications panel of every Airborne helmet's HUD
+// Squad Lead Panel, helmets with solar_60th_slPanel = 1 (Dawn, Atlas).
+//   Squad Status:    ammo/launcher/medical light per member
+//   Airborne Status: sets the jetpack condition (G/Y/R/B) for everyone, shows on Airborne HUDs
 class CfgFunctions {
     class solar_60th {
         class slPanel {

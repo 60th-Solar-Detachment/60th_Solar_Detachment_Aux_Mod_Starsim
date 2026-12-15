@@ -1,25 +1,24 @@
 /*
- * Creates the Mine Detector HUD's controls on the display. Called once per display by
- * solar_60th_fnc_mineDetectorUpdate. Later controls draw on top, so each part is created back to front.
+ * Creates the mine detector controls, once per display. Created back to front since later ones draw on top.
  *
  * Arguments:
  * 0: Mine Detector display <DISPLAY>
  *
  * Return Value:
  * Controls <HASHMAP>
- *   band, tab, tabText, dot, title:  header (MIN-DET tab, live dot, state)
+ *   band, tab, tabText, dot, title:  header
  *   scope:             scope background
- *   rangeLines:        forward range marks at 25, 50, 75 and 100% of range
+ *   rangeLines:        range marks, 25/50/75/100%
  *   rangeLabels:       their distances
- *   axisV, axisH:      lines through you
- *   cone:              the two cone edges (rotated pictures)
- *   sweep:             the sweep line
- *   blips:             contact blips, 24
- *   you:               your marker
- *   meter:             signal meter segments, 16
- *   readout:           nearest contact and counts
- *   brackets:          an accent L in each corner of the panel, 8 bars, on top of everything
- *   holoScan, holoAure: scan line sweeping down the panel, Aurebesh caption just outside it
+ *   axisV, axisH:      crosshair lines
+ *   cone:              cone edges
+ *   sweep:             sweep line
+ *   blips:             24 blips
+ *   you:               player marker
+ *   meter:             16 meter segments
+ *   readout:           nearest contact + counts
+ *   brackets:          corner brackets (8 bars)
+ *   holoScan, holoAure: scan line + aurebesh caption
  */
 params ["_display"];
 

@@ -9,8 +9,7 @@ class CfgPatches {
     };
 };
 
-// Soldiers sit under BLUFOR > [60th] Solar Detachment (faction in data\config.cpp),
-// one subcategory per role folder
+// BLUFOR > [60th] Solar Detachment, subcategory per role
 class CfgEditorSubcategories {
     class solar_60th_edSubcat_ARC {
         displayName = "ARC";

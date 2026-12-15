@@ -1,5 +1,5 @@
 /*
- * Server: pulls down a grapple rope. Anyone on it lets go (their climb ends when the anchor goes).
+ * Server. Removes a rope, anyone on it drops off.
  *
  * Arguments:
  * 0: Anchor <OBJECT>

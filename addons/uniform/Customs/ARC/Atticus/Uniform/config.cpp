@@ -44,7 +44,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: "Custom Uniforms" (Customs\config.cpp)
+// ACEAX custom uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_ARC_Atticus { model = "solar_60th_Uniforms_Customs"; ARC = "Atticus"; };

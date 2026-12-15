@@ -1,8 +1,6 @@
 /*
- * Where a HUD element sits, from Arma's layout editor (Options > Game > Layout, "60th Solar Detachment" category).
- * Every 60th HUD element is registered in CfgUIGrids >> solar_60th; the editor saves what the player sets in their
- * profile as solar_60th_<name>_X / _Y / _W / _H (IGUI_<name>_... from before the 60th had its own category is still read).
- * Anything not saved falls back to the element's default from the CfgUIGrids preset (worked out once per mission).
+ * Gets an element's position from the layout editor (saved as solar_60th_<name>_X/_Y/_W/_H, old IGUI_ names still
+ * read). Falls back to the CfgUIGrids default.
  *
  * Elements: solar_60th_hud_compass_grid, solar_60th_hud_radar_grid, solar_60th_hud_notify_grid,
  *           solar_60th_hud_weapon_grid, solar_60th_hud_cam_grid, solar_60th_medScanner_grid,

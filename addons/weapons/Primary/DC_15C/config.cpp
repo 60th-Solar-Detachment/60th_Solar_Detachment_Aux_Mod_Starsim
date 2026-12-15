@@ -13,7 +13,7 @@ class CfgPatches {
     };
 };
 
-// SOB scopes and Holosight, plus the DC-15L and DC-15C scopes
+// SOB scopes, holosight, DC-15L/DC-15C scopes
 #define OPTICS_DC15C OPTICS_SOB; \
     OPTICS_SOB_HOLOSIGHT; \
     3AS_optic_DC15L_F = 1; \
@@ -43,7 +43,7 @@ class CfgWeapons {
         displayName = "[60th] DC-15C GL";
         SLOTS(OPTICS_DC15C,MUZZLES,BIPODS);
         QUIET_DC15S;
-        // 60th GL ammo (weapons/GL_Ammo) on top of what 3AS already allows
+        // + our GL ammo
         class GL_3GL_F: GL_3GL_F {
             magazineWell[] = {"UGL_40x36", "3UGL_40x36", "3AS_3UGL_Magwell", "solar_60th_GL_Magwell"};
         };

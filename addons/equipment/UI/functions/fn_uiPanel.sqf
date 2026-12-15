@@ -1,6 +1,5 @@
 /*
- * A panel's frame, clone helmet style: background, holo scan line, a faint accent rule along the top and an accent L
- * in each corner.
+ * Panel frame: bg, scan line, top rule, corner brackets.
  *
  * Arguments:
  * 0: Background box <CONTROL>

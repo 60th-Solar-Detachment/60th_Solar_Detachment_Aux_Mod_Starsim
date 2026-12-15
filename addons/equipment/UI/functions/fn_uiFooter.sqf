@@ -1,6 +1,5 @@
 /*
- * Footer strip along the bottom of a panel, inside its brackets: 60TH // SD on the left in the header colour at 50%,
- * the panel's name in Aurebesh on the right in the accent at 75%. Call it at the bottom of the content.
+ * Panel footer, "60TH // SD" left and the aurebesh name right.
  *
  * Arguments:
  * 0: Text control <CONTROL>

@@ -11,7 +11,7 @@ class CfgWeapons {
     // Wolfpack Studios
     class wps_attachments_nvg_commandvisor_3;
 
-    // WPS's Command Visor 3 in Atticus's texture, with night vision and thermal like the other 60th NVGs
+    // WPS Command Visor 3, NV + thermal like our other NVGs
     class solar_60th_NVG_HeavyVisor3_Atticus: wps_attachments_nvg_commandvisor_3 {
         scope = 2;
         scopeArsenal = 2;

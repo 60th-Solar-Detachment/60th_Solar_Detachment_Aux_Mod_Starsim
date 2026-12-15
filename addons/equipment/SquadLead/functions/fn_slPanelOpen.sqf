@@ -1,7 +1,5 @@
 /*
- * Opens the Squad Lead Panel, or closes it if it's already open. Called by the Squad Lead Panel keybind
- * (fn_slPanelInit), and the same key closes it again. Needs a helmet with solar_60th_slPanel = 1.
- * Makes the squad rows and the status lights, then refreshes twice a second while open (solar_60th_fnc_slPanelUpdate).
+ * Panel key, opens/closes it. Makes the rows and lights then refreshes 2Hz (slPanelUpdate).
  *
  * Return Value:
  * Opened or closed <BOOL>
@@ -20,7 +18,7 @@ private _display = uiNamespace getVariable ["solar_60th_slPanel_display", displa
 if (isNull _display) exitWith {false};
 _display setVariable ["solar_60th_slPanel_openedAt", diag_tickTime];
 
-// Frame colours from the HUD addon options: header tabs and the rules off them
+// frame colours
 private _accent = solar_60th_hud_colorAccent select [0, 3];
 (_display displayCtrl 90) ctrlSetBackgroundColor ((solar_60th_hud_colorBackground select [0, 3]) + [0.92]);
 (_display displayCtrl 91) ctrlSetBackgroundColor (_accent + [0.08]);
@@ -46,8 +44,7 @@ private _fnc_make = {
     _ctrl ctrlShow false;
     _ctrl
 };
-// Status light: a square with a glow (or, for black, a grey outline) around it. Left edge and vertical centre in
-// grid units, size in grid heights. Coloured by the update
+// status light (square + glow). pos in grid units, coloured in the update
 private _fnc_light = {
     params ["_left", "_centre", "_size"];
     private _dotH = _size * _gh;
@@ -60,7 +57,7 @@ private _fnc_light = {
     ]
 };
 
-// Squad Status rows: [stripe, name, [[glow, dot, text] per column: ammo, launcher, medical]]
+// [stripe, name, [[glow, dot, text] x ammo/launcher/medical]]
 private _rowH = 1.05;
 private _rows = [];
 for "_i" from 0 to 11 do {
@@ -85,7 +82,7 @@ _display setVariable ["solar_60th_slPanel_lights", [3.4, 6.4, 9.4, 12.4] apply {
 [_display, ctrlPosition (_display displayCtrl 93), _accent + [1], 0.012] call solar_60th_fnc_hudBrackets;
 [_display, ctrlPosition (_display displayCtrl 96), _accent + [1], 0.012] call solar_60th_fnc_hudBrackets;
 
-// The Squad Lead Panel key closes it again. Ignores key repeat from the press that opened it
+// same key closes it, ignore key repeat
 _display displayAddEventHandler ["KeyDown", {
     params ["_display", "_key", "_shift", "_ctrl", "_alt"];
     if (diag_tickTime < (_display getVariable ["solar_60th_slPanel_openedAt", 0]) + 0.3) exitWith {false};

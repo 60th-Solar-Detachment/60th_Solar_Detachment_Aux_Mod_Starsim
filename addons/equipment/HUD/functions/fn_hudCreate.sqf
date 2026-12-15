@@ -1,21 +1,17 @@
 /*
- * Creates the 60th HUD's controls on the display. Called once per display by solar_60th_fnc_hudUpdate.
- * Later controls draw on top, so each part is created back to front.
+ * Creates the HUD controls, once per display. Back to front since later ones draw on top.
  *
  * Arguments:
  * 0: HUD display <DISPLAY>
  *
  * Return Value:
- * Controls <HASHMAP>, keys prefixed by part. Every panel has a frame: Bg, Scan (holo scan line sweeping down it),
- * Rule (accent line along the top), Brackets (8 bars, an L in each corner), Tab and TabText (the accent header tab,
- * e.g. SQD-NET) and Aure (a small Aurebesh caption just outside the panel)
+ * Controls <HASHMAP>, keys prefixed by part. Each panel gets Bg, Scan, Rule, Brackets (8), Tab, TabText, Aure
  *   compass: compassBg, compassBrackets (8), compassLine, compassTicks (37), compassLabels (9), compassMembers (12),
  *            compassWp, compassWpLabel, compassCaret, compassPointer, compassReadoutBg, compassReadout
- *   radar:   radar frame, radarTitle, radarDisc, radarSweep, radarDial, radarCone, radarRangeLabel, radarBlips (12 arrows),
+ *   radar:   radar frame, radarTitle, radarDisc, radarSweep, radarDial, radarCone, radarRangeLabel, radarBlips (12),
  *            radarYou, radarList
- *   notify:  notify frame, notifyTitle, then per row (4): notifyBands (row tint), notifyEdges (left stripe), notifyLabels,
- *            notifyValues (radio rows' channel readout), notifyGlows (glow round the lit cell), and 4 meter cells each:
- *            notifyBorders (16), notifyFills (16)
+ *   notify:  notify frame, notifyTitle, then per row (4): notifyBands, notifyEdges, notifyLabels, notifyValues,
+ *            notifyGlows, notifyBorders (16), notifyFills (16)
  *   weapon:  weapon frame, weaponHeader, weaponName, weaponAmmo, weaponBar (30), weaponDivider, weaponInfo, weaponStowed
  *   camera:  cam frame, camFeed, camTitle, camStatus, camDot
  */
@@ -103,7 +99,7 @@ private _controls = createHashMap;
 private _arrow = "\A3\ui_f\data\map\markers\military\arrow2_ca.paa";
 {_x ctrlSetText _arrow} forEach (_controls get "radarBlips");
 (_controls get "radarYou") ctrlSetText _arrow;
-// Radar: glowing disc, a heading dial (rings and 0 / 90 / 180 / 270, turned to north every frame) and your view cone
+// radar disc, dial and view cone
 (_controls get "radarDisc") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\radarBackground_ca.paa";
 (_controls get "radarDial") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\radar_ca.paa";
 (_controls get "radarCone") ctrlSetText "\A3\ui_f\data\igui\cfg\radar\viewdir_ca.paa";

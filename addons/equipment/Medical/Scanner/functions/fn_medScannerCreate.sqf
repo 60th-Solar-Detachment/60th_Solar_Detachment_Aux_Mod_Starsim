@@ -1,17 +1,16 @@
 /*
- * Creates the Med Scanner HUD's header, row and footer controls on the display. Called once per display by
- * solar_60th_fnc_medScannerUpdate. Later controls draw on top, so each group is created back to front.
+ * Creates the scanner's header/rows/footer, once per display. Back to front.
  *
  * Arguments:
  * 0: Med Scanner display <DISPLAY>
  *
  * Return Value:
  * [header, rows, footer, brackets, holo] <ARRAY>
- *   header:   [band, live dot, title, [squad health bar segments: OK, injured, critical, KIA], tab, tab text]
+ *   header:   [band, live dot, title, [health bar segments: OK, injured, critical, KIA], tab, tab text]
  *   rows:     [[background, status strip, blood bar background, blood bar fill, main text, detail text], ...]
  *   footer:   [divider, text]
- *   brackets: an accent L in each corner of the panel, 8 bars, on top of everything
- *   holo:     [scan line sweeping down the panel, Aurebesh caption just outside it]
+ *   brackets: 8 corner bars
+ *   holo:     [scan line, aurebesh caption]
  */
 params ["_display"];
 

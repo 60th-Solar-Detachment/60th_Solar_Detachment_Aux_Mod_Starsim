@@ -1,4 +1,4 @@
-/* Grants vanilla and ACE engineer permissions to a local unit. */
+/* Engineer perms, vanilla + ACE */
 
 params [["_unit", objNull, [objNull]]];
 

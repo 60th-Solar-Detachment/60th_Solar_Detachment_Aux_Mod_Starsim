@@ -1,5 +1,5 @@
-// 773 Firepuncher on Indecisive Armoury's model, with its own cells and plasma ammo.
-// Ammo, magazines, recoil and scope are from the WPBC (104th BC) Firepuncher configs, used with permission
+// 773 Firepuncher, IDA model.
+// ammo/mags/recoil/scope from the WPBC (104th BC) Firepuncher, used with permission
 #include "..\..\script_attachments.hpp"
 
 class CowsSlot;
@@ -33,7 +33,7 @@ class CfgAmmo {
     class 3AS_EC100_BluePlasma;
     class 3AS_EC60_BluePlasma;
 
-    // Shared by both cells: flat, fast plasma bolt with no drag, IDA's impact effect
+    // flat fast bolt, no drag, IDA impact
     #define FP_PLASMA \
         coefGravity = 0.02; \
         waterFriction = -0.0099999998; \
@@ -90,7 +90,7 @@ class CfgWeapons {
         class WeaponSlotsInfo;
     };
 
-    // Built-in scope only (no optic slot), no muzzle, 60th bipods. Same classname as before, so loadouts keep it
+    // built in scope, no muzzle, our bipods. same classname so loadouts keep it
     class solar_60th_Firepuncher: IDA_773Firepuncher {
         scope = 2;
         scopeArsenal = 2;

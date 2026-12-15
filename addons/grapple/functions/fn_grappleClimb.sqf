@@ -1,14 +1,10 @@
 /*
- * Puts the unit on a grapple rope, from below or from the top, and runs the climb on the unit's machine.
- * The movement is Advanced Urban Rappelling's (Seth Duda, MIT, see LICENSE_AUR.txt): the unit hangs off the rope
- * against the wall under gravity and wind, held by the rope's length, pushed out of walls, and can aim and shoot.
+ * Gets the unit on a rope (top or bottom) and runs the climb locally. Movement is from AUR (Seth Duda, MIT,
+ * see LICENSE_AUR.txt), you hang off the wall and can still shoot.
  *
- * W climbs (shortens the rope), S rappels down, A/D walk along the wall, hold and release Sprint to push off the
- * wall (longer hold, bigger push), V (step over) or the Let Go action drops off. Climbing to the top puts the unit
- * on the ledge, rappelling to the bottom puts them on the ground.
- *
- * Without a grapple anchor (Rappel Down from a ledge, fn_grappleFindRappel), the ledge is passed in and the rope is
- * only there while the unit is on it.
+ * W up, S down, A/D along the wall, hold+release sprint to push off, V or Let Go to drop.
+ * Top puts you on the ledge, bottom puts you on the ground.
+ * With no anchor (objNull) the ledge is passed in and the rope only exists while you're on it.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -25,15 +21,14 @@ if (_hasAnchor) then {_ledge = _anchor getVariable ["solar_60th_grapple_ledge", 
 _ledge params [["_edge", []], "_out", "", "_groundZ"];
 if (_edge isEqualTo []) exitWith {};
 
-// Something non-null while on a rope, the grapple anchor when there is one (the server checks who's on its rope)
+// non-null while climbing, the anchor if there is one (server uses it)
 _unit setVariable ["solar_60th_grapple_climbing", [_unit, _anchor] select _hasAnchor, true];
 _unit setVariable ["solar_60th_grapple_letGo", false];
 
-// Full rope, the edge down to the ground plus a little to spare
+// edge to ground plus a bit
 private _total = (_edge select 2) - _groundZ + 1;
 
-// The rope point (posWorld of the hidden rappel device, about chest height). From the top: 1.5 m out and level with
-// the edge, swinging in to the wall. From below: off the ground, just off the wall
+// rope point (chest height). top: 1.5m out, swings in. bottom: just off the wall
 private _start = if (_fromTop) then {
     _edge vectorAdd (_out vectorMultiply 1.5)
 } else {
@@ -41,8 +36,7 @@ private _start = if (_fromTop) then {
     [_p select 0, _p select 1, _groundZ + 1.6]
 };
 
-// Hidden anchor at the edge and the hidden rappel device the ropes hang off. Ropes need a vehicle to hang from, so
-// the device is a static weapon, like AUR
+// hidden anchor + rappel device. ropes need a vehicle so the device is a static weapon, same as AUR
 private _rappelAnchor = createVehicle ["Land_Can_V2_F", _edge, [], 0, "CAN_COLLIDE"];
 _rappelAnchor hideObject true;
 [_rappelAnchor, true] remoteExecCall ["hideObjectGlobal", 2];
@@ -57,24 +51,24 @@ _device allowDamage false;
 _device lock 2;
 _device setPosWorld _start;
 
-// Top rope: device up to the edge. Bottom rope: the rest, hanging below the climber
+// top rope to the edge, bottom rope hangs below
 private _topLength = (((_start distance _edge) - 1) max 1) min _total;
 private _ropeTop = ropeCreate [_device, [0, 0.15, 0], _rappelAnchor, [0, 0, 0], _topLength];
 private _ropeBottom = ropeCreate [_device, [-0.15, 0, 0], (_total - _topLength) max 0.5];
 _ropeTop allowDamage false;
 _ropeBottom allowDamage false;
 
-// So the server can take it all down if this machine disconnects mid-climb (fn_grappleInit)
+// so the server can clean up if they disconnect mid climb
 _unit setVariable ["solar_60th_grapple_rig", [_device, _rappelAnchor, _anchor], true];
 
-// The grapple's own hanging rope comes down while someone is on it (this rope replaces it)
+// hide the grapple's rope while someone's on it
 if (_hasAnchor) then {[_anchor] remoteExecCall ["solar_60th_fnc_grappleSetHanging", 2]};
 
 _unit setPosWorld (_start vectorAdd [0, 0, -0.6]);
 _unit setVectorDir (_out vectorMultiply -1);
 
-// Rope animation for the weapon in hand, and back to it whenever something else takes over (switching weapons,
-// the engine trying to play falling). Other machines play the _No_Actions copy (fn_grappleRopeRemote)
+// keep the rope anim playing when something else overrides it (weapon switch, falling).
+// remote machines use _No_Actions (grappleRopeRemote)
 private _fnc_anim = {
     params ["_unit"];
     private _anim = switch (true) do {
@@ -94,7 +88,7 @@ private _animHandler = _unit addEventHandler ["AnimChanged", {
     if (_anim find "solar_60th_rope_" < 0) then {
         [_unit] call (_unit getVariable ["solar_60th_grapple_fncAnim", {}]);
     } else {
-        // Rope animations swap between themselves (aim, lower, pistol). Keep other machines in step
+        // keep remotes in sync when switching rope anims
         if (_anim in ["solar_60th_rope_aim", "solar_60th_rope_idle", "solar_60th_rope_aim_pistol", "solar_60th_rope_idle_pistol"]) then {
             _unit setVariable ["solar_60th_grapple_anim", _anim + "_no_actions", true];
         };
@@ -102,8 +96,7 @@ private _animHandler = _unit addEventHandler ["AnimChanged", {
 }];
 _unit setVariable ["solar_60th_grapple_fncAnim", _fnc_anim];
 
-// Sounds and the animation everyone else sees, including anyone joining while the unit is on the rope (the JIP entry
-// is cleared when the climb ends)
+// sounds + remote anim, JIP too (cleared when the climb ends)
 private _jipId = format ["solar_60th_grapple_%1", netId _unit];
 [_unit, _device, _rappelAnchor] remoteExec ["solar_60th_fnc_grappleRopeRemote", 0, _jipId];
 
@@ -146,8 +139,7 @@ private _state = createHashMapFromArray [
         _unit setVelocity [0, 0, 0];
         if (_where == "drop") exitWith {};
 
-        // Onto the ledge, or down onto the ground when it's within 5 m (like AUR, letting go low is a step down,
-        // not a fall). No damage from being put there for a moment, unless something else already stops it
+        // onto the ledge, or the ground if within 5m (like AUR). no damage for a moment unless something else handles it
         private _landing = [];
         if (_where == "top") then {
             _landing = (_state get "ledge") select 2;
@@ -176,7 +168,7 @@ private _state = createHashMapFromArray [
     _state set ["lastTime", _now];
     if (_dt > 1) then {_dt = 0};
 
-    // Climb and rappel: shorten or let out the top rope, the bottom rope takes up the difference
+    // shorten/lengthen top rope, bottom takes the rest
     private _up = inputAction "MoveForward" > 0;
     private _down = inputAction "MoveBack" > 0;
     private _speed = missionNamespace getVariable ["solar_60th_grapple_climbSpeed", 1.5];
@@ -190,25 +182,25 @@ private _state = createHashMapFromArray [
         ropeUnwind [_ropeBottom, _speed * 2, ((ropeLength _ropeBottom) - 0.1) max 0.5];
     };
 
-    // At the top with W held: over the edge. At the bottom with S held: off onto the ground
+    // W at the top = over the edge, S at the bottom = off
     if (_up && {ropeLength _ropeTop <= 1}) exitWith {["top"] call _finish};
     if (_down && {(getPos _unit select 2) < 1 || {ropeLength _ropeTop >= _total - 0.2}}) exitWith {["bottom"] call _finish};
 
-    // Gravity, wind (and the air pushing back as the climber swings), walking on the wall
+    // gravity, wind, air drag, walking
     private _velocity = _state get "velocity";
     private _windForce = (wind vectorAdd (_velocity vectorMultiply -1)) vectorMultiply (9.8 / 53);
     private _acceleration = [0, 0, -9.8] vectorAdd _windForce vectorAdd (_state get "wallForce");
     _velocity = _velocity vectorAdd (_acceleration vectorMultiply _dt);
     private _newPos = (_state get "lastPos") vectorAdd (_velocity vectorMultiply _dt);
 
-    // Held by the rope: no further than its length (plus 1 m) from the edge, and no swinging past it
+    // rope length limit (+1m), no swinging past the edge
     if ((_newPos distance _edge) > ((ropeLength _ropeTop) + 1)) then {
         _newPos = _edge vectorAdd ((vectorNormalized (_edge vectorFromTo _newPos)) vectorMultiply ((ropeLength _ropeTop) + 1));
         private _towardEdge = vectorNormalized (_newPos vectorFromTo _edge);
         _velocity = _velocity vectorAdd ((_towardEdge vectorMultiply (_velocity vectorDotProduct _towardEdge)) vectorMultiply -1);
     };
 
-    // Pushed out of anything within 0.85 m (not ropes, trees or bushes), sliding along it
+    // push out of anything within 0.85m (except ropes/trees/bushes)
     private _fnc_solid = {
         private _obj = _this select 2;
         private _name = str _obj;
@@ -232,7 +224,7 @@ private _state = createHashMapFromArray [
         } forEach [[_a, _b, 0], [_a, 0, _b], [0, _a, _b]];
     };
 
-    // Sprint: hold and release to push off the wall, A/D to walk along it. Only while against a wall
+    // sprint push off, A/D walk. only against a wall
     private _sprint = inputAction "Turbo" > 0;
     private _jump = false;
     private _jumpTime = 0;

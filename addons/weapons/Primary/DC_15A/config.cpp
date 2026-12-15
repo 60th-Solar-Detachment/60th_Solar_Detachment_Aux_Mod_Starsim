@@ -18,14 +18,14 @@ class CfgPatches {
     OPTICS_SOB_HOLOSIGHT; \
     3AS_optic_DC15L_F = 1
 
-// Every mode each version lists in modes[], AI ranged modes included: RRI's rifle, and 3AS's GL
+// every mode in modes[] incl. AI ones. RRI rifle, 3AS GL
 #define DECL_RRI_DC15A class WeaponSlotsInfo; class Single; class Burst
 #define QUIET_RRI_DC15A QUIET(Single); QUIET(Burst)
 #define DECL_DC15A class WeaponSlotsInfo; class Single; class single_medium_optics1; class single_far_optics2
 #define QUIET_DC15A QUIET(Single); QUIET(single_medium_optics1); QUIET(single_far_optics2)
 
 class CfgWeapons {
-    // 3AS (GL) and Rowdy Rodent Industries Armoury (rifle, built on 3AS's)
+    // 3AS (GL) + RRI (rifle, based on 3AS)
     class 3AS_DC15A_Base_F;
     class 3AS_DC15A_F: 3AS_DC15A_Base_F {};
     class rri_armoury_weapon_DC15A: 3AS_DC15A_F { DECL_RRI_DC15A; };
@@ -34,7 +34,7 @@ class CfgWeapons {
         class GL_3GL_F;
     };
 
-    // RRI's DC-15A: its own 60 round cells, single and burst, and a stun muzzle
+    // RRI DC-15A, 60rnd cells, single/burst, stun
     class solar_60th_DC15A: rri_armoury_weapon_DC15A {
         scope = 2;
         scopeArsenal = 2;
@@ -50,7 +50,7 @@ class CfgWeapons {
         displayName = "[60th] DC-15A GL";
         SLOTS(OPTICS_DC15A,MUZZLES,BIPODS);
         QUIET_DC15A;
-        // 60th GL ammo (weapons/GL_Ammo) on top of what 3AS already allows
+        // + our GL ammo
         class GL_3GL_F: GL_3GL_F {
             magazineWell[] = {"UGL_40x36", "3UGL_40x36", "3AS_3UGL_Magwell", "solar_60th_GL_Magwell"};
         };

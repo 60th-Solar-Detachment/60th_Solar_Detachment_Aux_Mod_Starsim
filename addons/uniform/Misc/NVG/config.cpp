@@ -9,7 +9,7 @@ class CfgPatches {
     };
 };
 
-// Textures shared with the look-only facewear are in data\attachments
+// textures in data\attachments
 class CfgWeapons {
     // Wolfpack Studios
     class WPS_NVGGoggles;
@@ -48,7 +48,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: the Misc category of "NVG" (Common\config.cpp)
+// ACEAX: misc NVGs
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_NVG_P2Visor     { model = "solar_60th_NVGs"; Misc = "P2Visor"; };

@@ -19,8 +19,7 @@ class CfgPatches {
     };
 };
 
-// BLUFOR > [60th] Solar Detachment in Eden and Zeus: every 60th soldier (units) and vehicle (vehicles). Each of
-// those addons adds its own subcategories
+// BLUFOR > [60th] Solar Detachment. units and vehicles add their own subcategories
 class CfgFactionClasses {
     class solar_60th_faction {
         displayName = "[60th] Solar Detachment";
@@ -30,9 +29,7 @@ class CfgFactionClasses {
     };
 };
 
-// "60th Solar Detachment" in the Category list when saving a custom composition in Eden (right-click > Save as
-// Custom Composition). Eden lists every CfgEditorSubcategories class there, and saved compositions show under that
-// category in Compositions > Custom
+// shows up as a category when saving a custom composition in Eden
 class CfgEditorSubcategories {
     class solar_60th_compositions {
         displayName = "60th Solar Detachment";

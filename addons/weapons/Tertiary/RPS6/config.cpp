@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// CBA disposable: the arsenal item (solar_60th_RPS6, fake magazine) swaps to the loaded launcher on pickup, then to 3AS's used tube after firing
+// CBA disposable: arsenal item -> loaded launcher on pickup -> 3AS used tube after firing
 class CBA_DisposableLaunchers {
     solar_60th_RPS6_Loaded[] = {"solar_60th_RPS6", "3AS_RPS6_Used"};
 };

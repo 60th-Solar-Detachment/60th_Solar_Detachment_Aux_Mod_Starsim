@@ -1,7 +1,5 @@
 /*
- * Mine Detector addon options, under Addon Options > 60th Solar Detachment > Mine Detector.
- * Range, cone, memory and identification are server settings so everyone plays by the same rules.
- * Everything else is per player (client side). Position and width are set in Options > Game > Layout.
+ * Mine detector settings. Range/cone/memory/identification are server, the rest are client.
  */
 private _category = ["60th Solar Detachment", "Mine Detector"];
 

@@ -76,8 +76,7 @@ class CfgPatches {
 };
 
 
-// Five OPFOR factions in Eden and Zeus, each split into the subcategories below. [60th] Static Units reuses the
-// infantry subcategories, with PATH disabled so they hold their spot but still turn and shoot (for dev and training ranges)
+// OPFOR factions. Static Units reuses the infantry subcats with PATH off, they stay put but still shoot (ranges etc)
 class CfgFactionClasses {
     class solar_60th_opfor_cis {
         displayName = "[60th] CIS";
@@ -145,7 +144,7 @@ class CfgFunctions {
     };
 };
 
-// solar_60th_disablePath on the static classes is what the function checks for
+// opforStaticInit checks solar_60th_disablePath
 class Extended_InitPost_EventHandlers {
     class AllVehicles {
         class solar_60th_opfor_static {
@@ -154,7 +153,7 @@ class Extended_InitPost_EventHandlers {
     };
 };
 
-// Vehicles keep their parent's droid crew, which is already OPFOR
+// keep the parent's droid crew, already OPFOR
 #define OPFOR_UNIT(NAME,PARENT,DISPLAY,FACTION,SUBCAT) \
     class solar_60th_opfor_##NAME: PARENT { \
         author = "Caleb"; \
@@ -166,7 +165,7 @@ class Extended_InitPost_EventHandlers {
         displayName = DISPLAY; \
     };
 
-// [60th] Static Units copy of an OPFOR_UNIT, keeping its name and subcategory
+// static copy of an OPFOR_UNIT
 #define STATIC_UNIT(NAME) \
     class solar_60th_opfor_static_##NAME: solar_60th_opfor_##NAME { \
         faction = "solar_60th_opfor_static"; \

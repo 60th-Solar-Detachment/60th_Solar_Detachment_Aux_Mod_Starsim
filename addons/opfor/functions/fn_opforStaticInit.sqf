@@ -1,7 +1,5 @@
 /*
- * Runs on every unit and vehicle (CBA InitPost). Anything from the [60th] Static Units faction has PATH disabled so it
- * holds its spot but can still turn and shoot. For a vehicle that means its crew, who get in after it spawns (Eden,
- * Zeus) and can change later.
+ * InitPost on everything. Static Units faction gets PATH disabled. For vehicles that's the crew, who can get in later
  */
 params ["_entity"];
 

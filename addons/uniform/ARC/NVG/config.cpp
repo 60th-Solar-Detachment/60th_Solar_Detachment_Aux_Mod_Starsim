@@ -9,7 +9,7 @@ class CfgPatches {
     };
 };
 
-// Textures shared with the look-only facewear are in data\attachments
+// textures in data\attachments
 class CfgWeapons {
     // Wolfpack Studios
     class WPS_Equipment_Rangefinder_Arc;
@@ -26,7 +26,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: the ARC category of "NVG" (Common\config.cpp)
+// ACEAX: ARC NVGs
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_NVG_Rangefinder { model = "solar_60th_NVGs"; ARC = "Rangefinder"; };

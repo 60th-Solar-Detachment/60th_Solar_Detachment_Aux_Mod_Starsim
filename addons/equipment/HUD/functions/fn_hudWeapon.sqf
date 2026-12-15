@@ -1,11 +1,7 @@
 /*
- * The Weapon panel ([WPN-SYS]): slot and fire mode, weapon, ammo and spare magazines, zeroing and grenade, and the
- * stowed second primary. Also uses _useWeapon (off in vehicle seats that can't use your own weapons).
- *
- * Runs inside fn_hudUpdate (call) and uses the locals it sets up: _unit, _controls, the colours, sizes, _frame,
- * _squad and the _fnc_ panel helpers.
+ * Weapon panel [WPN-SYS]. Off in turret seats (_useWeapon). Runs inside hudUpdate and uses its locals.
  */
-// Set by fn_hudUpdate
+// from hudUpdate
 #pragma hemtt ignore_variables ["_accent", "_controls", "_gap", "_headerHex", "_s", "_screenMargin", "_stripW", "_tabH", "_tabW", "_textHex", "_unit", "_useWeapon", "_warningHex", "_fnc_escape", "_fnc_footer", "_fnc_frame", "_fnc_hex", "_fnc_hide", "_fnc_rgba", "_fnc_setBox", "_fnc_setText", "_fnc_tab"]
 // Weapon panel
 //   PRIMARY ........................ [ AUTO ]
@@ -14,8 +10,7 @@
 //   ammo bar
 //   ---------------------------------------
 //   ZERO 100m  //  RGO GRENADE x2
-// Width and Height (addon options) stretch the panel on top of HUD Scale: width sets how wide it is, height scales
-// its text, gaps and ammo bar. The tab and footer stay at HUD Scale
+// width/height settings stretch it on top of HUD scale, tab and footer don't change
 private _panelW = 0.21 * safeZoneW * _s * solar_60th_hud_weaponWidth;
 private _ws = _s * solar_60th_hud_weaponHeight;
 ("solar_60th_hud_weapon_grid" call solar_60th_fnc_hudLayout) params ["_weaponX", "_weaponY"];
@@ -67,7 +62,7 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
         _ammo = _unit ammo (currentMuzzle _unit);
         _capacity = getNumber (configFile >> "CfgMagazines" >> _magazine >> "count");
 
-        // Spare magazines: any magazine in the inventory this weapon can load
+        // any mag in the inventory this gun takes
         private _compatibleCache = missionNamespace getVariable ["solar_60th_hud_compatible", createHashMap];
         private _compatible = _compatibleCache getOrDefault [_weapon, []];
         if (_compatible isEqualTo []) then {
@@ -101,7 +96,7 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
     if (_ammoLine != "") then {
         _y = _y + ([_controls get "weaponAmmo", _ammoLine, _innerX, _y, _innerW] call _fnc_setText) + _lineGap * 0.5;
 
-        // Ammo bar: one segment per round up to 30, otherwise each segment is a share of the magazine
+        // 1 segment per round up to 30
         private _bar = _controls get "weaponBar";
         private _segments = (_capacity min (count _bar)) max 1;
         private _perSegment = (_capacity max 1) / _segments;
@@ -153,7 +148,7 @@ if (solar_60th_hud_weapon && {_useWeapon}) then {
         _innerX, _y, _innerW
     ] call _fnc_setText);
 
-    // Two Primary Weapons: the primary on your back and the key that swaps to it
+    // Two Primary Weapons, stowed gun + swap key
     private _stowedCtrl = _controls get "weaponStowed";
     private _stowedInfo = _unit getVariable [
         ["solar_60th_twoPrimary_secondPrimaryInfo", "solar_60th_twoPrimary_primaryPrimaryInfo"] select (_unit getVariable ["solar_60th_twoPrimary_secondPrimaryEquipped", false]),

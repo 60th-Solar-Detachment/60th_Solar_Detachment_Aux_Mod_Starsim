@@ -1,6 +1,5 @@
 /*
- * Med Scanner addon options. Every setting is per player (client side), found under
- * Addon Options > 60th Solar Detachment > Med Scanner. Position and width are set in Options > Game > Layout.
+ * Med Scanner settings, all client side. Position/width in the layout editor
  */
 private _category = ["60th Solar Detachment", "Med Scanner"];
 

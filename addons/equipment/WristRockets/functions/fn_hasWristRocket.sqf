@@ -1,5 +1,5 @@
 /*
- * Returns true if the unit is wearing the ARC vest (or a vest that inherits from it).
+ * True if the unit has the ARC vest (or a child of it) on.
  *
  * Arguments:
  * 0: Unit <OBJECT>

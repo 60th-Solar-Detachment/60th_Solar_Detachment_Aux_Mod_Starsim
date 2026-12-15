@@ -1,5 +1,5 @@
 /*
- * A colour as a hex string for structured text. Pass [colour, alpha] to get it with transparency (#AARRGGBB).
+ * Colour to hex for structured text. [colour, alpha] gives #AARRGGBB.
  *
  * Arguments:
  * Colour [r, g, b] or [r, g, b, a] (alpha ignored) <ARRAY>

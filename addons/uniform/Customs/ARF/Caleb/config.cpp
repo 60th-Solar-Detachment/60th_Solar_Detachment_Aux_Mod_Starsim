@@ -1,5 +1,5 @@
-// Caleb: ARF kit. ARF armour (on the 60th P2 armour base from Airborne\Uniform), ARF helmet and ARF flap. One folder per item
-// This patch stays (requiring every item) so missions made before the split, which name it, still load
+// Caleb: ARF armour (P2 base), ARF helmet, ARF flap.
+// old patch kept so old missions still load
 class CfgPatches {
     class solar_60th_uniform_Customs_Caleb {
         units[] = {};

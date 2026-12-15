@@ -1,19 +1,17 @@
 /*
- * Status, vitals and a short list of what's wrong with a unit, for the HUD. Reads ACE's medical variables,
- * and KAT Advanced Medical's when it's loaded (airway, pneumothorax, rhythm, SpO2 from blood gas, temperature).
- * ACE and KAT sync vitals to other machines every 10-20 seconds, so numbers for other players can lag a little.
- * Status changes (unconscious, cardiac arrest, death) and injuries are instant.
+ * Status, vitals and flags for the HUD. ACE + KAT if loaded.
+ * Vitals for remote units can lag 10-20s (ACE/KAT sync rate), status changes are instant.
  *
  * Arguments:
  * 0: Unit <OBJECT>
  *
  * Return Value:
  * <HASHMAP>
- *   status:  0 = OK, 1 = Injured, 2 = Critical, 3 = KIA (see solar_60th_fnc_medScannerStatus)
+ *   status:  0 = OK, 1 = Injured, 2 = Critical, 3 = KIA
  *   blood:   blood volume, 0-1
  *   hr:      heart rate
  *   spo2:    oxygen saturation, %
- *   flags:   what's wrong, most urgent first, e.g. ["VF", "CPR", "AIRWAY", "TENSION PTX", "BLEEDING", "TQ 3:42"]
+ *   flags:   most urgent first, e.g. ["VF", "CPR", "AIRWAY", "TENSION PTX", "BLEEDING", "TQ 3:42"]
  *   medic:   0 = not a medic, 1 = medic, 2 = doctor
  */
 params ["_unit"];
@@ -29,7 +27,7 @@ private _spo2 = if (_kat) then {
 };
 private _flags = [];
 
-// Time down: when this machine first saw them go critical (solar_60th_medScanner_downSince, local only)
+// time down, local only (when we first saw them go crit)
 if (_status == 2) then {
     if ((_unit getVariable ["solar_60th_medScanner_downSince", -1]) < 0) then {
         _unit setVariable ["solar_60th_medScanner_downSince", CBA_missionTime];
@@ -72,7 +70,7 @@ if (_status != 3) then {
         _flags pushBack "INT BLEED";
     };
 
-    // ACE stores the mission time each tourniquet went on, show the one that's been on longest
+    // longest TQ
     private _tourniquets = (_unit getVariable ["ace_medical_tourniquets", []]) select {_x > 0};
     if (_tourniquets isNotEqualTo []) then {
         _flags pushBack format ["TQ %1", [CBA_missionTime - selectMin _tourniquets] call solar_60th_fnc_medScannerTime];

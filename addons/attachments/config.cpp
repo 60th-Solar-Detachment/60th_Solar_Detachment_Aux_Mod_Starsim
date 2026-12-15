@@ -9,11 +9,10 @@ class CfgPatches {
     };
 };
 
-// The 60th's own attachments. Which weapon takes what is in each weapon's config (weapons\Primary\<weapon>), with the
-// shared lists in weapons\script_attachments.hpp
+// Our attachments. Which weapon takes what is in the weapon configs + weapons\script_attachments.hpp
 
 class CfgSoundShaders {
-    // Muffled blaster: Shadow Legion's DC-19 suppressor module shot, heard out to the same 300 m as on their DC-19
+    // Shadow Legion's DC-19 suppressed shot, 300m
     class solar_60th_Blaster_Suppressed_SoundShader {
         samples[] = {
             {"ShadowLegion_Weapons\data\DC19Surpressed.ogg", 1}
@@ -23,7 +22,7 @@ class CfgSoundShaders {
     };
 };
 
-// Played by every quieted fire mode (QUIET in weapons\script_attachments.hpp) while the suppressor is on
+// used by the QUIET fire modes (weapons\script_attachments.hpp)
 class CfgSoundSets {
     class solar_60th_Blaster_Suppressed_SoundSet {
         soundShaders[] = {"solar_60th_Blaster_Suppressed_SoundShader"};
@@ -44,8 +43,8 @@ class CfgWeapons {
     class ItemCore;
     class 3AS_muzzle_DC17S_F: ItemCore { class ItemInfo; };
 
-    // 3AS's DC-17S barrel as a suppressor: same handling (+25% damage and velocity, tighter spread), but the
-    // weapon plays its suppressed sound (the muffled blaster above) and AI barely hear or see the shot
+    // 3AS DC-17S barrel used as a suppressor. same stats (+25% dmg/velocity, tighter spread),
+    // just uses the suppressed sound and AI barely notice it
     class solar_60th_muzzle_DC17S_Suppressor: 3AS_muzzle_DC17S_F {
         author = "Caleb";
         displayName = "[60th] DC-17S Suppressor";

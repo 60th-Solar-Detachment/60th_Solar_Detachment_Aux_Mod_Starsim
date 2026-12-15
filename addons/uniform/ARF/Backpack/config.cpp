@@ -16,7 +16,7 @@ class CfgVehicles {
     // 60th (Airborne\Backpack)
     class solar_60th_Jetpack_JT12;
 
-    // ARF: Mini LR and ARF LR (150 lb, both keep WPS's long-range radio)
+    // Mini LR + ARF LR, 150 lb, keep WPS's LR radio
     class solar_60th_Backpack_MiniLR: wps_backpacks_backpack_mini_lr {
         scope = 2;
         author = "Caleb";
@@ -33,14 +33,14 @@ class CfgVehicles {
         hiddenSelectionsMaterials[] = {"\z\solar_60th\addons\uniform\Customs\rvmat\plastoid_backpack_demolr.rvmat"};
         LOAD_150LB;
     };
-    // ARF: same pack (Billeted texture, long-range radio) with 150 lb capacity, like the ARF LR
+    // billeted texture, LR, 150 lb
     class solar_60th_Jetpack_JT12_ARF: solar_60th_Jetpack_JT12 {
         displayName = "[60th] JT-12 Jetpack (ARF)";
         maximumLoad = 1500; // 150 lb capacity
     };
 };
 
-// ACE Arsenal Extended: the ARF category of "Clone Backpacks" (Common\config.cpp)
+// ACEAX: ARF backpacks
 class XtdGearInfos {
     class CfgVehicles {
         class solar_60th_Backpack_MiniLR    { model = "solar_60th_Backpacks"; ARF = "MiniLR"; };

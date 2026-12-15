@@ -1,20 +1,12 @@
 /*
- * Shows, hides and refreshes the Med Scanner HUD. Called by the loop in fn_medScannerInit.
+ * Med scanner update, from the medScannerInit loop. MED-FLD for medics, MED-ADV for doctors.
  *
- * Clone helmet style, like the 60th HUD: accent corner brackets, a rule along the top and a header tab.
- *
- * Two tiers (solar_60th_fnc_medScannerTier): basic for medics (MED-FLD), advanced for doctors (MED-ADV).
- *
- * Header: [MED-FLD / MED-ADV] <live dot> <callsign> <FIELD MEDIC / DOCTOR> ..... <n> CRIT  <n> INJ  <OK>/<squad size>
- *         Squad health bar underneath, split by status
- * Rows:   <squad number or > for you> <name> [SL] [MED] ....... <distance> <bearing>  OK / INJURED / CRITICAL / KIA
- *         Injured and critical rows also get a blood bar and a detail line.
- *         Advanced: DOWN 1:24  BLOOD 72%  HR 128  SpO2 91%  VF  CPR  AIRWAY  TENSION PTX  BLEEDING  TQ 3:42 ...
- *         Basic:    DOWN 1:24  BLOOD 72%  CARDIAC ARREST  CPR  BLEEDING  TQ 3:42  FRACTURE
- * Footer: PRIORITY <worst, then nearest casualty>, +N MORE past 12 members
- *
- * Critical rows pulse, and injured squad members in range get a marker in the world
- * (drawn by the Draw3D handler in fn_medScannerInit). All of it can be turned off in the options.
+ * Header: [MED-FLD] dot callsign ..... n CRIT  n INJ  OK/total, health bar underneath
+ * Rows:   # name [SL] [MED] ....... distance bearing  STATUS
+ *         injured/crit rows get a blood bar + details:
+ *         adv:   DOWN 1:24  BLOOD 72%  HR 128  SpO2 91%  VF  CPR  AIRWAY  TENSION PTX  BLEEDING  TQ 3:42 ...
+ *         basic: DOWN 1:24  BLOOD 72%  CARDIAC ARREST  CPR  BLEEDING  TQ 3:42  FRACTURE
+ * Footer: PRIORITY <worst/nearest>, +N MORE past 12
  */
 private _unit = call CBA_fnc_currentUnit;
 private _layer = "solar_60th_medScanner";
@@ -54,7 +46,7 @@ private _group = group _unit;
 private _leader = leader _group;
 private _members = [_unit] call solar_60th_fnc_medScannerSquad;
 
-// Entries: [squad number, name, unit, vitals, distance, bearing]
+// [squad number, name, unit, vitals, distance, bearing]
 private _entries = [];
 {
     _x params ["_name", "_member"];
@@ -66,7 +58,7 @@ private _entries = [];
 } forEach _members;
 private _squadOrder = +_entries;
 
-// Most urgent first: critical, injured, OK, then KIA. Squad order breaks ties
+// crit, injured, OK, KIA, then squad order
 if (solar_60th_medScanner_sort == 1) then {
     private _keyed = _entries apply {[[2, 1, 0, 3] select ((_x select 3) get "status"), _x select 0]};
     _keyed sort true;
@@ -110,12 +102,12 @@ private _counts = [0, 0, 0, 0];
     _counts set [_status, (_counts select _status) + 1];
 } forEach _entries;
 
-// Casualties: injured or critical squad members other than you
+// injured/crit, not you
 private _casualties = _entries select {
     ((_x select 3) get "status") in [1, 2] && {(_x select 2) != _unit}
 };
 
-// World markers: [unit, colour, label] for the Draw3D handler
+// [unit, colour, label] for Draw3D
 solar_60th_medScanner_markerList = if (solar_60th_medScanner_markers) then {
     (_casualties select {(_x select 4) <= solar_60th_medScanner_markerRange}) apply {
         private _status = (_x select 3) get "status";
@@ -131,7 +123,7 @@ if (_casualties isNotEqualTo []) then {
     _keyed sort true;
     _priority = _squadOrder select (((_keyed select 0) select 2) - 1);
 };
-// Both sides of an [a, b] select are evaluated, so this has to be an if: _priority is empty with no casualties
+// can't use select here, both sides get evaluated and _priority can be empty
 solar_60th_medScanner_priority = if (_priority isEqualTo []) then {objNull} else {_priority select 2};
 
 // Layout
@@ -141,9 +133,9 @@ private _interval = solar_60th_medScanner_interval;
 private _pulse = !(missionNamespace getVariable ["solar_60th_medScanner_pulse", false]);
 solar_60th_medScanner_pulse = _pulse;
 
-// Position and width from the layout editor (Options > Game > Layout)
+// from the layout editor
 ("solar_60th_medScanner_grid" call solar_60th_fnc_hudLayout) params ["_posX", "_posY", "_w"];
-private _accentW = 0.0035; // inset from the panel's left edge, clear of the corner brackets
+private _accentW = 0.0035; // clear of the brackets
 private _padX = 0.006 * _s;
 private _padY = 0.006 * _s;
 private _gap = 0.003 * _s;
@@ -152,7 +144,7 @@ private _barH = 0.0035 * _s;
 private _innerX = _posX + _accentW + _padX;
 private _innerW = _w - _accentW - 2 * _padX;
 
-// Fades between full and _fade over one update, alternating each update. Call after the control is positioned
+// pulse, flips each update. call after positioning
 private _fnc_pulse = {
     params ["_ctrl", "_fade"];
     _ctrl ctrlSetFade ([_fade, 0] select _pulse);
@@ -163,7 +155,7 @@ private _fnc_noPulse = {
     _this ctrlCommit 0;
 };
 
-// Header: MED-SCN tab, live dot, callsign ........ <n> CRIT  <n> INJ  <OK>/<squad size>
+// header
 _headerCtrls params ["_band", "_dot", "_title", "_healthBars", "_tab", "_tabText"];
 private _y = _posY;
 private _tabW = 0.075 * _s;
@@ -202,12 +194,12 @@ private _bandH = _headRowH + 2 * _padY + _healthH;
 
 [_tab, _tabText, [_innerX, _y + _padY, _tabW, _tabH], ["MED-FLD", "MED-ADV"] select _advanced, _accent, _s * 0.85] call solar_60th_fnc_uiTab;
 
-// Live dot: blinks green while scanning, red while anyone is critical
+// live dot, red if anyone's crit
 private _dotColor = [_statusRGB select 0, _statusRGB select 2] select ((_counts select 2) > 0);
 [_dot, [_dotColor, 1] call _fnc_rgba, [_innerX + _tabW + _padX, _y + (_bandH - _healthH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
 [_dot, 0.8] call _fnc_pulse;
 
-// Squad health bar along the bottom of the band: one segment per status, sized by head count
+// squad health bar
 private _barLeft = _posX;
 private _barTotal = _w;
 private _barTop = _y + _bandH - _healthH;
@@ -257,10 +249,10 @@ private _textW = _innerW - _stripW - 2 * _padX;
 
         private _rowH = ([_main, _mainText, _textLeft, _rowTop + _gap, _textW] call _fnc_setText) + 2 * _gap;
 
-        // Vitals: blood bar and a detail line, for injured and critical
+        // blood bar + details for casualties
         if (solar_60th_medScanner_details && {_status in [1, 2]}) then {
             private _blood = _vitals get "blood";
-            // Green above 85% (ACE's class II hemorrhage line), yellow above 70%, red below
+            // >85% green (ACE class II), >70% yellow, else red
             private _bloodRGB = _statusRGB select (switch (true) do {
                 case (_blood >= 0.85): {0};
                 case (_blood >= 0.7): {1};
@@ -282,7 +274,7 @@ private _textW = _innerW - _stripW - 2 * _padX;
             };
             _detailText = _detailText
                 + format ["<t size='%1' color='%2'>BLOOD </t><t size='%1' font='PuristaBold' color='%3'>%4   </t>", _s * _small, _colorHeader, _bloodRGB call _fnc_hex, (str round (_blood * 100)) + "%"];
-            // Basic: no vitals, and only what a field medic can see and treat
+            // basic only gets what a field medic would know
             private _flags = _vitals get "flags";
             if (_advanced) then {
                 _detailText = _detailText
@@ -303,7 +295,7 @@ private _textW = _innerW - _stripW - 2 * _padX;
             {_x ctrlShow false} forEach [_barBg, _barFill, _detail];
         };
 
-        // Row background: tinted for casualties and your own row, faint stripes for the rest
+        // row bg
         private _bgColor = switch (true) do {
             case (_status == 2): {[_statusRGB select 2, 0.2] call _fnc_rgba};
             case (_status == 1): {[_statusRGB select 1, 0.1] call _fnc_rgba};
@@ -350,7 +342,7 @@ if (_footerLines isEqualTo []) then {
     _y = _y + ([_footerText, _footerLines joinString "<br/>", _innerX, _y, _innerW] call _fnc_setText);
 };
 
-// Footer strip inside the brackets: unit code on the left, the scanner's name in Aurebesh on the right
+// footer
 _holoCtrls params ["_scan", "_aure"];
 _y = _y + _gap;
 _y = _y + ([
@@ -358,7 +350,7 @@ _y = _y + ([
     solar_60th_medScanner_colorHeader, _accent, _s * 0.6, _s * 0.75
 ] call solar_60th_fnc_uiFooter);
 
-// Panel frame: background, holo scan line, accent rule and corner brackets
+// panel frame
 [
     _display displayCtrl 1, _scan, _display displayCtrl 2, _bracketCtrls, [_posX, _posY, _w, _y - _posY + _padY],
     solar_60th_medScanner_colorBackground, _accent, 0.012 * _s

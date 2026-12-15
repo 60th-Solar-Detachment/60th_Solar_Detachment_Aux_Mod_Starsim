@@ -1,5 +1,5 @@
 /*
- * Grapple addon options, set by the server (Addon Options > 60th Solar Detachment > Grapple).
+ * Grapple settings (server)
  */
 private _category = ["60th Solar Detachment", "Grapple"];
 

@@ -11,7 +11,7 @@ class CfgWeapons {
     // 60th (ARC\Vest)
     class solar_60th_Vest_ARC;
 
-    // The ARC Vest (same protection, keeps the wrist rocket) in Violet's textures
+    // ARC vest (keeps the wrist rocket)
     class solar_60th_Vest_ARC_Violet: solar_60th_Vest_ARC {
         displayName = "[60th] ARC Vest (Violet)";
         hiddenSelectionsTextures[] = {

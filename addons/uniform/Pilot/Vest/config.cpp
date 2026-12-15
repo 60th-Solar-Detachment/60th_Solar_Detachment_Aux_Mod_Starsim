@@ -26,7 +26,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Vests" entry for every vest (Common\config.cpp)
+// ACEAX vests
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Vest_Pilot_Harness { model = "solar_60th_Vests"; Pilot = "Harness"; };

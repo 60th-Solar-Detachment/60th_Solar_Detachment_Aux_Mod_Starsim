@@ -1,6 +1,5 @@
 /*
- * The reload key. Empty: loads the same kind of round as last time if one is carried, otherwise the first kind
- * carried. Loaded: swaps to the next kind carried, so pressing it again cycles rocket > grapple hook > rocket.
+ * Reload key. Empty = load last round type (or first one we have). Loaded = cycle to the next type.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -17,7 +16,7 @@ if !(_unit getVariable ["solar_60th_wristRocket_loaded", false]) exitWith {
     [_unit, [_carried select 0, _current] select (_current in _carried)] call solar_60th_fnc_wristRocketLoad;
 };
 
-// Next kind after the loaded one, wrapping round
+// next type after current, wraps
 private _others = _carried - [_current];
 if (_others isEqualTo []) exitWith {
     [format ["%1 already loaded", getText (configFile >> "CfgWeapons" >> _current >> "solar_60th_wristRocket_name")]] call ace_common_fnc_displayTextStructured;

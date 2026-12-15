@@ -1,6 +1,5 @@
 /*
- * Whether a unit gets the 60th HUD and the Squad Cameras menu: they need to be wearing a helmet with
- * solar_60th_hud = 1. Every 60th helmet has it (uniform\Headgear), and every custom built on one inherits it.
+ * Needs a helmet with solar_60th_hud = 1 (all our helmets, customs inherit it)
  *
  * Arguments:
  * 0: Unit <OBJECT>

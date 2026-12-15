@@ -1,10 +1,8 @@
 /*
- * Finds a ledge for a grapple hook from the surface it hit. Two cases:
- * - Hit a wall (or a corner): looks down from 6 m above the hit, just behind the wall face, for the lowest flat top
- *   with nothing past the edge above it. Windows along the way don't stop it.
- * - Hit a flat top (roof, ledge): walks back towards the shooter, up to 6 m, for the edge it hangs over.
- * The ledge needs room to crouch somewhere 0.6-1.5 m back from the edge, and the ground under the rope has to be
- * within the max height.
+ * Finds a ledge from where the hook hit.
+ * - wall: look down from 6m above, just behind the face, for the lowest flat top that's clear above. windows don't block
+ * - flat top: walk back towards the shooter (max 6m) to find the edge
+ * Needs crouch room 0.6-1.5m back from the edge and the ground has to be within max height.
  *
  * Arguments:
  * 0: Hit position <ARRAY> (ASL)
@@ -17,7 +15,7 @@
  */
 params ["_hitPos", "_normal", "_from"];
 
-// Surfaces between two points, nearest first. Ropes and people don't count
+// surfaces between two points, nearest first, ignoring ropes and people
 private _cast = {
     params ["_start", "_end"];
     (lineIntersectsSurfaces [_start, _end, objNull, objNull, true, 10, "GEOM", "FIRE"]) select {
@@ -34,8 +32,7 @@ private _out = [];
 private _reason = "No ledge";
 
 if ((_normal select 2) < 0.7) then {
-    // Wall. The lowest flat top behind the face, with the way over the edge clear. Looked for 0.15 m in first so a
-    // thin parapet's top counts, then 0.4 m in for thicker walls
+    // wall. check 0.15m in first for thin parapets, then 0.4m
     _out = vectorNormalized [_normal select 0, _normal select 1, 0];
     {
         private _column = _hitPos vectorAdd (_out vectorMultiply -_x);
@@ -52,7 +49,7 @@ if ((_normal select 2) < 0.7) then {
     } forEach [0.15, 0.4];
     if (_edge isEqualTo []) then {_reason = "No ledge within 6 m above"};
 } else {
-    // Flat top: walk towards the shooter until the floor drops away, that's the edge
+    // flat top, walk towards the shooter until the floor drops
     _out = vectorNormalized [(_from select 0) - (_hitPos select 0), (_from select 1) - (_hitPos select 1), 0];
     if (_out isEqualTo [0, 0, 0]) exitWith {};
     private _last = _hitPos;
@@ -69,8 +66,7 @@ if ((_normal select 2) < 0.7) then {
 
 if (_edge isEqualTo []) exitWith {_reason};
 
-// Room to crouch (1.5 m clear) on a floor somewhere 0.6-1.5 m back from the edge. Down to 1.2 m under the edge, for a
-// roof behind a parapet
+// crouch room 0.6-1.5m back, down to 1.2m below the edge (roof behind a parapet)
 private _stand = [];
 {
     private _p = _edge vectorAdd (_out vectorMultiply -_x);
@@ -83,7 +79,7 @@ private _stand = [];
 } forEach [0.6, 1, 1.5];
 if (_stand isEqualTo []) exitWith {"No room to stand on the ledge"};
 
-// Ground under the rope, where the climber hangs off the wall
+// ground under the rope
 private _maxHeight = missionNamespace getVariable ["solar_60th_grapple_maxHeight", 25];
 private _base = _edge vectorAdd (_out vectorMultiply 0.5);
 private _ground = [_base vectorAdd [0, 0, -0.3], _base vectorAdd [0, 0, -(_maxHeight + 0.5)]] call _cast;

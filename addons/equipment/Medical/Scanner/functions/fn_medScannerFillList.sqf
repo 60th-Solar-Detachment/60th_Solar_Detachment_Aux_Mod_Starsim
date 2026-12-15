@@ -1,6 +1,5 @@
 /*
- * Fills a listbox with rows. When the row count hasn't changed the rows are updated in place,
- * so the list keeps its scroll position and selection while it refreshes.
+ * Fills a listbox. Updates rows in place if the count is the same so scroll/selection don't reset.
  *
  * Arguments:
  * 0: Listbox <CONTROL>

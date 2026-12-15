@@ -1,6 +1,5 @@
 /*
- * Places 8 bars as an accent L in each corner of an area, clone helmet style. The arm is the same number of pixels
- * across and down; bars are 2 pixels thick.
+ * Corner brackets, 8 bars, 2px thick.
  *
  * Arguments:
  * 0: The 8 bars <ARRAY of CONTROLs>

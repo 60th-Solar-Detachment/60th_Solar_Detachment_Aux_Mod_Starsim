@@ -1,6 +1,6 @@
-// The 60th Fortify list, included twice by config.cpp: once as the ACE preset, once as our build times and labels.
-// ITEM(classname,cost,category,build time in seconds,menu label or "" to use the object's own displayName) - no spaces after commas
-// Categories listed in logisticsCategories[] (config.cpp) only show up near a logistics vehicle.
+// Fortify list, included twice in config.cpp (ACE preset + our build times/labels).
+// ITEM(classname,cost,category,build time,label or "" for displayName) - no spaces after commas!
+// logisticsCategories[] only show near a logistics vehicle
 
 // Barricades
 ITEM("3as_hbarrier_big",0,"Barricades",10,""),

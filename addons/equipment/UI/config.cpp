@@ -7,9 +7,7 @@ class CfgPatches {
     };
 };
 
-// Shared building blocks for every 60th interface, clone helmet style: the HUD, Med Scanner, Mine Detector,
-// Squad Lead Panel and Squad Cameras menu all draw their text, boxes, panels, header tabs, corner brackets, scan
-// lines and footers with these, so a style change or fix happens in one place.
+// Shared UI pieces for the HUD, scanner, detector, SL panel and cam menu
 class CfgFunctions {
     class solar_60th {
         class ui {

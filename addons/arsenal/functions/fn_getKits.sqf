@@ -1,6 +1,5 @@
 /* Author: NiklasKy
- * Defines the kit menu using only loadouts packaged in this aux mod.
- * Keep IDs stable; edit the corresponding get*DefaultLoadout function to update a kit.
+ * Kit menu. Don't change the IDs, edit the get*DefaultLoadout functions instead.
  */
 
 [

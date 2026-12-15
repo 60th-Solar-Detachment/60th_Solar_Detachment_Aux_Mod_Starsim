@@ -1,7 +1,5 @@
 /*
- * Opens the Squad Cameras menu, or closes it if it's already open. Called by the Squad Cameras keybind (fn_hudInit),
- * and the same key closes it again. Pick a squad member to preview their helmet cam; close the menu and their feed
- * stays in the bottom right of the HUD. Feed Off clears it. Needs a helmet with solar_60th_hud = 1.
+ * Squad Cameras key, opens/closes the menu. Needs a HUD helmet.
  *
  * Return Value:
  * Opened or closed <BOOL>
@@ -24,7 +22,7 @@ private _display = uiNamespace getVariable ["solar_60th_hud_camDialog", displayN
 if (isNull _display) exitWith {false};
 _display setVariable ["solar_60th_hud_openedAt", diag_tickTime];
 
-// Frame colours from the addon options: header tabs and the rules off them
+// frame colours
 private _accent = solar_60th_hud_colorAccent select [0, 3];
 (_display displayCtrl 90) ctrlSetBackgroundColor ((solar_60th_hud_colorBackground select [0, 3]) + [0.92]);
 (_display displayCtrl 91) ctrlSetBackgroundColor (_accent + [0.08]);
@@ -51,7 +49,7 @@ _preview ctrlCommit 0;
 [_display, ctrlPosition (_display displayCtrl 201), _accent + [1], 0.012] call solar_60th_fnc_hudBrackets;
 [_display, ctrlPosition _preview, _accent + [1], 0.02, 0.004] call solar_60th_fnc_hudBrackets;
 
-// The Squad Cameras key closes it again. Ignores key repeat from the press that opened it
+// same key closes it, ignore key repeat from opening
 _display displayAddEventHandler ["KeyDown", {
     params ["_display", "_key", "_shift", "_ctrl", "_alt"];
     if (diag_tickTime < (_display getVariable ["solar_60th_hud_openedAt", 0]) + 0.3) exitWith {false};

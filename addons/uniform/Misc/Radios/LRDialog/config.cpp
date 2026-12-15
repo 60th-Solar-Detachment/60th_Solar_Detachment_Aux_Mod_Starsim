@@ -8,11 +8,9 @@ class CfgPatches {
     };
 };
 
-// Fixes JLTS's clone LR programmer, the radio screen on our LR backpacks and WPS's (tf_dialog in <Role>\Backpack).
-// JLTS wrote it for TFAR 0.9: its buttons call TFAR with the radio split in two ([object, id, channel]) and the Enter
-// and Clear buttons use TFAR macros that were never filled in, so nothing on it works with TFAR 1.0. JLTS also loads
-// before TFAR, so its buttons were built on empty classes. This loads after both and rebuilds every button on TFAR's
-// classes with TFAR 1.0's calls, copied from TFAR's own RT-1523G (rt1523g_radio_dialog). Layout and look stay JLTS's
+// Fix for JLTS's LR programmer (the screen on our + WPS's LR backpacks). It was made for TFAR 0.9 so none of the
+// buttons work on 1.0, and JLTS loads before TFAR so the button classes were empty anyway.
+// Loads after both and rebuilds the buttons with TFAR 1.0 calls copied from the RT-1523G. Layout is still JLTS's
 class RscBackPicture;
 class RscEditLCD;
 class HiddenButton;

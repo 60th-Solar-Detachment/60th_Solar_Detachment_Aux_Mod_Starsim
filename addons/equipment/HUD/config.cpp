@@ -7,17 +7,10 @@ class CfgPatches {
     };
 };
 
-// 60th HUD, only while wearing a helmet with solar_60th_hud = 1 (every 60th helmet and its customs):
-// a compass bar across the top, a heading-up squad radar with a squad list, a weapon panel, and a squad
-// helmet cam feed in the bottom right. The Squad Cameras key opens a menu to pick whose helmet cam to watch, with a
-// live preview; close it and their feed stays on the HUD. Helmet cams are cTab's: any helmet on cTab's helmet cam list
-// (every 60th helmet and its customs) or a unit carrying a cTab helmet camera.
-// Can hide vanilla weapon info and DUI while it's on. Everything is per player in
-// Addon Options > 60th Solar Detachment > HUD, the keys are under Controls > Addon Options.
-// Positions (and the compass and camera feed widths) are set in Options > Game > Layout, see CfgUIGrids below.
-// A small Status panel above the radar shows your SR and LR radio channels (TFAR). Helmets with solar_60th_hud_notify[]
-// also get a status light row per entry (Airborne helmets: {"airborne"}, the airborne condition the squad lead sets on
-// the Squad Lead Panel).
+// 60th HUD, shows while wearing a helmet with solar_60th_hud = 1 (all our helmets + customs).
+// Compass, squad radar + list, status panel (TFAR radios, wrist launcher, solar_60th_hud_notify[] rows),
+// weapon panel and a helmet cam feed (cTab's helmet cams). Can hide vanilla weapon info and DUI.
+// Settings are client side, positions are in the layout editor (CfgUIGrids below)
 class Extended_PreInit_EventHandlers {
     class solar_60th_hud {
         init = "call compileScript ['\z\solar_60th\addons\equipment\HUD\XEH_preInit.sqf']";
@@ -50,12 +43,9 @@ class CfgFunctions {
     };
 };
 
-// Layout editor (Options > Game > Layout): drag the parts of the HUD around, and stretch the compass and camera feed.
-// The 60th has its own category ("60th Solar Detachment" in the dropdown): the editor only has 22 boxes per category
-// and vanilla IGUI already uses 18, so the radar, status and others past the 22nd never showed up
-// Saved in the player's profile as solar_60th_<name>_X/_Y/_W, read by solar_60th_fnc_hudLayout.
-// Heights here only size the box in the editor, the panels fit their content. The camera feed's box matches its real
-// height (the 2:1 feed grows with the width, so it is taller on wide screens) so its default spot stays on screen
+// Layout editor stuff. We need our own category, the editor only shows 22 boxes per category and vanilla already
+// uses 18 so ours past that never showed up. Saved to profile as solar_60th_<name>_X/_Y/_W (see hudLayout).
+// Heights only matter for the editor box, except the cam feed which matches its real height so it stays on screen
 class CfgUIGrids {
     class solar_60th {
         displayName = "60th Solar Detachment";
@@ -116,7 +106,7 @@ class RscText;
 class RscStructuredText;
 class RscPicture;
 
-// Building blocks the HUD creates at runtime (solar_60th_fnc_hudCreate)
+// base controls for hudCreate
 class solar_60th_hud_box: RscText {
     x = 0; y = 0; w = 0; h = 0;
     text = "";

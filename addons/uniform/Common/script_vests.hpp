@@ -1,9 +1,9 @@
-// Shared by every vest config (<Role>\Vest and the Customs vests)
+// used by every vest config
 
-// Vest protection levels. A hitpoint not listed gets no protection from the vest
-//   Level 1: armour 8,  passThrough 0.5. Chest
-//   Level 2: armour 12, passThrough 0.4. Chest
-//   Level 3: armour 16, passThrough 0.3. Chest, body and arms
+// protection levels (anything not listed gets nothing)
+//   1: armour 8,  passThrough 0.5. chest
+//   2: armour 12, passThrough 0.4. chest
+//   3: armour 16, passThrough 0.3. chest, body, arms
 #define HITPOINT(CLASS,NAME,ARMOUR,PASS) \
     class CLASS { \
         hitpointName = NAME; \
@@ -25,7 +25,7 @@
         HITPOINT(Arms,"HitArms",16,0.3); \
     }
 
-// Container, weight and protection level for a vest. Supply150 = 15 lb, Supply300 = 30 lb
+// Supply150 = 15 lb, Supply300 = 30 lb
 #define VEST_INFO_LOAD(LEVEL,SUPPLY) \
     class ItemInfo: ItemInfo { \
         containerClass = SUPPLY; \

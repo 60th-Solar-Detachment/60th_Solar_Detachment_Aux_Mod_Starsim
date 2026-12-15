@@ -1,9 +1,8 @@
 /*
- * Registers the 60th preset on the server when Auto-Enable is on, then reads the solar_60th_Fortify config and hooks
- * the logistics check and build times into ACE Fortify.
+ * Registers the preset (server, if Auto-Enable) and hooks our logistics check + build times into ACE Fortify
  */
 if (isServer && {solar_60th_fortify_autoEnable}) then {
-    // Wait for the mission start so a Fortify module or init script gets in first
+    // wait for mission start so a module/init script can go first
     [{time > 0}, {
         private _side = [west, east, independent] select solar_60th_fortify_autoSide;
         if (isNil {missionNamespace getVariable format ["ace_fortify_Objects_%1", _side]}) then {
@@ -17,7 +16,7 @@ if (!hasInterface) exitWith {};
 private _cfg = configFile >> "solar_60th_Fortify";
 solar_60th_fortify_logisticsVehicles = getArray (_cfg >> "logisticsVehicles");
 solar_60th_fortify_logisticsRadius = getNumber (_cfg >> "logisticsRadius");
-// ACE lower-cases categories when objects are registered (ace_fortify_fnc_registerObjects), and `in` is case-sensitive
+// ACE lowercases categories and `in` is case sensitive
 solar_60th_fortify_logisticsCategories = getArray (_cfg >> "logisticsCategories") apply {toLower _x};
 
 // classname (lower case) -> [build time, menu label]
@@ -27,7 +26,7 @@ solar_60th_fortify_objects = createHashMap;
     solar_60th_fortify_objects set [toLower _classname, [_time, _label]];
 } forEach getArray (_cfg >> "objects");
 
-// category (lower case) -> category as written in objects.hpp, for fn_fortifyAddActions to put ACE's lower-casing back
+// lowercase -> original case, for fortifyAddActions
 solar_60th_fortify_categories = createHashMap;
 {
     private _category = _x param [2, ""];

@@ -7,8 +7,7 @@ class CfgPatches {
     };
 };
 
-// Look-only versions of the helmet attachments, for the facewear slot, in the 60th textures from
-// data\attachments. The working ones (night vision, thermal) are in <Role>\NVG
+// cosmetic versions of the helmet attachments. working NVGs are in <Role>\NVG
 class CfgGlasses {
     // Wolfpack Studios
     class wps_attachments_facewear_cc_nvg_p1_on;
@@ -31,7 +30,7 @@ class CfgGlasses {
     };
 };
 
-// ACE Arsenal Extended: the Misc category of "Facewear" (Common\config.cpp)
+// ACEAX: misc facewear
 class XtdGearInfos {
     class CfgGlasses {
         class solar_60th_Facewear_P1_Visor         { model = "solar_60th_Facewear_Visors"; Misc = "P1"; };

@@ -1,6 +1,5 @@
 /*
- * Returns the grapple rope the unit can grab: from below (within 3 m of the rope, anywhere under the ledge), or at
- * the top (on the ledge within 3 m of the edge).
+ * Rope the unit can grab. Bottom: within 3m of it. Top: on the ledge within 3m of the edge.
  *
  * Arguments:
  * 0: Unit <OBJECT>

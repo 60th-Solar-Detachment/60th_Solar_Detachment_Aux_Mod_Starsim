@@ -1,4 +1,4 @@
-/* Adds the local 60th ACE actions and initializes the mod-maintained arsenal. */
+/* 60th ACE actions + arsenal setup */
 
 params [["_target", objNull, [objNull]]];
 

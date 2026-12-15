@@ -1,32 +1,24 @@
 /*
- * The Notifications panel ([NTF-SYS] STATUS): radio channels, the wrist launcher and the helmet's
- * solar_60th_hud_notify[] rows. Also uses _radarPos (from solar_60th_fnc_hudRadar) to sit on the radar.
- *
- * Runs inside fn_hudUpdate (call) and uses the locals it sets up: _unit, _controls, the colours, sizes, _frame,
- * _squad and the _fnc_ panel helpers.
+ * Status panel [NTF-SYS]: radios, wrist launcher, solar_60th_hud_notify[] rows. Sits on the radar (_radarPos).
+ * Runs inside hudUpdate and uses its locals.
  */
-// Set by fn_hudUpdate
+// from hudUpdate
 #pragma hemtt ignore_variables ["_accent", "_aspect", "_controls", "_gap", "_headerHex", "_pad", "_pulse", "_radarPos", "_s", "_screenMargin", "_stripW", "_tabH", "_tabW", "_textHex", "_unit", "_warningHex", "_fnc_footer", "_fnc_frame", "_fnc_hex", "_fnc_hide", "_fnc_setBox", "_fnc_setText", "_fnc_tab"]
-// Notifications
+// Status panel
 //   [NTF-SYS] STATUS
 //   | SR ............. CH 1  45.3 MHZ  ALT 3
 //   | LR ................. CH 2  52.1 MHZ
 //   | AIRBORNE ................ [G][Y][R][B]
-// Every HUD helmet gets the SR and LR rows (TFAR): your active radio's channel, frequency and additional channel, or
-// NO RADIO. While you transmit the row goes the TX colour and pulses with TX (or TX ALT), standing in for TFAR's
-// transmitting hint. While someone else transmits on its channel it pulses in the RX colour with RX (or RX ALT). Then a row per entry in the helmet's solar_60th_hud_notify[], each with a meter of the four states (green,
-// yellow, red, black) with the one in effect lit, outlined and glowing. Every row has a stripe down its left edge, in
-// its status colour or the accent for radios. Black is drawn charcoal with a white outline so it shows on the dark
-// panel. A row flashes for 10 seconds after it changes. Sits on top of the radar, at the radar's width, until it's
-// moved in the layout editor
+// SR/LR rows always show (or NO RADIO). Pulses TX when you're talking, RX when someone else is on your channel.
+// Then one row per solar_60th_hud_notify[] entry with a 4 state meter. Rows flash for 10s after changing.
+// Black is drawn charcoal w/ white outline or you can't see it
 if (solar_60th_hud_notifications) then {
-    // [key, label, status 0 green / 1 yellow / 2 red / 3 black, or -1 for a readout row, readout, readout is off,
-    //  signal: "", TX / TX ALT (you're transmitting) or RX / RX ALT (someone else is)]
+    // [key, label, status 0-3 or -1 for readout, readout, readout off, signal ("", TX, TX ALT, RX, RX ALT)]
     private _rows = [];
 
-    // Radios: channels are 0 based in TFAR, shown 1 based like the radio screens
+    // TFAR is 0 based, show 1 based like the radio
     if (!isNil "TFAR_fnc_activeSwRadio") then {
-        // CH <n>  <frequency> MHZ, plus ALT <n>  <frequency> when an additional channel is set
+        // CH n  freq MHZ (+ ALT n if set)
         private _fnc_channel = {
             params ["_radio", "_channel", ["_frequency", ""], ["_additional", -1]];
             private _text = format [
@@ -42,13 +34,12 @@ if (solar_60th_hud_notifications) then {
             _text
         };
         private _none = format ["<t font='PuristaMedium' color='%1'>NO RADIO</t>", _headerHex];
-        // Who else is transmitting: drop anyone who has gone (left, died) without releasing
+        // drop anyone who left/died while transmitting
         {
             if (!alive (_y select 0)) then {solar_60th_hud_rx deleteAt _x};
         } forEach +solar_60th_hud_rx;
 
-        // The row's signal tag: TX (or TX ALT on the additional channel) while you have that radio keyed, otherwise RX
-        // (or RX ALT) while someone else in range is transmitting on its channel or additional channel with its code
+        // TX if you're keyed, RX if someone in range is on the channel with the same code
         private _fnc_signal = {
             params ["_key", "_radio", "_channel", "_additional", "_code"];
             if (_key in solar_60th_hud_tx) exitWith {["TX", "TX ALT"] select (solar_60th_hud_tx get _key)};
@@ -102,9 +93,7 @@ if (solar_60th_hud_notifications) then {
         };
     };
 
-    // Wrist launcher, while wearing the ARC vest: labelled with the round in it (RKT, GRP), READY or EMPTY, the spares
-    // of that round carried and the fire key, or the reload key while empty with any round to load. Greyed out while
-    // empty
+    // wrist launcher row, ARC vest only. round type, ready/empty, spares, fire or reload key
     if ([_unit] call solar_60th_fnc_hasWristRocket) then {
         private _loaded = _unit getVariable ["solar_60th_wristRocket_loaded", false];
         private _round = _unit getVariable ["solar_60th_wristRocket_round", "solar_60th_WristRocket_Ammo"];
@@ -125,7 +114,7 @@ if (solar_60th_hud_notifications) then {
 
     {
         switch (toLower _x) do {
-            // Set on the Squad Lead Panel: [condition, set by, time], green until someone sets it
+            // [condition, set by, time] from the SL panel, green by default
             case "airborne": {
                 private _condition = (missionNamespace getVariable ["solar_60th_airborne_condition", [0]]) select 0;
                 _rows pushBack ["airborne", "AIRBORNE", (round _condition max 0) min 3, "", false, ""];
@@ -134,7 +123,7 @@ if (solar_60th_hud_notifications) then {
     } forEach getArray (configFile >> "CfgWeapons" >> headgear _unit >> "solar_60th_hud_notify");
     _rows = _rows select [0, count (_controls get "notifyLabels")];
 
-    // When each row last changed. The first look doesn't count as a change
+    // last change time per row, first check doesn't count
     {
         _x params ["_key", "", "_status", "_value"];
         private _seen = solar_60th_hud_notifySeen getOrDefault [_key, [[_status, _value], -1e9]];
@@ -143,8 +132,7 @@ if (solar_60th_hud_notifications) then {
         _x pushBack (diag_tickTime - (_seen select 1) < 10);
     } forEach _rows;
 
-    // Still at its default spot (the layout editor saves every element once it's been opened, moved or not): sit on
-    // the radar. Moved: its top left at the editor position
+    // not moved yet = sit on the radar (editor saves everything once opened so we can't just check for a save)
     ("solar_60th_hud_notify_grid" call solar_60th_fnc_hudLayout) params ["_posX", "_posY"];
     private _default = solar_60th_hud_layoutDefaults get "solar_60th_hud_notify_grid";
     private _moved = abs (_posX - (_default select 0)) > 0.001 || {abs (_posY - (_default select 1)) > 0.001};
@@ -163,11 +151,11 @@ if (solar_60th_hud_notifications) then {
     private _meterW = 4 * _cellW + 3 * _cellGap;
     private _edgeW = 3 * pixelW;
     private _rowPad = 0.003 * _s;
-    // Black's own colour doesn't show on the panel: charcoal fill, white outline
+    // black doesn't show up on the panel
     private _charcoal = [0.17, 0.17, 0.17];
     private _white = [0.95, 0.95, 0.95];
 
-    // Lays the panel out with its top left at a point, returns its height
+    // lays out the panel from its top left, returns the height
     private _fnc_layout = {
         params ["_left", "_top"];
         private _innerX = _left + _stripW + _pad;
@@ -210,7 +198,7 @@ if (solar_60th_hud_notifications) then {
                 default {_status call solar_60th_fnc_hudStatusColor};
             };
 
-            // Label, clear of the edge stripe and the meter (or the readout, which takes the rest of the row)
+            // label
             private _labelCtrl = _labels select _row;
             private _labelX = _innerX + _edgeW + 1.5 * _gap;
             private _labelW = [_innerW - (_labelX - _innerX) - _meterW - 2 * _gap, 0.05 * _s] select _readout;
@@ -220,7 +208,7 @@ if (solar_60th_hud_notifications) then {
                 ], _labelX, _y, _labelW
             ] call _fnc_setText;
 
-            // Readout: the value right aligned where the meter would be, the signal tag in front of it while on air
+            // readout, right aligned, TX/RX tag in front
             private _valueCtrl = _values select _row;
             private _valueX = _labelX + _labelW + _gap;
             private _valueW = _innerX + _innerW - _valueX - 3 * pixelW;
@@ -239,7 +227,7 @@ if (solar_60th_hud_notifications) then {
             _labelCtrl ctrlSetPosition [_labelX, _y + (_lineH - _labelH) / 2, _labelW, _labelH];
             _labelCtrl ctrlCommit 0;
 
-            // Row tint and edge stripe in the row's colour. Flashes after a change, pulses strong while on air
+            // tint + edge stripe. flash on change, pulse on air
             private _tint = [0.08, [0.12, 0.35] select _pulse] select _changed;
             if (_live) then {_tint = [0.22, 0.4] select _pulse};
             if (_black || _off) then {_tint = _tint * 0.6};
@@ -254,7 +242,7 @@ if (solar_60th_hud_notifications) then {
             } else {
                 _valueCtrl ctrlShow false;
 
-                // Meter: one cell per state. The one in effect is solid, outlined and glows; the rest are dim
+                // meter, active cell lit up
                 private _meterX = _innerX + _innerW - _meterW - 3 * pixelW;
                 private _cellY = _y + (_lineH - _cellH) / 2;
                 for "_cell" from 0 to 3 do {
@@ -287,7 +275,7 @@ if (solar_60th_hud_notifications) then {
         _y + _pad - _top
     };
 
-    // Nothing to show without TFAR or the ARC vest, on a helmet with no solar_60th_hud_notify[]
+    // nothing to show (no TFAR, no ARC vest, no notify rows)
     if (_rows isEqualTo []) then {
         "notify" call _fnc_hide;
     } else {

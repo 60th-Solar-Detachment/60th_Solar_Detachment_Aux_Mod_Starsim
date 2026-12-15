@@ -7,21 +7,14 @@ class CfgPatches {
     };
 };
 
-// Members' custom helmets, armour, vests, backpacks, facewear and NVGs: Customs\<Role>\<Member>\<Item>, e.g.
-// Customs\ARF\Caleb\Helmet. Roles: ARC (Atlas, Atticus, Violet), ARF (Caleb), Airborne (Cake, Dawn) and Droids (Rodeo).
-// Each item folder has its config and its data folder of textures. Each member's own folder keeps their old patch
-// (requiring every item), and this patch stays too, so missions made before the split still load. Class names keep
-// their old ARC/Airborne names so saved loadouts keep working.
+// Member customs, Customs\<Role>\<Member>\<Item> (e.g. Customs\ARF\Caleb\Helmet).
+// Old patches + class names are kept so old missions/loadouts still work.
+// Each one shows under its own "Custom ..." arsenal entry (Dawn's jetpack is in the normal one).
 //
-// In the arsenal every custom sits in its own "Custom ..." entry on each tab (models below), in the same ARC, ARF,
-// Airborne and Droids categories, apart from the regular 60th entries. Dawn's jetpack stays in the regular
-// "Clone Backpacks" entry.
-//
-// New member: copy the closest member folder into the right role folder (ARC\Violet for ARC armour and helmet), rename
-// the classes, patches, texture files and their paths, add the member's buttons to the matching category below, and
-// point their classes at them in each item's XtdGearInfos (e.g. model = "solar_60th_Helmets_Customs"; ARC = "Name";)
+// New member: copy the closest folder (e.g. ARC\Violet), rename classes/patches/textures/paths, add their buttons below
+// and set XtdGearInfos on their items (model = "solar_60th_Helmets_Customs"; ARC = "Name";)
 
-// ACE Arsenal Extended: one "Custom ..." entry per arsenal tab
+// ACEAX, one "Custom ..." entry per tab
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_Helmets_Customs {

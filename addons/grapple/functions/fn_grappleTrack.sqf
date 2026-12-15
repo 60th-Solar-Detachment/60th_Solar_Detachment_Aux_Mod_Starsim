@@ -1,10 +1,6 @@
 /*
- * Watches a grapple projectile and tries to hang a rope where it lands. Call it on the shooter's machine for any
- * projectile that should act as a grapple hook (the 40mm round does this through fn_grappleFired, a scripted
- * launcher can call it on the projectile it creates).
- *
- * HitPart gives the exact surface and its normal. Not every shell raises it before bursting, so Explode is the
- * fallback: a frame later, if HitPart hasn't handled it, the surface is found from where the shell burst.
+ * Tracks a grapple projectile and tries to hang a rope where it lands. Shooter's machine only.
+ * Uses HitPart for the exact surface, falls back to Explode (a frame later) since not every shell fires HitPart.
  *
  * Arguments:
  * 0: Shooter <OBJECT>

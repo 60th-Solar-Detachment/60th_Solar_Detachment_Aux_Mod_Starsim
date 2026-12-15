@@ -1,6 +1,5 @@
 /*
- * Loads one round from the unit's inventory into the wrist launcher, with a short progress bar. If another round is
- * already loaded, it's swapped out and given back.
+ * Loads a round from inventory (3s bar). Anything already loaded goes back in the inventory.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -17,7 +16,7 @@ private _name = getText (configFile >> "CfgWeapons" >> _item >> "solar_60th_wris
         params ["_args"];
         _args params ["_unit", "_item", "_name"];
 
-        // Re-check in case the ammo or vest was dropped while loading
+        // could've dropped the vest/ammo during the bar
         if !([_unit] call solar_60th_fnc_hasWristRocket) exitWith {};
         if !(_item in (items _unit)) exitWith {};
 

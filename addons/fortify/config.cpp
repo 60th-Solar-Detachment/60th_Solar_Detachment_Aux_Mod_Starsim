@@ -28,14 +28,12 @@ class CfgPatches {
     };
 };
 
-// ACE Fortify presets. Registered automatically at mission start unless the Auto-Enable setting is off (XEH_preInit,
-// fn_fortifyInit). Otherwise pick it in the Fortify Framework module, type "#ace-fortify west solar_60th_republic -1"
-// in chat as admin, or from script:
+// ACE Fortify preset, auto registered at mission start unless Auto-Enable is off. Otherwise use the module,
+// "#ace-fortify west solar_60th_republic -1" in chat as admin, or:
 // [west, -1, ["solar_60th_republic"] call ace_fortify_fnc_getPlaceableSet] call ace_fortify_fnc_registerObjects;
-// Everything costs 0, so use a budget of -1 (unlimited) to hide the "$0" in front of every item.
-// The object list lives in objects.hpp so the preset and our build times/labels can't drift apart.
-// On top of ACE: logistics categories only show (and only place) within logisticsRadius of a logistics vehicle
-// (fn_fortifyAddActions, fn_fortifyCanDeploy), and each item builds in its own time instead of ACE's cost formula.
+// Everything's free so use -1 budget to hide the "$0".
+// List is in objects.hpp so the preset and build times can't get out of sync.
+// Logistics categories only work near a logistics vehicle, and each item has its own build time
 #define ITEM(CLASS,COST,CATEGORY,TIME,LABEL) {CLASS, COST, CATEGORY}
 class ACEX_Fortify_Presets {
     class solar_60th_republic {

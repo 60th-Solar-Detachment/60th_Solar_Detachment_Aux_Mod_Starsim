@@ -1,9 +1,6 @@
 /*
- * Hides or restores vanilla weapon info and DUI Squad Radar to match the 60th HUD. Called by solar_60th_fnc_hudUpdate,
- * and only changes anything when the wanted state changes, so DUI's own toggle key still works while ours is off.
- *
- * Vanilla weapon info goes through ACE's showHud when ACE is loaded, so it doesn't fight other mods hiding HUD parts.
- * DUI is hidden with its own toggle, and put back how it was when the 60th HUD turns off.
+ * Hides/restores vanilla weapon info and DUI to match our HUD. Only acts when the state changes so DUI's own
+ * toggle still works while ours is off. Vanilla goes through ACE showHud if ACE is loaded.
  *
  * Arguments:
  * 0: 60th HUD is showing <BOOL>
@@ -15,8 +12,7 @@
  */
 params ["_showing", ["_binoculars", false], ["_ownWeapon", true]];
 
-// Vanilla weapon info (showHud "info"). Left on through binoculars: their bearing and distance readout is part of it.
-// Also left on in vehicle seats that can't use your own weapons, where the 60th weapon panel is off
+// vanilla info stays on for binos (range readout) and turret seats (our weapon panel is off there)
 private _hideVanilla = _showing && {!_binoculars} && {_ownWeapon} && {solar_60th_hud_weapon} && {solar_60th_hud_hideVanilla};
 if (_hideVanilla isNotEqualTo (missionNamespace getVariable ["solar_60th_hud_vanillaHidden", false])) then {
     solar_60th_hud_vanillaHidden = _hideVanilla;

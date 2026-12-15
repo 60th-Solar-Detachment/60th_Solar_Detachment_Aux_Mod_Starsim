@@ -1,6 +1,5 @@
 /*
- * Whether a unit sees who in the squad is down on the 60th HUD and in the Squad Cameras menu: they need to be an
- * ACE medic, or wearing a medic helmet (solar_60th_medScanner = 1). Everyone else sees downed members as normal.
+ * Only medics see who's down. ACE medic or a medic helmet (solar_60th_medScanner = 1).
  *
  * Arguments:
  * 0: Unit <OBJECT>

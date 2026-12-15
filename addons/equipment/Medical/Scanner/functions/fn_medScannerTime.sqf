@@ -1,5 +1,5 @@
 /*
- * Formats seconds as M:SS, or H:MM:SS past an hour.
+ * M:SS, or H:MM:SS over an hour
  *
  * Arguments:
  * 0: Seconds <NUMBER>

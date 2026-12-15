@@ -1,6 +1,5 @@
 /*
- * Starts the 60th HUD loops and registers its keybinds. Runs on postInit.
- * The keybinds have no default key, players can bind them under Controls > Addon Options > 60th Solar Detachment.
+ * postInit. Starts the HUD loops and adds the keybinds (unbound by default)
  */
 if (!hasInterface) exitWith {};
 
@@ -8,16 +7,15 @@ solar_60th_hud_hidden = false;
 solar_60th_hud_nextUpdate = 0;
 solar_60th_hud_frame = createHashMap;
 solar_60th_hud_camTarget = objNull;
-solar_60th_hud_camTargetUID = ""; // the watched player's ID, to find them again after they respawn
+solar_60th_hud_camTargetUID = ""; // so we can find them again after respawn
 solar_60th_hud_camViewMode = 0;
 solar_60th_hud_camStatus = "NO FEED";
 solar_60th_hud_cam = [];
 solar_60th_hud_notifySeen = createHashMap; // Notifications panel: key -> [status, when it last changed]
-solar_60th_hud_tx = createHashMap; // Status panel: "SR" / "LR" -> on the additional channel, while that radio is keyed
-solar_60th_hud_rx = createHashMap; // Status panel: "<netId> SR/LR" -> [unit, frequency, radio code, range], while they transmit
+solar_60th_hud_tx = createHashMap; // "SR"/"LR" -> on alt channel, while keyed
+solar_60th_hud_rx = createHashMap; // "<netId> SR/LR" -> [unit, freq, code, range], while they transmit
 
-// TFAR push to talk: the Status panel lights the radio's row while you transmit, in place of TFAR's own hint.
-// Everyone else is told the frequency, so their row on that frequency lights up as RX
+// TFAR PTT. lights up your row on TX instead of TFAR's hint, and tells everyone else so theirs shows RX
 ["TFAR_event_OnTangent", {
     params ["_unit", "_radio", "_type", "_additional", "_start"];
     private _lr = _type == 1;
@@ -25,8 +23,7 @@ solar_60th_hud_rx = createHashMap; // Status panel: "<netId> SR/LR" -> [unit, fr
     if (_start) then {solar_60th_hud_tx set [_key, _additional]} else {solar_60th_hud_tx deleteAt _key};
     solar_60th_hud_nextUpdate = 0; // refresh straight away
 
-    // The channel actually keyed (TFAR channels are 0 based, getChannelFrequency is 1 based), its encryption code and
-    // how far it reaches
+    // TFAR channels are 0 based, getChannelFrequency is 1 based
     private _channel = if (_lr) then {
         _radio call ([TFAR_fnc_getLrChannel, TFAR_fnc_getAdditionalLrChannel] select _additional)
     } else {
@@ -78,7 +75,7 @@ solar_60th_hud_rx = createHashMap; // Status panel: "<netId> SR/LR" -> [unit, fr
     ""
 ] call CBA_fnc_addKeybind;
 
-// Every frame: the panels refresh 5 times a second, the compass and radar blips every frame
+// panels 5Hz, compass/radar every frame
 [{
     if (diag_tickTime >= solar_60th_hud_nextUpdate) then {
         solar_60th_hud_nextUpdate = diag_tickTime + 0.2;

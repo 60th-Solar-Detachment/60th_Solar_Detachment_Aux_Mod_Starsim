@@ -1,5 +1,5 @@
 /*
- * Colours, places and shows a box (a text control used as a coloured rectangle).
+ * Colours, positions and shows a box (text control used as a rectangle).
  *
  * Arguments:
  * 0: Control <CONTROL>

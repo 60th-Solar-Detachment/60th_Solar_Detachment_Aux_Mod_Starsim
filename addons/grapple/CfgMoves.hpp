@@ -1,7 +1,5 @@
-// Rope hanging animations, from Advanced Urban Rappelling by Seth Duda, animations by Mcruppert (MIT license, see
-// LICENSE_AUR.txt). Renamed to solar_60th_Rope_* so they don't clash when AUR is loaded too.
-// Aim / Idle are rifle up or lowered, *_Pistol the same with a pistol. The *_No_Actions copies are what other
-// machines see (no input on them), *_Idling are the idle variants.
+// Rope anims from Advanced Urban Rappelling by Seth Duda, animations by Mcruppert (MIT, see LICENSE_AUR.txt).
+// Renamed to solar_60th_Rope_* so they don't clash with AUR. *_No_Actions are for remote units
 class CfgMovesBasic {
     class DefaultDie;
     class Actions {

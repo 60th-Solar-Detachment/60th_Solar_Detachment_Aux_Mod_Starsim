@@ -1,23 +1,16 @@
 /*
- * Shows, hides and refreshes the Mine Detector HUD. Called 20 times a second by the loop in fn_mineDetectorInit.
+ * Mine detector HUD update, 20Hz from the mineDetectorInit loop.
  *
- * Clone helmet style, like the 60th HUD: accent corner brackets, a rule along the top and a header tab.
- *
- * Header:  [MIN-DET] <live dot> SWEEPING ............... <n> IN CONE
- *          Turns red with DANGER CLOSE when a contact is inside the danger close distance, frame and all
- * Scope:   top-down view, forward up, you near the bottom. Range marks, the cone edges and a sweep line.
- *          Contacts in the cone are bright, remembered ones fade out over the contact memory time
- * Meter:   signal strength of the nearest contact in the cone, 16 segments
- * Readout: CONTACT <distance> <clock direction> ........ <type>
- *          <n> MARKED  //  RANGE <m>  //  CONE <deg>  //  [key] OFF
- *
- * Detection: anything solar_60th_fnc_mineDetectorScan finds within range, inside the cone of where you're looking.
+ * Header:  [MIN-DET] dot SWEEPING ... n IN CONE  (goes red + DANGER CLOSE if something's too close)
+ * Scope:   top down, you near the bottom. contacts in the cone are bright, old ones fade out
+ * Meter:   signal of the nearest contact, 16 segments
+ * Readout: nearest contact distance/direction/type, then marked count, range, cone, toggle key
  */
 private _unit = call CBA_fnc_currentUnit;
 private _layer = "solar_60th_mineDetector";
 private _display = uiNamespace getVariable ["solar_60th_mineDetector_display", displayNull];
 
-// Rescan twice a second, and turn off if the player can no longer use it (took the helmet off, switched unit...)
+// rescan 2Hz, turn off if they can't use it anymore (helmet off etc)
 if (solar_60th_mineDetector_active && {diag_tickTime >= solar_60th_mineDetector_nextScan}) then {
     solar_60th_mineDetector_nextScan = diag_tickTime + 0.5;
     ([_unit] call solar_60th_fnc_mineDetectorCanUse) params ["_canUse", "_reason"];
@@ -68,7 +61,7 @@ private _heading = (_look select 0) atan2 (_look select 1);
 private _origin = getPosASLVisual _unit;
 private _now = diag_tickTime;
 
-// Remembered contacts: hashValue of the object -> [object, last time it was in the cone]
+// hashValue -> [object, last time in cone]
 private _known = solar_60th_mineDetector_contacts;
 {
     if (!isNull _x) then {
@@ -80,7 +73,7 @@ private _known = solar_60th_mineDetector_contacts;
     };
 } forEach solar_60th_mineDetector_candidates;
 
-// Contacts: [object, distance, bearing relative to where you look, in the cone now, seconds since last in the cone]
+// [object, distance, relative bearing, in cone, seconds since in cone]
 private _contacts = [];
 {
     _y params ["_object", "_seen"];
@@ -120,9 +113,9 @@ private _headerHex = _header call _fnc_hex;
 // Layout
 private _s = solar_60th_mineDetector_textSize;
 private _pulse = (floor (_now * 4)) mod 2 == 0; // flips four times a second
-// Position and width from the layout editor (Options > Game > Layout)
+// from the layout editor
 ("solar_60th_mineDetector_grid" call solar_60th_fnc_hudLayout) params ["_posX", "_posY", "_w"];
-private _accentW = 0.0035; // inset from the panel's left edge, clear of the corner brackets
+private _accentW = 0.0035; // clear of the brackets
 private _padX = 0.006 * _s;
 private _padY = 0.006 * _s;
 private _gap = 0.004 * _s;
@@ -163,8 +156,7 @@ private _bandColor = [[_accent, 0.08] call _fnc_rgba, [_dangerColor, [0.2, 0.45]
 [_dot, [_frameColor, [0.25, 1] select _pulse] call _fnc_rgba, [_innerX + _tabW + _padX, _y + (_bandH - _dotH) / 2, _dotW, _dotH]] call _fnc_setBox;
 _y = _y + _bandH + _gap;
 
-// Scope: you sit 70% of the way down, forward range above, 40% of range behind.
-// Metres to screen: _sx across, _sy up and down, the same number of pixels each way
+// player at 70% down, 40% of range shown behind. _sx/_sy = metres to screen
 private _sx = (_innerW / 2) / _range;
 private _sy = _sx * _aspect;
 private _scopeTop = _y;
@@ -186,7 +178,7 @@ private _oy = _scopeTop + _range * _sy;
 [_controls get "axisV", [_accent, 0.12] call _fnc_rgba, [_ox, _scopeTop, pixelW, _scopeH]] call _fnc_setBox;
 [_controls get "axisH", [_accent, 0.12] call _fnc_rgba, [_innerX, _oy, _innerW, pixelH]] call _fnc_setBox;
 
-// Cone edges: thin pictures centred halfway along each edge, rotated to it. Hidden for a full circle
+// cone edges, hidden if it's a full circle
 {
     if (_cone >= 360) then {
         _x ctrlShow false;
@@ -205,7 +197,7 @@ private _oy = _scopeTop + _range * _sy;
     };
 } forEach (_controls get "cone");
 
-// Sweep: a line that climbs from you to full range every 1.2 seconds, fading as it goes
+// sweep goes out to full range every 1.2s
 private _sweep = _controls get "sweep";
 if (ctrlCommitted _sweep) then {
     _sweep ctrlSetBackgroundColor ([_accent, 0.8] call _fnc_rgba);
@@ -282,7 +274,7 @@ if (_nearest isEqualTo []) then {
         private _class = typeOf _object;
         _type = _names getOrDefault [_class, ""];
         if (_type == "") then {
-            // Mines are ammo, their name lives on the magazine that places them
+            // name is on the magazine, not the ammo
             private _magazines = format ["getText (_x >> 'ammo') == '%1'", _class] configClasses (configFile >> "CfgMagazines");
             _type = if (_magazines isNotEqualTo []) then {getText ((_magazines select 0) >> "displayName")} else {getText (configOf _object >> "displayName")};
             if (_type == "") then {_type = "Unknown contact"};
@@ -309,14 +301,13 @@ if (_key != "") then {_status pushBack format ["[%1] OFF", _key]};
 _lines pushBack format ["<t size='%1' font='PuristaMedium' color='%2'>%3</t>", _s * 0.65, _headerHex, _status joinString "   //   "];
 _y = _y + ([_controls get "readout", _lines joinString "<br/>", _innerX, _y, _innerW] call _fnc_setText);
 
-// Footer strip inside the brackets: unit code on the left, the detector's name in Aurebesh on the right (red while
-// danger close)
+// footer, unit code + aurebesh name
 _y = _y + _gap;
 _y = _y + ([
     _controls get "holoAure", _innerX, _y, _innerW, "MINE DETECTOR", _header, _frameColor, _s * 0.6, _s * 0.75
 ] call solar_60th_fnc_uiFooter);
 
-// Panel frame: background, holo scan line, rule and corner brackets, all red while danger close
+// frame, red when danger close
 [
     _display displayCtrl 1, _controls get "holoScan", _display displayCtrl 2, _controls get "brackets",
     [_posX, _posY, _w, _y - _posY + _padY], solar_60th_mineDetector_colorBackground, _frameColor, 0.012 * _s

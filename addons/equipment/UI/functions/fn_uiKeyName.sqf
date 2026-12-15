@@ -1,5 +1,5 @@
 /*
- * The key a CBA keybind is bound to, as the player sees it (e.g. "Ctrl+R"), or "" if it isn't bound.
+ * Key name for a CBA keybind (e.g. "Ctrl+R"), "" if unbound.
  *
  * Arguments:
  * 0: Keybind category <STRING>

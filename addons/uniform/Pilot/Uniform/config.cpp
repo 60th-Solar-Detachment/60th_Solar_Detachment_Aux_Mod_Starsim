@@ -23,8 +23,7 @@ class CfgVehicles {
     // Wolfpack Studios
     class wps_uniforms_unit_P2V2;
 
-    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's
-    // undersuit and materials
+    // one unit per texture. our upper/lower, WPS undersuit + mats
     class solar_60th_Unit_Pilot: wps_uniforms_unit_P2V2 {
         scope = 1;
         scopeCurator = 1;
@@ -63,7 +62,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Uniforms" entry for every uniform (Common\config.cpp)
+// ACEAX uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_Pilot_Base { model = "solar_60th_Uniforms"; Pilot = "PLT_Base"; };

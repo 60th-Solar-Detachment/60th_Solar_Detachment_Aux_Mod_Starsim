@@ -1,6 +1,5 @@
 /*
- * Whether a unit has a cTab helmet cam: their helmet is on cTab's helmet cam list, or they carry a cTab helmet camera.
- * cTab expands its list to every child class at start, so every 60th helmet and every custom built on one counts.
+ * Helmet on cTab's helmet cam list, or carrying a cTab helmet cam. cTab adds child classes itself so customs count.
  *
  * Arguments:
  * 0: Unit <OBJECT>

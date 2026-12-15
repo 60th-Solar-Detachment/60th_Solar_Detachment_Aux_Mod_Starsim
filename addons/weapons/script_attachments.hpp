@@ -1,12 +1,10 @@
-// Attachments shared by the 60th primaries. Each weapon's own config (Primary\<weapon>) lists what it takes with these
-// and quiets its fire modes for the DC-17S suppressor. The suppressor itself and its sound are in the attachments addon
+// shared attachment lists for our primaries. the suppressor itself is in the attachments addon
 
-// Addons whose scopes, muzzles and bipods the lists below name. Every weapon that uses SLOTS requires them so they
-// load first
+// addons the lists use, anything using SLOTS needs these loaded first
 #define ATTACHMENT_ADDONS "3AS_Main", "3AS_Weapons_ACC", "3AS_Weapons_Imperial", "rri_armoury_weapons_core"
 
-// Optics (CowsSlot). The Firepuncher, Scattergun and Z-6 take none
-// SOB (RRI) Holo-MRCO, Holo-MRD and Holo-RCO, each in blue, green and red
+// optics. Firepuncher, Scattergun, Z-6 don't get any
+// SOB Holo-MRCO/MRD/RCO in blue/green/red
 #define OPTICS_SOB rri_armoury_weapons_core_HMRCO_Blue = 1; \
     rri_armoury_weapons_core_HMRCO_Green = 1; \
     rri_armoury_weapons_core_HMRCO_Red = 1; \
@@ -27,7 +25,7 @@
     rri_armoury_weapons_core_HDMS_Green = 1; \
     rri_armoury_weapons_core_HDMS_Red = 1
 
-// Muzzles (MuzzleSlot). The DC-17S barrel is our suppressor version of 3AS's (solar_60th_muzzle_DC17S_Suppressor)
+// muzzles. DC-17S barrel is our suppressor version
 #define MUZZLES 3AS_muzzle_DC15LE_F = 1; \
     solar_60th_muzzle_DC17S_Suppressor = 1
 
@@ -38,9 +36,8 @@
 #define BIPODS 3AS_bipod_DC15L_F = 1; \
     3AS_bipod_VK38X_F = 1
 
-// Suppressed sound for one fire mode: the suppressor switches every mode to SilencedSound, which 3AS sets to the same
-// full volume shot (and the Scattergun doesn't have), so every mode gets the muffled blaster instead.
-// MODE must also be declared in the parent's forward declaration
+// suppressed sound per mode. 3AS sets SilencedSound to the normal full volume shot (Scattergun has none) so we
+// swap in the muffled one. MODE has to be in the parent's forward declaration too
 #define QUIET(MODE) \
     class MODE: MODE { \
         sounds[] = {"StandardSound", "SilencedSound"}; \
@@ -50,13 +47,13 @@
         }; \
     }
 
-// The DC-15S and DC-15C share their fire modes: forward declaration of the parent's slots and modes, and every mode quieted
+// DC-15S and DC-15C share fire modes
 #define DECL_DC15S class WeaponSlotsInfo; class FullAuto; class Single; class single_medium_optics1; class single_far_optics2
 #define QUIET_DC15S QUIET(FullAuto); QUIET(Single); QUIET(single_medium_optics1); QUIET(single_far_optics2)
 
-// The slot macros below need the slots they touch declared at the top of the weapon's config (class CowsSlot; and so on)
+// slots need declaring at the top of the weapon config (class CowsSlot; etc)
 
-// Replaces each slot's list, so anything the parent already accepted must be in MUZZLE_LIST/BIPOD_LIST
+// replaces the whole list, so put anything the parent had in MUZZLE_LIST/BIPOD_LIST
 #define SLOTS(OPTIC_LIST,MUZZLE_LIST,BIPOD_LIST) \
     class WeaponSlotsInfo: WeaponSlotsInfo { \
         class CowsSlot: CowsSlot { \

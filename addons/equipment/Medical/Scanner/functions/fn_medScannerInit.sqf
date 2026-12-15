@@ -1,6 +1,5 @@
 /*
- * Starts the Med Scanner HUD loop and the casualty marker drawing, and registers the toggle keybind. Runs on postInit.
- * The keybind has no default key, players can bind it under Controls > Addon Options > 60th Solar Detachment.
+ * postInit. HUD loop, casualty markers, toggle keybind (unbound by default)
  */
 if (!hasInterface) exitWith {};
 
@@ -8,7 +7,7 @@ solar_60th_medScanner_hidden = false;
 solar_60th_medScanner_nextUpdate = 0;
 solar_60th_medScanner_markerList = [];
 solar_60th_medScanner_priority = objNull;
-// KAT Advanced Medical adds airway, breathing, rhythm and temperature readings when it's loaded
+// KAT readings if it's loaded
 solar_60th_medScanner_kat = isClass (configFile >> "CfgPatches" >> "kat_main");
 
 [
@@ -23,15 +22,14 @@ solar_60th_medScanner_kat = isClass (configFile >> "CfgPatches" >> "kat_main");
     ""
 ] call CBA_fnc_addKeybind;
 
-// Checked every frame but only refreshes at the interval set in the addon options
+// refresh rate is a setting
 [{
     if (diag_tickTime < solar_60th_medScanner_nextUpdate) exitWith {};
     solar_60th_medScanner_nextUpdate = diag_tickTime + solar_60th_medScanner_interval;
     call solar_60th_fnc_medScannerUpdate;
 }, 0] call CBA_fnc_addPerFrameHandler;
 
-// Casualty markers: the update fills solar_60th_medScanner_markerList with [unit, colour, label] while the HUD is up.
-// Arrows at the screen edge point to casualties off screen, and critical markers pulse
+// casualty markers from solar_60th_medScanner_markerList [unit, colour, label]. edge arrows for off screen, crits pulse
 addMissionEventHandler ["Draw3D", {
     if (solar_60th_medScanner_markerList isEqualTo []) exitWith {};
     private _camera = positionCameraToWorld [0, 0, 0];

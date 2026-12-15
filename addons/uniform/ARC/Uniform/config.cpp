@@ -21,14 +21,13 @@ class CfgVehicles {
     // Wolfpack Studios
     class wps_uniforms_unit_Arc;
 
-    // One unit per texture, each worn through its own uniform below. Our upper and lower armour, WPS's undersuit.
-    // Custom ARC armour is in Customs\ARC
+    // one unit per texture. our upper/lower, WPS undersuit. customs in Customs\ARC
     class solar_60th_Unit_ARC: wps_uniforms_unit_Arc {
         scope = 1;
         scopeCurator = 1;
         author = "Caleb";
         displayName = "[60th] Clone (ARC)";
-        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        // no thermal stage so it shows on thermal
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorUpper.rvmat", // Upper
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ARCArmorLower.rvmat", // Lower
@@ -114,7 +113,7 @@ class CfgWeapons {
 
 };
 
-// ACE Arsenal Extended: one "Uniforms" entry for every uniform (Common\config.cpp)
+// ACEAX uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_ARC_Base     { model = "solar_60th_Uniforms"; ARC = "ARC_Base"; };

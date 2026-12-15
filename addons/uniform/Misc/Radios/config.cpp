@@ -16,7 +16,7 @@ class CfgWeapons {
         displayName = "[60th] CWP-8";
         descriptionShort = "Clone Wrist Panel";
         ace_arsenal_uniqueBase = "solar_60th_Radio_CWP8";
-        // TFAR hands out solar_60th_Radio_CWP8_1 to _1000 (defined in TFAR/config.cpp)
+        // TFAR gives out _1 to _1000 (TFAR/config.cpp)
         tf_parent = "solar_60th_Radio_CWP8";
     };
 };

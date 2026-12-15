@@ -16,8 +16,7 @@ class CfgPatches {
     };
 };
 
-// Impact smoke: the shell is a harmless 40mm round that explodes on contact (no bounce).
-// When it explodes, fn_impactSmokeFired spawns the 3AS smoke canister named in solar_60th_impactSmoke at that spot.
+// Impact smoke. 40mm shell that pops on contact, impactSmokeFired spawns the 3AS canister from solar_60th_impactSmoke
 class CfgFunctions {
     class solar_60th {
         class impactSmoke {
@@ -47,8 +46,7 @@ class CfgAmmo {
     class 3AS_MK55_Smoke_Purple;
     class 3AS_MK55_Smoke_Orange;
 
-    // Smoke canisters spawned on impact: the 3AS canisters, but smoking straight away
-    // (smoke grenades normally wait explosionTime = 2 seconds before smoking)
+    // 3AS canisters but they smoke instantly (normally explosionTime = 2)
     class solar_60th_ImpactSmoke_Canister_White: 3AS_MK55_Smoke {
         explosionTime = 0.01;
     };
@@ -71,7 +69,7 @@ class CfgAmmo {
         explosionTime = 0.01;
     };
 
-    // The fired shell: bursts on contact with no damage, effect or sound, then the canister is spawned
+    // the shell, no damage/effects/sound
     class solar_60th_G_40mm_ImpactSmoke_White: G_40mm_HE {
         author = "Caleb";
         hit = 0;
@@ -81,7 +79,7 @@ class CfgAmmo {
         deflecting = 0;
         explosionEffects = "";
         CraterEffects = "";
-        // silence every explosion sound G_40mm_HE carries (hit sounds + sound set + effect)
+        // mute all of G_40mm_HE's sounds
         explosionSoundEffect = "";
         SoundSetExplosion[] = {};
         soundHit[] = {"", 0, 1};
@@ -185,7 +183,7 @@ class CfgMagazines {
     };
 };
 
-// Every 60th GL rifle loads from solar_60th_GL_Magwell (see Primary/*/config.cpp)
+// our GL rifles use solar_60th_GL_Magwell
 class CfgMagazineWells {
     class solar_60th_GL_Magwell {
         solar_60th_Smokes[] = {

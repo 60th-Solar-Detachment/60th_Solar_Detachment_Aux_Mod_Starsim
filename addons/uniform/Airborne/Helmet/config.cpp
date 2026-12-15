@@ -14,19 +14,19 @@ class CfgWeapons {
         class ItemInfo;
     };
 
-    // Texture variants go below, inheriting solar_60th_Helmet_Airborne. Dawn's is in Customs\Airborne\Dawn
+    // variants below, Dawn's is in Customs\Airborne\Dawn
     class solar_60th_Helmet_Airborne: wps_helmets_helmet_airborne {
         scope = 1;
         scopeArsenal = 0;
         author = "Caleb";
         displayName = "[60th] Clone Airborne Helmet";
-        solar_60th_hud = 1; // 60th HUD (equipment\HUD), every Airborne helmet inherits it
-        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        solar_60th_hud = 1; // 60th HUD
+        // no thermal stage so it shows on thermal
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\Phase2Airborne.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
         };
-        solar_60th_hud_notify[] = {"airborne"}; // HUD Notifications panel rows: airborne condition set on the Squad Lead Panel
+        solar_60th_hud_notify[] = {"airborne"}; // airborne condition row on the HUD
         // Head armour 9 (WPS has 6), WPS's passThrough
         class ItemInfo: ItemInfo {
             class HitpointsProtectionInfo {
@@ -82,7 +82,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Helmets" entry for every helmet (Common\config.cpp)
+// ACEAX helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_Airborne_Base { model = "solar_60th_Helmets"; Airborne = "Airborne"; };

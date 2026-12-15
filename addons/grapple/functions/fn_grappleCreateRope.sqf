@@ -1,7 +1,6 @@
 /*
- * Server: hangs a grapple rope from a ledge found by fn_grappleFindLedge. The rope comes down from a hidden anchor at
- * the edge, and the anchor holds the ledge info climbers need. Pulled down after the rope lifetime setting, once no one
- * is on it.
+ * Server. Hangs a rope from the ledge, hidden anchor at the edge holds the ledge info.
+ * Removed after the lifetime setting once nobody's on it.
  *
  * Arguments:
  * 0: Edge position <ARRAY> (ASL)
@@ -13,7 +12,7 @@ if (!isServer) exitWith {};
 
 params ["_edge", "_out", "_stand", "_groundZ"];
 
-// ropeCreate needs a vehicle to hang from. A hidden, locked static weapon, like Advanced Urban Rappelling uses
+// ropeCreate needs a vehicle, hidden locked static like AUR
 private _anchor = createVehicle ["B_static_AA_F", [0, 0, 0], [], 0, "CAN_COLLIDE"];
 _anchor hideObjectGlobal true;
 _anchor allowDamage false;

@@ -28,7 +28,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: "Custom Helmets" (Customs\config.cpp)
+// ACEAX custom helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_ARC_Violet  { model = "solar_60th_Helmets_Customs"; ARC = "Violet"; };

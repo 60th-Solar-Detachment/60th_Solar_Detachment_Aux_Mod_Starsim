@@ -9,7 +9,7 @@ class CfgPatches {
     };
 };
 
-// Textures shared with the look-only facewear are in data\attachments
+// textures in data\attachments
 class CfgWeapons {
     // Wolfpack Studios
     class WPS_NVGChip;
@@ -25,7 +25,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: the ARF category of "NVG" (Common\config.cpp)
+// ACEAX: ARF NVGs
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_NVG_Chip        { model = "solar_60th_NVGs"; ARF = "Chip"; };

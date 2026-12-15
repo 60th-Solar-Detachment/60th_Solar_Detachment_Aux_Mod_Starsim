@@ -1,6 +1,5 @@
 /*
- * CBA FiredBIS handler. Tracks grapple rounds (CfgAmmo solar_60th_grapple = 1) fired from any launcher.
- * Only on the shooter's machine, so the rope is hung once.
+ * FiredBIS, tracks solar_60th_grapple rounds. Shooter only so we only get one rope.
  */
 params ["_unit", "", "", "", "_ammo", "", "_projectile"];
 

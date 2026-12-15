@@ -1,5 +1,5 @@
 /*
- * Returns whether the unit is within range of a live logistics vehicle.
+ * Near a live logistics vehicle?
  *
  * Arguments:
  * 0: Unit <OBJECT>

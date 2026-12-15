@@ -1,4 +1,4 @@
-/* Removes vanilla and ACE engineer, medic, explosive, and pilot permissions. */
+/* Strips engineer/medic/explosive/pilot perms (vanilla + ACE) */
 
 params [["_unit", objNull, [objNull]]];
 

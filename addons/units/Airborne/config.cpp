@@ -9,7 +9,7 @@ class CfgPatches {
     };
 };
 
-// DC-15C, 15 spare DC-15C cells and 5 spare DC-17S cells, Airborne vest and helmet, NVG Chip
+// DC-15C + 15 cells, 5 DC-17S cells, airborne vest/helmet, NVG chip
 #define AIRBORNE_WEAPONS ROLE_WEAPONS("solar_60th_DC15C")
 #define AIRBORNE_MAGAZINES ROLE_MAGAZINES("3AS_40Rnd_EC40_Mag"), X15("3AS_40Rnd_EC40_Mag"), X5("3AS_16Rnd_EC20_Mag")
 #define AIRBORNE_LINKED ROLE_LINKED("solar_60th_Vest_Airborne1","solar_60th_Helmet_Airborne_Base","solar_60th_NVG_Chip")
@@ -19,7 +19,7 @@ class CfgVehicles {
     class solar_60th_Unit_P2_Base;
     class solar_60th_Jetpack_JT12;
 
-    // Pre-filled backpack for this role (scope 1, only used by the soldier below)
+    // filled backpack, only used by the unit below
     class solar_60th_Jetpack_JT12_AirborneLoadout: solar_60th_Jetpack_JT12 {
         scope = 1;
         ROLE_BACKPACK_CONTENTS;

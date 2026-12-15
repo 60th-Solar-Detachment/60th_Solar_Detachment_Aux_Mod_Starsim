@@ -1,7 +1,6 @@
 /*
  * Author: NiklasKy
- * Adds only 60th addons to a curator's existing addon list. Used for both
- * existing and newly created Game Master modules without changing their addon mode.
+ * Adds our addons to a curator's list without changing its addon mode. Used for new and existing modules.
  */
 params [
     ["_curator", objNull, [objNull]]
@@ -12,7 +11,7 @@ if (_curator getVariable ["solar_60th_zeus_registrationQueued", false]) exitWith
 
 _curator setVariable ["solar_60th_zeus_registrationQueued", true];
 
-// Apply after the module's own initialization has set its addon filter.
+// after the module's own init sets its filter
 [
     {
         params ["_curator"];

@@ -1,6 +1,5 @@
 /*
- * Whether a unit can open the Squad Lead Panel: they need to be wearing a helmet with solar_60th_slPanel = 1
- * (Dawn's Airborne and Atlas's ARC helmets, uniform\Customs).
+ * Needs a helmet with solar_60th_slPanel = 1 (Dawn, Atlas)
  *
  * Arguments:
  * 0: Unit <OBJECT>

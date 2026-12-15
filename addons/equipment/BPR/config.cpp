@@ -7,9 +7,7 @@ class CfgPatches {
     };
 };
 
-// RRI's BPR (backpack rocket) takes any item with rri_bpr_isReloadItem = 1 and fires its rri_bpr_ammo. Works on any
-// backpack with rri_bpr_hasBPR = 1. Load, arm and fire through ACE self-interaction > Equipment > BPR System or RRI's
-// keybinds. Our rocket fires our own ammo so its damage can be tuned without touching RRI's
+// RRI's BPR fires whatever rri_bpr_ammo the loaded item has. Own ammo so we can tune damage without touching RRI
 class CfgWeapons {
     class rri_armoury_weapon_bpr_AT;
 
@@ -25,7 +23,7 @@ class CfgWeapons {
 class CfgAmmo {
     class rri_armoury_ammo_bpr_AT;
 
-    // Harder hitting than RRI's (hit 1000, indirectHit 10, indirectHitRange 2, caliber 5)
+    // RRI's is hit 1000, indirectHit 10, range 2, caliber 5
     class solar_60th_ammo_BPR_AT: rri_armoury_ammo_bpr_AT {
         author = "Caleb";
         hit = 3000;

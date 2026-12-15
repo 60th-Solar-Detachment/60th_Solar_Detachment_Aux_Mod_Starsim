@@ -11,7 +11,7 @@ class CfgVehicles {
     // 60th (Universal\Backpack)
     class solar_60th_Backpack_Engineer;
 
-    // The Engineer Backpack (same capacity and radio) in Atticus's textures
+    // engineer backpack, Atticus textures
     class solar_60th_Backpack_Engineer_Atticus: solar_60th_Backpack_Engineer {
         displayName = "[60th] Engineer Backpack (Atticus)";
         hiddenSelectionsTextures[] = {
@@ -25,7 +25,7 @@ class CfgVehicles {
     };
 };
 
-// ACE Arsenal Extended: "Custom Backpacks" (Customs\config.cpp)
+// ACEAX custom backpacks
 class XtdGearInfos {
     class CfgVehicles {
         class solar_60th_Backpack_Engineer_Atticus { model = "solar_60th_Backpacks_Customs"; ARC = "Atticus"; };

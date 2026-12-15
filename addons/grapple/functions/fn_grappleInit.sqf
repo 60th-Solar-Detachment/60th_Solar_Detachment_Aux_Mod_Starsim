@@ -1,10 +1,8 @@
 /*
- * Adds the grapple rope actions to the scroll wheel menu, alongside the ACE self-interactions. Runs on postInit, and
- * again on each new player unit (respawn, Zeus remote control), once per unit.
+ * Scroll wheel rope actions. postInit + every new player unit (respawn, zeus RC)
  */
 
-// Server: a climber who disconnects mid-climb never finishes it on their machine (fn_grappleClimb), so take down
-// their rope rig here, clear the JIP entry for their climb and put the grapple's hanging rope back
+// server: clean up after anyone who DCs mid climb, their machine never finishes it
 if (isServer) then {
     addMissionEventHandler ["HandleDisconnect", {
         params ["_unit"];
@@ -50,19 +48,6 @@ if (!hasInterface) exitWith {};
         },
         nil, 6, true, true, "",
         "_target == _this && {isNull objectParent _this} && {isNull (_this getVariable ['solar_60th_grapple_climbing', objNull])} && {!isNull ([_this, true] call solar_60th_fnc_grappleNearestRope)}"
-    ];
-
-    // From any ledge, no grapple needed. The full 16 direction search, facing first
-    _unit addAction [
-        "<t color='#D9852B'>Rappel Down</t>",
-        {
-            params ["_unit"];
-            private _ledge = [_unit] call solar_60th_fnc_grappleFindRappel;
-            if (_ledge isEqualTo []) exitWith {["Nowhere to rappel from here"] call ace_common_fnc_displayTextStructured};
-            [_unit, objNull, true, _ledge] call solar_60th_fnc_grappleClimb;
-        },
-        nil, 6, true, true, "",
-        "_target == _this && {[_this] call solar_60th_fnc_grappleCanRappel}"
     ];
 
     _unit addAction [

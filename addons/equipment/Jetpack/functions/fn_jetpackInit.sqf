@@ -1,6 +1,5 @@
 /*
- * Starts the jetpack fall damage check. Runs on postInit.
- * Runs on each player's own machine, since ACE handles damage where the unit is local.
+ * postInit, runs per player since ACE does damage where the unit's local
  */
 if (!hasInterface) exitWith {};
 

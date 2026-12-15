@@ -16,7 +16,7 @@ class CfgVehicles {
     class wps_backpacks_backpack_trooper_lr;
     class wps_backpacks_backpack_backpackattch3;
 
-    // Universal: Engineer Backpack (200 lb, long-range radio), CT Backpack, CT LR Backpack and Base Backpack (50 lb)
+    // Engineer (200 lb, LR), CT, CT LR, Base (50 lb)
     class solar_60th_Backpack_Engineer: wps_backpacks_backpack_engineer {
         scope = 2;
         author = "Caleb";
@@ -25,7 +25,7 @@ class CfgVehicles {
         LOAD_200LB;
         TFAR_LR;
     };
-    // CT Backpack has no radio, CT LR Backpack keeps WPS's long-range radio
+    // CT has no radio, CT LR keeps WPS's
     class solar_60th_Backpack_Trooper: wps_backpacks_backpack_trooper {
         scope = 2;
         author = "Caleb";
@@ -51,7 +51,7 @@ class CfgVehicles {
     };
 };
 
-// ACE Arsenal Extended: the Universal category of "Clone Backpacks" (Common\config.cpp)
+// ACEAX: universal backpacks
 class XtdGearInfos {
     class CfgVehicles {
         class solar_60th_Backpack_Engineer  { model = "solar_60th_Backpacks"; Universal = "Engineer"; };

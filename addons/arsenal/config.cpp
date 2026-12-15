@@ -56,7 +56,7 @@ class CfgEditorCategories
 {
     class solar_60th_editorCategory
     {
-        // ZEN removes empty-tree categories whose display name matches a unit faction.
+        // ZEN drops empty categories named the same as a faction
         displayName = "[60th] Solar Detachment - Supplies";
     };
 };

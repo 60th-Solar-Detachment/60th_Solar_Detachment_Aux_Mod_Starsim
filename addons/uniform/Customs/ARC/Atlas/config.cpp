@@ -1,5 +1,5 @@
-// Atlas: ARC helmet with an orange visor and the Squad Lead Panel. One folder per item
-// This patch stays (requiring every item) so missions made before the split, which name it, still load
+// Atlas: ARC helmet, orange visor, SL panel.
+// old patch kept so old missions still load
 class CfgPatches {
     class solar_60th_uniform_Customs_Atlas {
         units[] = {};

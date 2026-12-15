@@ -12,9 +12,7 @@ class CfgVehicles {
     // Legion Studios
     class ls_droid_b1;
 
-    // The head is its own helmet (CfgWeapons below), the backpack stays LS's. Hidden from Eden and Zeus, worn through
-    // the uniform below. LS droids are OPFOR models (modelSides 0, 3), so every side is allowed here or BLUFOR players
-    // couldn't wear it
+    // head is a separate helmet, backpack is LS's. LS droids are OPFOR models so allow every side or BLUFOR can't wear it
     class solar_60th_Unit_B1_Rodeo: ls_droid_b1 {
         scope = 1;
         scopeCurator = 1;
@@ -36,7 +34,7 @@ class CfgWeapons {
         class ItemInfo;
     };
 
-    // Keeps LS's B1 uniform item (container, weight, picture), with Rodeo's textures on the ground model
+    // LS's B1 uniform item with Rodeo's textures
     class solar_60th_Uniform_B1_Rodeo: ls_droidUniform_b1 {
         scope = 2;
         scopeArsenal = 2;
@@ -52,7 +50,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: "Custom Uniforms" (Customs\config.cpp)
+// ACEAX custom uniforms
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Uniform_B1_Rodeo { model = "solar_60th_Uniforms_Customs"; Droids = "Rodeo"; };

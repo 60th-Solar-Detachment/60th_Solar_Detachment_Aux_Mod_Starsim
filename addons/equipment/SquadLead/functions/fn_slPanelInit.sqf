@@ -1,6 +1,5 @@
 /*
- * Registers the Squad Lead Panel keybind. Runs on postInit.
- * The keybind has no default key, players can bind it under Controls > Addon Options > 60th Solar Detachment.
+ * postInit. Panel keybind, unbound by default
  */
 if (!hasInterface) exitWith {};
 

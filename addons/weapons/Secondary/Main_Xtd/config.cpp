@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// ACE Arsenal Extended: collapses every sidearm in Secondary/ into one "Sidearms" entry
+// ACEAX: all sidearms under "Sidearms"
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_Weapons_Secondary {

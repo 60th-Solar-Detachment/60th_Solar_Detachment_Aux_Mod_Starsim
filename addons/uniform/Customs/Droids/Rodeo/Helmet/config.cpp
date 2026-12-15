@@ -7,13 +7,12 @@ class CfgPatches {
     };
 };
 
-// Rodeo's B1 Droid Head (Legion Studios). LS paints the head from the body's upper texture, so it uses
-// Rodeo's upper from ..\Uniform\data
+// Rodeo's B1 head (LS)
 class CfgWeapons {
     // Legion Studios
     class ls_droidHelmet_b1;
 
-    // LS paints the head from the body's upper texture, so it uses Rodeo's upper
+    // LS uses the body's upper texture for the head
     class solar_60th_Helmet_B1_Rodeo: ls_droidHelmet_b1 {
         scope = 2;
         scopeArsenal = 2;
@@ -23,7 +22,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: "Custom Helmets" (Customs\config.cpp)
+// ACEAX custom helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_B1_Rodeo  { model = "solar_60th_Helmets_Customs"; Droids = "Rodeo"; };

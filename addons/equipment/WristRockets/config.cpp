@@ -7,15 +7,8 @@ class CfgPatches {
     };
 };
 
-// Wrist rocket: only works while wearing the ARC vest (or a vest that inherits from it).
-// Comes loaded the first time the vest goes on, reload with ACE self-interaction > Equipment or the CBA keybind
-// (default Ctrl+Shift+R), fire with the CBA keybind (default Ctrl+R). Fires solar_60th_R_WristRocket: a small powered micro-rocket with an
-// orange glow, sparks and a smoke trail, flying straight where you look. Same warhead as the 3AS B2 wrist rocket.
-//
-// The launcher takes any item with solar_60th_wristRocket_round = 1 (the grapple addon adds a grapple hook). The item
-// says what it fires and how: projectile (CfgAmmo), launch speed, a function called with [unit, projectile] once
-// it's out (optional), and the names used in messages and on the HUD. Reloading while loaded swaps to the next round
-// type carried.
+// Wrist launcher, ARC vest only. Fire Ctrl+R, reload/swap Ctrl+Shift+R.
+// Any item with solar_60th_wristRocket_round = 1 can be loaded (grapple hook lives in the grapple addon)
 class CfgFunctions {
     class solar_60th {
         class wristRockets {
@@ -33,7 +26,6 @@ class CfgFunctions {
 };
 
 class CfgWeapons {
-    // ACE / CBA
     class ACE_ItemCore;
     class CBA_MiscItem_ItemInfo;
 
@@ -56,11 +48,9 @@ class CfgWeapons {
 };
 
 class CfgAmmo {
-    // Vanilla RPG-42 rocket: powered flight and AT explosion effects
     class R_PG32V_F;
 
-    // Micro-rocket: a small body under an orange glow. Burns for 1.5 s up to 220 m/s, so it flies straight instead of
-    // lobbing like a grenade, then coasts out. Warhead matches the 3AS B2 wrist rocket (3AS_R_DWRockets_AT)
+    // same warhead as the 3AS B2 wrist rocket. thrust so it flies straight instead of lobbing
     class solar_60th_R_WristRocket: R_PG32V_F {
         author = "Caleb";
         model = "\A3\Weapons_F\Ammo\UGL_slug.p3d";
@@ -68,7 +58,7 @@ class CfgAmmo {
         indirectHit = 50;
         indirectHitRange = 6;
         warheadName = "HEAT";
-        submunitionAmmo = ""; // no tandem penetrator, the RPG-42 has one
+        submunitionAmmo = ""; // RPG-42 has a tandem, we don't want it
         triggerOnImpact = 0;
         allowAgainstInfantry = 1;
         fuseDistance = 10;
@@ -87,7 +77,7 @@ class CfgAmmo {
 };
 
 class CfgLights {
-    // Exhaust glow in the unit orange (logo #D9852B), lights up what it flies past. Based on IDA's missile glow
+    // unit orange, copied from IDA's missile light
     class solar_60th_WristRocket_Light {
         color[] = {255, 135, 40};
         diffuse[] = {255, 135, 40, 1};
@@ -112,7 +102,7 @@ class CfgLights {
     };
 };
 
-// Flight effect: the orange glow, IDA's grenade sparks off the exhaust and Arma's thin missile smoke trail
+// glow + IDA sparks + vanilla smoke trail
 class solar_60th_WristRocket_Fly {
     class Light {
         simulation = "light";
@@ -145,7 +135,7 @@ class CfgVehicles {
     class CAManBase: Man {
         class ACE_SelfActions {
             class ACE_Equipment {
-                // Also swaps out another round type that's loaded
+                // also shows if the grapple is loaded, to swap it out
                 class solar_60th_WristRocket_Load {
                     displayName = "Load Wrist Rocket";
                     condition = "[_player] call solar_60th_fnc_hasWristRocket && {'solar_60th_WristRocket_Ammo' in (items _player)} && {!(_player getVariable ['solar_60th_wristRocket_loaded', false]) || {_player getVariable ['solar_60th_wristRocket_round', 'solar_60th_WristRocket_Ammo'] != 'solar_60th_WristRocket_Ammo'}}";

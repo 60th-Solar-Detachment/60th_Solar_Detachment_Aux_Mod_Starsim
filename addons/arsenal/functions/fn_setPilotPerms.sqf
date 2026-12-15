@@ -1,4 +1,4 @@
-/* Grants the custom 60th pilot trait to a local unit. */
+/* 60th pilot trait */
 
 params [["_unit", objNull, [objNull]]];
 

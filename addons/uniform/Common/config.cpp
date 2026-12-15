@@ -1,5 +1,4 @@
-// Old patch names, kept so other addons (units, equipment) and missions made before the <Role>\<Item> split still
-// load. Each one requires the configs that replaced it
+// old patch names so stuff made before the <Role>\<Item> split still loads
 class CfgPatches {
     class solar_60th_uniform_Headgear {
         units[] = {};
@@ -39,9 +38,7 @@ class CfgPatches {
     };
 };
 
-// ACE Arsenal Extended: the regular 60th entries on each arsenal tab, one category per role. Each <Role>\<Item>
-// config points its classes at a button here (XtdGearInfos). Members' customs have their own "Custom ..." entries
-// (Customs\config.cpp)
+// ACEAX entries, one category per role. customs have their own in Customs\config.cpp
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_Helmets {
@@ -93,7 +90,7 @@ class XtdGearModels {
             };
         };
 
-        // The other helmets (BARC, Engineer, Tanker, Phase 1, Phase 2) in their own "Misc Helmets" entry
+        // BARC, Engineer, Tanker, P1, P2
         class solar_60th_Helmets_Misc {
             label = "Misc Helmets";
             author = "Caleb";

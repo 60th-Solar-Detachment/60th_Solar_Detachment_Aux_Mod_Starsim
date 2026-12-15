@@ -7,7 +7,7 @@ class CfgPatches {
     };
 };
 
-// ACE Arsenal Extended: collapses every launcher in Tertiary/ into one "Launchers" entry, one category per qualification
+// ACEAX: all launchers under "Launchers", category per qual
 class XtdGearModels {
     class CfgWeapons {
         class solar_60th_Weapons_Tertiary {

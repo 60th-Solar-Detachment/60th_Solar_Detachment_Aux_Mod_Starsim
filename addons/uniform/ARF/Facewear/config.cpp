@@ -18,7 +18,7 @@ class CfgGlasses {
     };
 };
 
-// ACE Arsenal Extended: in the "Facewear" entry under ARF (Common\config.cpp)
+// ACEAX: ARF facewear
 class XtdGearInfos {
     class CfgGlasses {
         class solar_60th_Facewear_ARF_Flap { model = "solar_60th_Facewear_Visors"; ARF = "ARF_Flap"; };

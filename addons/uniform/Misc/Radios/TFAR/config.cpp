@@ -8,7 +8,7 @@ class CfgPatches {
     };
 };
 
-// One class per TFAR radio ID: solar_60th_Radio_CWP8_2 ... _1000, all inheriting from _1
+// one class per TFAR radio ID, _2 to _1000 inherit _1
 #define RADIO(n) class solar_60th_Radio_CWP8_##n: solar_60th_Radio_CWP8_1 {};
 #define RADIO_TENS(x) RADIO(x##0) RADIO(x##1) RADIO(x##2) RADIO(x##3) RADIO(x##4) RADIO(x##5) RADIO(x##6) RADIO(x##7) RADIO(x##8) RADIO(x##9)
 #define RADIO_HUNDREDS(x) RADIO_TENS(x##0) RADIO_TENS(x##1) RADIO_TENS(x##2) RADIO_TENS(x##3) RADIO_TENS(x##4) RADIO_TENS(x##5) RADIO_TENS(x##6) RADIO_TENS(x##7) RADIO_TENS(x##8) RADIO_TENS(x##9)
@@ -16,7 +16,7 @@ class CfgPatches {
 class CfgWeapons {
     class solar_60th_Radio_CWP8;
 
-    // _1 carries the TFAR instance settings; every other ID inherits from it
+    // TFAR settings go on _1
     class solar_60th_Radio_CWP8_1: solar_60th_Radio_CWP8 {
         scope = 1;
         scopeCurator = 1;

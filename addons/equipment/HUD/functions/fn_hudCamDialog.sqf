@@ -1,10 +1,6 @@
 /*
- * Refreshes the Squad Cameras menu. Called 4 times a second while it's open (fn_hudCamOpen), and straight away when
- * a squad member, view mode or Feed Off is picked. The camera itself is run by solar_60th_fnc_hudUpdate.
- *
- * Squad list: every squad member but you, with LIVE (has a helmet cam), NO CAM, DOWN or IN VEHICLE
- * Preview:    the picked member's helmet cam, with their name, distance and view mode over it,
- *             or why there's no feed
+ * Squad Cameras menu refresh. 4Hz while open, and right away when something's clicked.
+ * The camera itself is handled in hudUpdate.
  */
 private _display = uiNamespace getVariable ["solar_60th_hud_camDialog", displayNull];
 if (isNull _display) exitWith {};

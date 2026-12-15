@@ -24,7 +24,7 @@ class CfgVehicles {
     };
 };
 
-// ACE Arsenal Extended: the Jetpacks category of the regular "Clone Backpacks" entry (Common\config.cpp)
+// ACEAX: stays in the normal jetpacks category
 class XtdGearInfos {
     class CfgVehicles {
         class solar_60th_Jetpack_Dawn       { model = "solar_60th_Backpacks"; Jetpacks = "Dawn"; };

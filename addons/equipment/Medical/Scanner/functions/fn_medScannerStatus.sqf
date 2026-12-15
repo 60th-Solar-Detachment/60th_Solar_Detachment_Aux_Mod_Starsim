@@ -1,5 +1,5 @@
 /*
- * Medical status of a unit, from ACE's medical variables (ACE shares these with every machine).
+ * Medical status from ACE's (synced) vars.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -17,7 +17,7 @@ if (!alive _unit) then {
     if (_unit getVariable ["ACE_isUnconscious", false] || {_unit getVariable ["ace_medical_inCardiacArrest", false]}) then {
         _status = 2;
     } else {
-        // Bleeding, lost over 15% blood (class II hemorrhage), an unsplinted broken limb, or a tourniquet on
+        // bleeding, >15% blood lost, unsplinted fracture or a TQ on
         if (
             (_unit getVariable ["ace_medical_woundBleeding", 0]) > 0
             || {(_unit getVariable ["ace_medical_bloodVolume", 6]) < 5.1}

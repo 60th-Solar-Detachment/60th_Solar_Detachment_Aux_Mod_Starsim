@@ -1,7 +1,5 @@
 /*
- * Sets the airborne condition for everyone: how freely jetpacks may be used. Called by the Airborne Status buttons on
- * the Squad Lead Panel. Stored as solar_60th_airborne_condition = [condition, set by, time], shared with every machine
- * (and players who join later), and shown on the Notifications panel of every Airborne helmet's HUD.
+ * Sets solar_60th_airborne_condition = [condition, set by, time] for everyone (JIP too).
  *
  * Arguments:
  * 0: Condition, 0 = Green (free use), 1 = Yellow (limited), 2 = Red (emergency only), 3 = Black (no use) <NUMBER>

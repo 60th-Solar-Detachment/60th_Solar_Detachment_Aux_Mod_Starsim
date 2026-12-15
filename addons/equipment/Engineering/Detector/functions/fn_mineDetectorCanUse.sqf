@@ -1,6 +1,5 @@
 /*
- * Whether a unit can use the mine detector: it's built into the engineer helmets, so they need to be wearing a helmet
- * with solar_60th_mineDetector = 1 (uniform\Headgear: ARC Engineer and Engineer). Customs inheriting from them work too.
+ * Needs a helmet with solar_60th_mineDetector = 1 (engineer helmets and customs based on them)
  *
  * Arguments:
  * 0: Unit <OBJECT>

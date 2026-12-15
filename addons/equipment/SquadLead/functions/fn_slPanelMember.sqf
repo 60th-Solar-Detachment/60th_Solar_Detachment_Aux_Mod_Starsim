@@ -1,10 +1,8 @@
 /*
- * A squad member's status lights on the Squad Lead Panel (0 = green, 1 = yellow, 2 = red, 3 = black, -1 = no light).
- *
- *   Ammo:     spare magazines for their rifle, not counting the loaded one. 6+ green, 4-5 yellow, 1-3 red, none black
- *   Launcher: rockets for their launcher, loaded plus carried. 3+ green (loaded and 2 or more spare), 2 yellow
- *             (loaded and 1 spare), 1 red (just the loaded one), 0 black. No launcher: no light
- *   Medical:  the Med Scanner's status (solar_60th_fnc_medScannerStatus). OK green, injured yellow, critical red, KIA black
+ * Status lights for one member (0-3 green to black, -1 none).
+ *   Ammo:     spare rifle mags. 6+ / 4-5 / 1-3 / 0
+ *   Launcher: rockets incl. loaded. 3+ / 2 / 1 / 0, no light without a launcher
+ *   Medical:  medScannerStatus
  *
  * Arguments:
  * 0: Squad member <OBJECT>
@@ -18,7 +16,7 @@ private _medical = [_member] call solar_60th_fnc_medScannerStatus;
 private _medicalCell = [_medical, ["OK", "INJURED", "CRITICAL", "KIA"] select _medical];
 if (!alive _member) exitWith {[[-1, "-"], [-1, "-"], _medicalCell]};
 
-// Magazines they carry that a weapon can load. Compatible magazines are worked out once per weapon
+// compatible mags cached per weapon
 private _magazines = (magazines _member) apply {toLower _x};
 private _fnc_spare = {
     params ["_weapon"];

@@ -1,5 +1,5 @@
-// Dawn: Airborne armour, helmet (with the Squad Lead Panel) and jetpack. One folder per item
-// This patch stays (requiring every item) so missions made before the split, which name it, still load
+// Dawn: Airborne armour, helmet (SL panel), jetpack.
+// old patch kept so old missions still load
 class CfgPatches {
     class solar_60th_uniform_Customs_Dawn {
         units[] = {};

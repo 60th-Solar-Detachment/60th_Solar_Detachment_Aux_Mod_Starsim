@@ -1,6 +1,6 @@
 /*
- * Replaces the insertChildren of ACE's Fortify self-action. Takes ACE's own menu, applies our labels, and moves the
- * logistics categories into a Logistics submenu that only appears near a logistics vehicle.
+ * Replaces ACE Fortify's insertChildren. Uses our labels and puts logistics stuff in a submenu that only shows near
+ * a logistics vehicle.
  *
  * Arguments:
  * 0: Player <OBJECT>
@@ -14,7 +14,7 @@ private _side = side group _player;
 private _infiniteBudget = ([_side] call ace_fortify_fnc_getBudget) == -1;
 private _actions = [_player] call ace_fortify_fnc_addActions;
 
-// Each entry is [action, children, target]; objects are named by classname, categories by category name
+// [action, children, target], objects by classname, categories by name
 private _relabel = {
     {
         _x params ["_action", "_children"];
@@ -26,7 +26,7 @@ private _relabel = {
             };
             _action set [1, _label];
         } else {
-            // A category: ACE lower-cases its name, so back to how objects.hpp writes it
+            // category, ACE lowercases it so fix the case
             private _category = solar_60th_fortify_categories getOrDefault [_id, ""];
             if (_category != "") then {_action set [1, _category]};
         };

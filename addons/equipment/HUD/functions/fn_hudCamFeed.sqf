@@ -1,16 +1,12 @@
 /*
- * The Camera panel ([HLM-CAM]): the watched squad member's name, distance and helmet cam feed, or why there isn't
- * one. Also uses _camTarget, who's being watched.
- *
- * Runs inside fn_hudUpdate (call) and uses the locals it sets up: _unit, _controls, the colours, sizes, _frame,
- * _squad and the _fnc_ panel helpers.
+ * Camera panel [HLM-CAM]. Runs inside hudUpdate and uses its locals.
  */
-// Set by fn_hudUpdate
+// from hudUpdate
 #pragma hemtt ignore_variables ["_aspect", "_camTarget", "_controls", "_gap", "_headerHex", "_pad", "_pulse", "_s", "_stripW", "_tabH", "_tabW", "_textHex", "_unit", "_warningHex", "_fnc_escape", "_fnc_footer", "_fnc_frame", "_fnc_hide", "_fnc_rgba", "_fnc_setBox", "_fnc_setText", "_fnc_tab"]
-// Camera feed, bottom right by default. Position and width from the layout editor
+// bottom right by default
 if (!isNull _camTarget) then {
     ("solar_60th_hud_cam_grid" call solar_60th_fnc_hudLayout) params ["_camX", "_camY", "_camW"];
-    // Keep the whole panel on screen. Its height depends on the width and the text, so last frame's height is used
+    // keep it on screen, uses last frame's height since it depends on the text
     _camW = _camW min safeZoneW;
     _camX = (_camX min (safeZoneX + safeZoneW - _camW)) max safeZoneX;
     _camY = (_camY min (safeZoneY + safeZoneH - (missionNamespace getVariable ["solar_60th_hud_camH", 0]))) max safeZoneY;
@@ -24,7 +20,7 @@ if (!isNull _camTarget) then {
         _s * 0.8, _textHex, toUpper ((name _camTarget) call _fnc_escape), _s * 0.7, _headerHex,
         [format ["%1M", round (_unit distance _camTarget)], "OFFLINE"] select (_status != "")
     ];
-    // Header: HLM-CAM tab, the live dot, then their name and distance, with the feed underneath
+    // header
     private _dotH = 0.008 * _s;
     private _dotW = _dotH / _aspect;
     private _titleX = _innerX + _tabW + _gap + _dotW + _gap;

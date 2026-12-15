@@ -1,5 +1,5 @@
-// Rodeo: Legion Studios' B1 Battle Droid in Rodeo's textures, under Droids. One folder per item
-// This patch stays (requiring every item) so missions made before the split, which name it, still load
+// Rodeo: LS B1 in Rodeo's textures.
+// old patch kept so old missions still load
 class CfgPatches {
     class solar_60th_uniform_Customs_Rodeo {
         units[] = {};

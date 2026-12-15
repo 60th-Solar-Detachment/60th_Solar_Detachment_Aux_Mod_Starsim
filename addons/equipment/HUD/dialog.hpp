@@ -1,11 +1,5 @@
-// Squad Cameras menu: squad list on the left, a live preview of the picked squad member's helmet cam on the right,
-// view mode buttons and Feed Off underneath. Opened with solar_60th_fnc_hudCamOpen, refreshed by solar_60th_fnc_hudCamDialog.
-// Close it and the picked feed stays in the bottom right of the HUD.
-//
-// Clone helmet style: accent header tabs with a rule running off them, and solar_60th_fnc_hudCamOpen puts accent
-// corner brackets on the window, the squad list and the feed.
-//
-// Laid out on the standard 40 x 25 GUI grid, using a 32 x 20 block in the middle of it.
+// Squad Cameras menu. Squad list on the left, cam preview on the right, view modes + Feed Off underneath.
+// Opened by hudCamOpen, refreshed by hudCamDialog. Whoever you pick stays on the HUD feed after closing
 
 #define QUOTE(P1) #P1
 #define GW (((safeZoneW / safeZoneH) min 1.2) / 40)

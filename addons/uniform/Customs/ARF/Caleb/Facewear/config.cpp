@@ -20,7 +20,7 @@ class CfgGlasses {
     };
 };
 
-// ACE Arsenal Extended: "Custom Facewear" (Customs\config.cpp)
+// ACEAX custom facewear
 class XtdGearInfos {
     class CfgGlasses {
         class solar_60th_Facewear_ARF_Flap_Caleb { model = "solar_60th_Facewear_Customs"; ARF = "Caleb"; };

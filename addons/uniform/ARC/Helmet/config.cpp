@@ -14,14 +14,14 @@ class CfgWeapons {
         class ItemInfo;
     };
 
-    // Texture variants go below, inheriting solar_60th_Helmet_ARC. Custom ARC helmets are in Customs\ARC
+    // variants below, customs are in Customs\ARC
     class solar_60th_Helmet_ARC: wps_helmets_helmet_arc {
         scope = 1;
         scopeArsenal = 0;
         author = "Caleb";
         displayName = "[60th] Clone ARC Helmet";
         solar_60th_hud = 1; // 60th HUD (equipment\HUD), every ARC helmet inherits it
-        // WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+        // no thermal stage so it shows on thermal
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\Phase2ARC.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\ARCLight.rvmat", // Light
@@ -88,7 +88,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Helmets" entry for every helmet (Common\config.cpp)
+// ACEAX helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_ARC_Base { model = "solar_60th_Helmets"; ARC = "ARC_Base"; };

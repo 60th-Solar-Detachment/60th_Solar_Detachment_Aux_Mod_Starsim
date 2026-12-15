@@ -17,12 +17,12 @@ class CfgPatches {
     solar_60th_muzzle_DC17S_Suppressor = 1
 
 class CfgWeapons {
-    // Rowdy Rodent Industries Armoury (SOB), built on 3AS's DC-15A
+    // RRI (SOB), based on the 3AS DC-15A
     class 3AS_DC15A_Base_F;
     class 3AS_DC15A_F: 3AS_DC15A_Base_F {};
     class rri_armoury_weapon_DC15LE: 3AS_DC15A_F { class WeaponSlotsInfo; class Single; };
 
-    // Keeps RRI's own scopes, the DC17S suppressor added to its muzzles
+    // RRI scopes, + DC17S suppressor
     class solar_60th_DC15LE: rri_armoury_weapon_DC15LE {
         scope = 2;
         scopeArsenal = 2;

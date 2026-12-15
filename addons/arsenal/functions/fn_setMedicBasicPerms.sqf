@@ -1,4 +1,4 @@
-/* Grants vanilla medic and ACE medic-level permissions to a local unit. */
+/* Medic perms, ACE medic level */
 
 params [["_unit", objNull, [objNull]]];
 

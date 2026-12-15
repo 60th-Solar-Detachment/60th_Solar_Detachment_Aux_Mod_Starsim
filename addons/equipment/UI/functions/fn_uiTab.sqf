@@ -1,5 +1,5 @@
 /*
- * Header tab: a solid accent block with a short code in dark letters, centred (SQD-NET, MED-ADV, MIN-DET...).
+ * Header tab (SQD-NET, MED-ADV, MIN-DET etc).
  *
  * Arguments:
  * 0: Tab box <CONTROL>

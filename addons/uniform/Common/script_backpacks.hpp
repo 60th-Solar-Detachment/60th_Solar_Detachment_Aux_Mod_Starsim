@@ -5,10 +5,10 @@
 #define LOAD_150LB maximumLoad = 1500
 #define LOAD_200LB maximumLoad = 2000
 
-// RRI emergency beacon (ACE self-interaction). Ignored without RRI
+// RRI beacon, does nothing without RRI
 #define RRI_BEACON rri_katarnOS_hasBeacon = 1
 
-// TFAR long-range radio, same settings as the WPS long-range packs
+// TFAR LR, same as the WPS LR packs
 #define TFAR_LR \
     tf_hasLRradio = 1; \
     tf_dialog = "JLTS_clone_lr_programmer_radio_dialog"; \

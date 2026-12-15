@@ -1,7 +1,6 @@
 /*
- * Sets a structured text control's text and position, fits its height to the text and shows it.
- * The text and its height are remembered on the control, so when the same text comes in at the same width (most
- * refreshes) only the position is updated: parsing and measuring text is the expensive part.
+ * Sets structured text + position, fits the height and shows it. Caches text/height on the control so
+ * if nothing changed only the position gets updated (parsing/measuring is the slow part).
  *
  * Arguments:
  * 0: Control <CONTROL>

@@ -40,7 +40,7 @@ class CfgWeapons {
         displayName = "[60th] DC-15S GL";
         SLOTS(OPTICS_DC15S,MUZZLES,BIPODS);
         QUIET_DC15S;
-        // 60th GL ammo (weapons/GL_Ammo) on top of what 3AS already allows
+        // + our GL ammo
         class GL_1GL_F: GL_1GL_F {
             magazineWell[] = {"UGL_40x36", "3AS_1UGL_Magwell", "solar_60th_GL_Magwell"};
         };

@@ -1,6 +1,5 @@
 /*
- * Fortify addon options, set by the server or the mission (Addon Options > 60th Solar Detachment > Fortify).
- * Untick Auto-Enable for joint ops or any mission that shouldn't get the 60th preset.
+ * Fortify settings. Turn off Auto-Enable for joint ops etc.
  */
 private _category = ["60th Solar Detachment", "Fortify"];
 

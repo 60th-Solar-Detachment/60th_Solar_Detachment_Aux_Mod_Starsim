@@ -1,10 +1,6 @@
 /*
- * Refreshes the Squad Lead Panel. Called twice a second while it's open (fn_slPanelOpen), and straight away when a
- * section is picked or the airborne condition is set.
- *
- * Squad Status:    every squad member, leader first (Med Scanner squad list, so KIA members stay on),
- *                  SL / MED tags, and a light for ammo, launcher and medical (solar_60th_fnc_slPanelMember)
- * Airborne Status: the four conditions, the one in effect lit, and who set it when
+ * Panel refresh, 2Hz while open and right away on clicks.
+ * Squad list comes from the med scanner so KIA stay on.
  */
 private _display = uiNamespace getVariable ["solar_60th_slPanel_display", displayNull];
 if (isNull _display) exitWith {};
@@ -20,8 +16,7 @@ private _headerHex = solar_60th_hud_colorHeader call _fnc_hex;
 private _textHex = solar_60th_hud_colorText call _fnc_hex;
 private _section = solar_60th_slPanel_section;
 
-// Status light: status colour with a glow. Black's own colour doesn't show on the dark panel, so it's charcoal with a
-// white outline, same as the HUD's Notifications meter. -1 hides it
+// light colour, black is charcoal + white outline like the HUD. -1 hides
 private _fnc_light = {
     params ["_glow", "_dot", "_status", ["_alpha", 1]];
     if (_status < 0) exitWith {

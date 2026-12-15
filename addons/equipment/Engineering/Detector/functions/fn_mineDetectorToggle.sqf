@@ -1,6 +1,5 @@
 /*
- * Turns the mine detector on or off. Called by the Toggle Mine Detector keybind (fn_mineDetectorInit).
- * Won't turn on without an engineer helmet (solar_60th_fnc_mineDetectorCanUse), and says why.
+ * Toggle keybind. Won't turn on without an engineer helmet.
  *
  * Return Value:
  * Handled <BOOL>

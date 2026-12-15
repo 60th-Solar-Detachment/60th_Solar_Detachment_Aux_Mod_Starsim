@@ -53,7 +53,7 @@ class CfgWeapons {
         displayName = "[60th] Westar-M5 GL";
         SLOTS(OPTICS_WESTAR,MUZZLES,BIPODS);
         QUIET_WESTAR;
-        // 60th GL ammo (weapons/GL_Ammo) on top of what 3AS already allows
+        // + our GL ammo
         class 3AS_WestarM5_GL_F: 3AS_WestarM5_GL_F {
             magazineWell[] = {"solar_60th_GL_Magwell"};
         };

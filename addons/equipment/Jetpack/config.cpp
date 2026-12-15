@@ -7,9 +7,7 @@ class CfgPatches {
     };
 };
 
-// No fall damage while wearing a jetpack (any backpack with CJETPACK_isJetpack = 1, so every 60th jetpack).
-// Covers someone dropping from height with the pack on, not just landings the jetpack system controls.
-// This checks every frame and scales with fall speed.
+// No fall damage with a jetpack on (CJETPACK_isJetpack = 1), even if you're just falling with it
 class CfgFunctions {
     class solar_60th {
         class jetpack {

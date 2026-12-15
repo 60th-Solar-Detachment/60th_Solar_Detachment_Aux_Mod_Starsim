@@ -24,7 +24,7 @@ class CfgWeapons {
     class GrenadeLauncher;
     class Throw: GrenadeLauncher {
         muzzles[] += {"solar_60th_Personal_Shield_Muzzle"};
-        // 3AS: carries the Fired event handler for the shield, which is required for it to work
+        // 3AS, needed for the shield's Fired EH
         class ShieldMuzzle;
         class solar_60th_Personal_Shield_Muzzle: ShieldMuzzle {
             magazines[] = {"solar_60th_Personal_Shield"};

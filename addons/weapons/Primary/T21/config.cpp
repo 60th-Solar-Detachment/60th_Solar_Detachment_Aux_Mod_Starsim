@@ -20,8 +20,7 @@ class CfgWeapons {
         class medium;
     };
 
-    // Full auto and semi: SFA's T-20 has semi and burst, so this adds a full auto mode (semi's sound and accuracy,
-    // burst's rate of fire), keeps SFA's semi and drops burst. The AI modes fire full auto
+    // SFA's T-20 is semi/burst. we add full auto (semi sound, burst ROF) and drop burst. AI uses full auto
     class solar_60th_T21: SFA_T20_rifle {
         scope = 2;
         scopeArsenal = 2;
@@ -44,7 +43,7 @@ class CfgWeapons {
         class medium: medium {
             autoFire = 1;
         };
-        // Scopes: SOB (RRI) Holo-MRCO, Holo-MRD and Holo-RCO in blue, green and red, in place of SFA's holosight
+        // SOB Holo-MRCO/MRD/RCO instead of SFA's holo
         class WeaponSlotsInfo: WeaponSlotsInfo {
             class CowsSlot: CowsSlot {
                 compatibleItems[] = {

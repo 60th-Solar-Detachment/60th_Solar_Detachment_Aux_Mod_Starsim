@@ -1,8 +1,7 @@
 /*
- * ACE Fortify deploy handler, run when the player clicks to place an object. Blocks logistics objects away from a
- * logistics vehicle (the menu can be opened by the vehicle and the object carried off, or Ctrl held to keep placing).
- * When allowed, sets ACE's build time to the object's own time for this placement: ACE reads timeMin and
- * timeCostCoefficient right after the handlers in the same frame, so they're overridden locally and put back next frame.
+ * ACE Fortify deploy handler. Blocks logistics objects away from a logistics vehicle (you can open the menu near one
+ * and walk off, or hold ctrl). Also sets the build time: ACE reads timeMin/timeCostCoefficient right after this in the
+ * same frame, so we override them locally and put them back next frame.
  *
  * Arguments:
  * 0: Unit <OBJECT>

@@ -10,12 +10,9 @@ class CfgPatches {
     };
 };
 
-// Grapple hook: fire a grapple round at a ledge and, if it catches, a rope hangs from the edge for anyone to climb.
-// The round is tracked on the shooter's machine (fn_grappleTrack). Where it bursts, fn_grappleFindLedge looks for a
-// ledge you can stand on, and the server hangs the rope (fn_grappleCreateRope). Climbing is ACE self-interaction or
-// the scroll wheel (fn_grappleInit) at either end of the rope. On the rope you hang off it against the wall and can
-// shoot, the way Advanced Urban Rappelling does it (its movement, animations and sounds are ported in, MIT, see
-// LICENSE_AUR.txt), so AUR isn't needed.
+// Grapple hook. Shoot it at a ledge and if it catches a rope hangs down for anyone to climb.
+// Tracked on the shooter's machine (grappleTrack), grappleFindLedge finds the ledge, server makes the rope.
+// Rope movement/anims/sounds are ported from Advanced Urban Rappelling (MIT, see LICENSE_AUR.txt) so AUR isn't needed
 class CfgFunctions {
     class solar_60th {
         class grapple {
@@ -29,8 +26,6 @@ class CfgFunctions {
             class grappleRemoveRope {};
             class grappleSetHanging {};
             class grappleNearestRope {};
-            class grappleFindRappel {};
-            class grappleCanRappel {};
             class grappleClimb {};
             class grappleRopeRemote {};
         };
@@ -75,8 +70,7 @@ class CfgAmmo {
     // Vanilla
     class G_40mm_HE;
 
-    // The grapple hook shell: bursts on contact with no damage, effect or sound (same as the impact smoke shell).
-    // solar_60th_grapple = 1 is what fn_grappleFired looks for
+    // bursts on contact, no damage/effects (like the impact smoke). grappleFired checks solar_60th_grapple = 1
     class solar_60th_G_40mm_Grapple: G_40mm_HE {
         author = "Caleb";
         hit = 0;
@@ -114,8 +108,7 @@ class CfgWeapons {
     class ACE_ItemCore;
     class CBA_MiscItem_ItemInfo;
 
-    // A grapple hook round for the ARC wrist launcher (see WristRockets/config.cpp). Fires the 40mm grapple shell
-    // straight from the wrist, tracked like the 40mm one
+    // wrist launcher version, fires the same 40mm grapple shell
     class solar_60th_WristGrapple_Ammo: ACE_ItemCore {
         scope = 2;
         scopeArsenal = 2;
@@ -148,7 +141,7 @@ class CfgMagazines {
     };
 };
 
-// Every 60th GL rifle loads from solar_60th_GL_Magwell, UGL_40x36 covers vanilla compatible launchers
+// our GL rifles use solar_60th_GL_Magwell, UGL_40x36 for vanilla
 class CfgMagazineWells {
     class solar_60th_GL_Magwell {
         solar_60th_Grapple[] = {"solar_60th_1Rnd_Grapple_shell"};
@@ -185,7 +178,7 @@ class CfgVehicles {
                 statement = "[_player, [_player, true] call solar_60th_fnc_grappleNearestRope, true] call solar_60th_fnc_grappleClimb";
                 exceptions[] = {"isNotSitting"};
             };
-            // Same as pressing V on the rope. On the ladder exception list, the climb plays ladder animations
+            // same as V on the rope. ladder exception so the climb plays ladder anims
             class solar_60th_Grapple_LetGo {
                 displayName = "Let Go of Rope";
                 condition = "!isNull (_player getVariable ['solar_60th_grapple_climbing', objNull])";

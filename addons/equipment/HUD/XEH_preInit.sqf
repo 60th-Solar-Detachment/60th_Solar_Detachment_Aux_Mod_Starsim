@@ -1,11 +1,9 @@
 /*
- * 60th HUD addon options. Every setting is per player (client side), found under
- * Addon Options > 60th Solar Detachment > HUD. Positions, and the compass and camera feed widths, are set in
- * Options > Game > Layout (CfgUIGrids in config.cpp).
+ * HUD settings, all client side. Positions/widths are in the layout editor
  */
 private _category = ["60th Solar Detachment", "HUD"];
 
-// Layout editor: "Custom" falls back to this preset for anything not moved yet, or every 60th box jumps to 0,0
+// layout editor fallback, otherwise anything not moved yet ends up at 0,0
 if (profileNamespace getVariable ["solar_60thpresetDefault", ""] == "") then {profileNamespace setVariable ["solar_60thpresetDefault", "Arma3"]};
 
 [

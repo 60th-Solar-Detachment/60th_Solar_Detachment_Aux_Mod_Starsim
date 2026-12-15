@@ -1,5 +1,5 @@
 /*
- * Unloads the wrist launcher and gives the round back. Drops it on the ground if the inventory is full.
+ * Unloads and gives the round back (drops it if inventory is full).
  *
  * Arguments:
  * 0: Unit <OBJECT>

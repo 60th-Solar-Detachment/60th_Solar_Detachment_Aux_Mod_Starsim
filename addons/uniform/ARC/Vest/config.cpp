@@ -9,7 +9,7 @@ class CfgPatches {
     };
 };
 
-// Every vest uses WPS's materials without their thermal stage, so it shows on thermal (uniform\data\thermal)
+// no thermal stage on any vest so they show on thermal
 class CfgWeapons {
     // Wolfpack Studios
     class wps_vests_vest_Base;
@@ -17,7 +17,7 @@ class CfgWeapons {
         class ItemInfo;
     };
 
-    // ARC, level 3. Wearing it gives the wrist rocket (equipment\WristRockets)
+    // level 3, gives the wrist rocket
     class solar_60th_Vest_ARC: wps_vests_vest_Arc {
         scope = 2;
         scopeArsenal = 2;
@@ -31,7 +31,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: the ARC category of "Vests" (Common\config.cpp)
+// ACEAX: ARC vests
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Vest_ARC        { model = "solar_60th_Vests"; ARC = "Plating"; };

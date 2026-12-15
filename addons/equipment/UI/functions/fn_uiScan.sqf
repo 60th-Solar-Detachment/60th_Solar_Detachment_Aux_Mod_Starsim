@@ -1,6 +1,5 @@
 /*
- * Holo scan line: a faint line that sweeps down an area and fades out. Restarted only once the last sweep has
- * finished, so it animates smoothly however often the panel refreshes.
+ * Scan line that sweeps down an area. Only restarts once the last sweep's done so it stays smooth.
  *
  * Arguments:
  * 0: Control <CONTROL>

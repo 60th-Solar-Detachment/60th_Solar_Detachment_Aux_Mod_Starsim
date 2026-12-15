@@ -10,12 +10,11 @@ class CfgPatches {
 };
 
 class CfgVehicles {
-    // The WPS jetpacks carry WPS's own jumppack (any class with WPC_jumppack in it, inherited or not), which would
-    // fight Centurios'. So ours copy their model and texture onto the plain backpack they're built on instead
+    // WPS jetpacks have WPS's jumppack (anything with WPC_jumppack) which fights Centurios, so we copy the
+    // model/texture onto the base backpack instead
     class B_Kitbag_rgr;
 
-    // Billeted: JT-12 (WPS Mandalorian jetpack model) on the Centurios Jetpack System. Flight values not set here
-    // come from the Centurios CBA settings
+    // JT-12 model on the Centurios jetpack system, anything not set uses the Centurios CBA settings
     class solar_60th_Jetpack_JT12: B_Kitbag_rgr {
         scope = 2;
         author = "Caleb";
@@ -29,10 +28,9 @@ class CfgVehicles {
         LOAD_50LB;
         TFAR_LR;
         CJETPACK_isJetpack = 1;
-        // Top (boost) speed 195 km/h, Centurios default 150. Every pack below inherits it. Centurios caps all
-        // flight at 55 m/s (~198 km/h) in its own code, so anything higher only shows on the HUD
+        // 195 km/h boost (default 150). Centurios caps at 55 m/s (~198) anyway so higher only changes the HUD
         CJETPACK_boostMax = 195;
-        // Tank 1000 (the Centurios maximum), 90 s of use before overheating and 90 s to cool (default 60 and 60)
+        // 1000 tank (Centurios max), 90s to overheat, 90s to cool (default 60/60)
         CJETPACK_fuelCapacity = 1000;
         CJETPACK_heatTime = 90;
         CJETPACK_coolTime = 90;
@@ -41,12 +39,10 @@ class CfgVehicles {
         CJETPACK_nozzleOffsetLeft[] = {0, -0.04, 0.05};
         CJETPACK_nozzleOffsetRight[] = {0, -0.02, 0.05};
         CJETPACK_flameScale = 1;
-        // House Kandosii Aux Mod blocks jetpacks while carrying a launcher whose magazines hold more than one shot
-        // (the PLX-1) unless the pack is a heavy one. Does nothing without KND
+        // KND blocks jetpacks with multi-shot launchers (PLX-1) unless it's a heavy pack. no effect without KND
         knd_isHeavyJetpack = 1;
     };
-    // Cadet: JT-12 in WPS's texture with a smaller tank and less time before overheating (same 2:3 fuel and
-    // 1.5:1.9 heat ratio to Billeted as the old Jenna values)
+    // Cadet: WPS texture, smaller tank + overheats faster (same ratios as the old Jenna values)
     class solar_60th_Jetpack_JT12_Cadet: solar_60th_Jetpack_JT12 {
         displayName = "[60th] JT-12 Jetpack (Cadet)";
         hiddenSelectionsTextures[] = {"\z\wps\addons\backpacks\data\airborne\jetpack_mandalorian_co.paa"};
@@ -59,14 +55,14 @@ class CfgVehicles {
         displayName = "[60th] JT-12 Jetpack (BPR)";
         rri_bpr_hasBPR = 1;
     };
-    // Engineer: same pack with 200 lb capacity, like the Engineer Backpack
+    // Engineer: 200 lb like the engineer backpack
     class solar_60th_Jetpack_JT12_Engineer: solar_60th_Jetpack_JT12 {
         displayName = "[60th] JT-12 Jetpack (Engineer)";
         maximumLoad = 2000; // 200 lb capacity
     };
 };
 
-// ACE Arsenal Extended: the Jetpacks category of "Clone Backpacks" (Common\config.cpp)
+// ACEAX: jetpacks
 class XtdGearInfos {
     class CfgVehicles {
         class solar_60th_Jetpack_JT12       { model = "solar_60th_Backpacks"; Jetpacks = "JT12"; };

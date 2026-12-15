@@ -1,9 +1,8 @@
 /*
- * Which Med Scanner a unit gets. They need a medic helmet (solar_60th_medScanner = 1), and ACE medic permissions
- * decide the tier:
- *   0: none      not wearing a medic helmet, or not a medic
- *   1: basic     medic: field HUD (status, distance, blood, time down, bleeding, tourniquets, fractures), no scanner
- *   2: advanced  doctor: full HUD with vitals and KAT readings
+ * Scanner tier. Needs a medic helmet, ACE perms pick the tier:
+ *   0: none
+ *   1: basic     medic
+ *   2: advanced  doctor
  *
  * Arguments:
  * 0: Unit <OBJECT>

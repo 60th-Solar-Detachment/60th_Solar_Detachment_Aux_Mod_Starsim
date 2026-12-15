@@ -52,7 +52,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: one "Helmets" entry for every helmet (Common\config.cpp)
+// ACEAX helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_Reservist_Base { model = "solar_60th_Helmets"; Reservist = "RES_Base"; };

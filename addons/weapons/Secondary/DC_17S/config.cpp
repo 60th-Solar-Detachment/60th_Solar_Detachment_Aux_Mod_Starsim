@@ -9,9 +9,8 @@ class CfgPatches {
     };
 };
 
-// Second muzzle on the DC-17S and DC-17S Dual: a purple signal flare, in place of 3AS's stun shot.
-// Switch to it with the switch weapon mode / muzzle key. Fires the solar_60th_3Rnd_DC17S_Flare_Purple
-// cartridge: up and out at 90 m/s, lights after 3 seconds and burns purple like a 40 mm flare.
+// DC-17S (and Dual) second muzzle is a purple flare instead of 3AS's stun.
+// 90 m/s, lights after 3s, burns like a 40mm flare
 
 class CfgAmmo {
     // Vanilla 40 mm UGL flare
@@ -55,7 +54,7 @@ class CfgWeapons {
         class Single;
     };
 
-    // The flare muzzle: built on 3AS's stun muzzle so it switches and reloads the same way, with the UGL thump
+    // based on the 3AS stun muzzle so switching/reloading works the same
     class solar_60th_DC17S_Flare: TAS_Stun_Pistol_F {
         displayName = "Flare";
         magazines[] = {"solar_60th_3Rnd_DC17S_Flare_Purple"};

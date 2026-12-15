@@ -1,6 +1,5 @@
 /*
- * Puts an accent L in each corner of an area, clone helmet style. Used by the full screen interfaces
- * (Squad Cameras, Med Scanner) to frame the window, lists, tiles and feeds. The HUD panels draw their own.
+ * Corner brackets around an area. Used by the full screen menus, the HUD panels do their own.
  *
  * Arguments:
  * 0: Display <DISPLAY>

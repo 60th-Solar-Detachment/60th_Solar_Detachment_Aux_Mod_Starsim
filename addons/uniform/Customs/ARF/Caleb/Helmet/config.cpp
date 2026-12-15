@@ -20,7 +20,7 @@ class CfgWeapons {
             "\z\solar_60th\addons\uniform\Customs\ARF\Caleb\Helmet\data\60th_helmet_arf_caleb_co.paa", // Helmet
             "\z\wps\addons\helmets\data\visor\visor_co.paa" // Visor
         };
-        // Keeps the thermal material it had before the base ARF helmet moved to plastoid
+        // kept the old thermal mat from before the ARF helmet went plastoid
         hiddenSelectionsMaterials[] = {
             "\z\solar_60th\addons\uniform\data\thermal\ARF.rvmat", // Helmet
             "\z\solar_60th\addons\uniform\data\thermal\visor.rvmat" // Visor
@@ -28,7 +28,7 @@ class CfgWeapons {
     };
 };
 
-// ACE Arsenal Extended: "Custom Helmets" (Customs\config.cpp)
+// ACEAX custom helmets
 class XtdGearInfos {
     class CfgWeapons {
         class solar_60th_Helmet_ARF_Caleb       { model = "solar_60th_Helmets_Customs"; ARF = "Caleb"; };

@@ -20,7 +20,7 @@ class CfgMagazines {
     };
 };
 
-// Every 60th GL rifle loads from solar_60th_GL_Magwell (see Primary/*/config.cpp)
+// our GL rifles use solar_60th_GL_Magwell
 class CfgMagazineWells {
     class solar_60th_GL_Magwell {
         solar_60th_Explosive[] = {"solar_60th_3Rnd_HE_Grenade_shell"};

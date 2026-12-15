@@ -1,12 +1,7 @@
 /*
- * Draws the parts of the 60th HUD that move with the view, every frame: the compass tape and the radar blips.
- * Works from what solar_60th_fnc_hudUpdate last handed over in solar_60th_hud_frame (nothing when the HUD is hidden).
- *
- * Compass: 120 degrees of heading tape in corner brackets, ticks every 5 degrees, labels every 15 (N, NE, E... on
- *          the 45s), squad members as fireteam-coloured marks under the tape, your map waypoint with its distance (NAV),
- *          a pointer and the exact heading under the centre mark
- * Radar:   heading dial turned to north, squad members as arrows, heading up, pointing where they face.
- *          Anyone past range sits on the outer ring, dimmed
+ * Per frame HUD stuff: compass tape and radar blips. Uses solar_60th_hud_frame from hudUpdate.
+ * Compass is 120 deg wide, ticks every 5, labels every 15. Shows squad members, your waypoint and heading.
+ * Radar is heading up, squad as arrows. Anyone out of range sits dimmed on the edge.
  */
 private _frame = missionNamespace getVariable ["solar_60th_hud_frame", createHashMap];
 if (count _frame == 0) exitWith {};
@@ -35,7 +30,7 @@ private _fnc_relative = {((_this - _heading) + 540) mod 360 - 180};
 // Compass
 if (_frame get "compass") then {
     private _span = 60;
-    // Position and width from the layout editor, read by solar_60th_fnc_hudUpdate
+    // from the layout editor
     (_frame get "compassLayout") params ["_left", "_y", "_cw"];
     private _cx = _left + _cw / 2;
     private _th = 0.044 * safeZoneH * _s;
@@ -45,8 +40,7 @@ if (_frame get "compass") then {
     private _readoutH = 0.028 * _s;
     private _readoutY = _y + _th + pixelH * 3;
 
-    // The parts that don't move with the view (background, line, corner brackets, centre mark, pointer, readout box)
-    // are only redrawn when the layout, scale or colours change
+    // static parts only get redrawn when layout/scale/colours change
     private _staticKey = [_left, _y, _cw, _s, solar_60th_hud_colorAccent, solar_60th_hud_colorBackground];
     if (_staticKey isNotEqualTo (_display getVariable ["solar_60th_hud_compassStatic", []])) then {
         _display setVariable ["solar_60th_hud_compassStatic", _staticKey];
@@ -55,7 +49,7 @@ if (_frame get "compass") then {
         [_controls get "compassLine", _accent + [0.8], [_left, _y + _th - pixelH, _cw, pixelH]] call solar_60th_fnc_uiSetBox;
         [_controls get "compassBrackets", [_left, _y, _cw, _th], _accent + [1], 0.012 * _s] call solar_60th_fnc_uiBrackets;
 
-        // Centre mark, and a small triangle pointing down into the tape over it
+        // centre mark + little triangle
         [_controls get "compassCaret", _accent + [1], [_cx - pixelW, _y + _th * 0.45, 2 * pixelW, _th * 0.55 + pixelH * 3]] call solar_60th_fnc_uiSetBox;
         private _pointer = _controls get "compassPointer";
         private _pointerH = _th * 0.3;
@@ -70,7 +64,7 @@ if (_frame get "compass") then {
         _readout ctrlShow true;
     };
 
-    // Ticks and labels, walking from the left edge in 5 degree steps
+    // ticks and labels, left to right in 5 deg steps
     private _ticks = _controls get "compassTicks";
     private _labels = _controls get "compassLabels";
     private _tickIndex = 0;
@@ -97,7 +91,7 @@ if (_frame get "compass") then {
 
         if (_major && {_labelIndex < count _labels}) then {
             private _label = _labels select _labelIndex;
-            // Only rebuild the text when this label moves to a new heading
+            // only update text when the label's heading changes
             if ((_label getVariable ["solar_60th_hud_deg", -1]) != _wrapped) then {
                 _label setVariable ["solar_60th_hud_deg", _wrapped];
                 private _text = if (_wrapped mod 45 == 0) then {
@@ -140,7 +134,7 @@ if (_frame get "compass") then {
     } forEach _squad;
     for "_i" from _markIndex to (count _marks - 1) do {(_marks select _i) ctrlShow false};
 
-    // Map waypoint (shift-click on the map). Pinned to the edge when it's outside the tape
+    // map waypoint, pinned to the edge if off the tape
     private _wp = _controls get "compassWp";
     private _wpLabel = _controls get "compassWpLabel";
     private _wpPos = customWaypointPosition;
@@ -167,7 +161,7 @@ if (_frame get "compass") then {
         _wpLabel ctrlShow true;
     };
 
-    // Heading readout: only rewritten when the rounded heading changes
+    // only rewrite when the rounded heading changes
     private _readout = _controls get "compassReadout";
     private _rounded = (round _heading) mod 360;
     if ((_readout getVariable ["solar_60th_hud_deg", -1]) != _rounded) then {
@@ -217,7 +211,7 @@ if (_radar isNotEqualTo []) then {
             private _distance = _unit distance2D _member;
             private _across = _distance * sin _relative;
             private _ahead = _distance * cos _relative;
-            // Past range: slide in along the same line to the dial's outer ring
+            // out of range, clamp to the outer ring
             private _over = _distance / _range;
             private _edge = _over > 1;
             if (_edge) then {

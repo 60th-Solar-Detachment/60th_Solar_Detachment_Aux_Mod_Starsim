@@ -1,6 +1,5 @@
 /*
- * Returns every item the wrist launcher can load (CfgWeapons solar_60th_wristRocket_round = 1), the wrist rocket
- * first. Read from config once and cached.
+ * All loadable rounds (solar_60th_wristRocket_round = 1), rocket first. Cached.
  *
  * Return Value:
  * Item classes <ARRAY>
